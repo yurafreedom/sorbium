@@ -1,0 +1,71 @@
+// Pre-render the default copy and produce a single review document from the same dictionary.
+import {readFile, writeFile, mkdir} from "node:fs/promises";
+import vm from "node:vm";
+import {join} from "node:path";
+
+const pages = process.argv[2] === "--pages";
+const outputDir = pages ? "docs" : join(process.argv[2], "client");
+const source = pages ? "src/index.html" : join(outputDir, "index.html");
+const scope = {window:{}};
+vm.runInNewContext(await readFile(join(outputDir,"content.js"),"utf8"),scope);
+const copy = scope.window.AICopy;
+const words = copy.ru;
+const output = join(outputDir, "index.html");
+const get = (dict,key) => key.split(".").reduce((obj,k) => obj[k],dict);
+const escape = text => text.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const styles = await readFile(join(outputDir,"style.css"),"utf8");
+let template = await readFile(source, "utf8");
+if (pages) {
+  template = template
+    .replace('<html lang="ru">','<html lang="ru" data-pages="true">')
+    .replace('  <title>', '  <link rel="canonical" href="https://sachenkolabs.tech/sorbium/">\n  <title>')
+    .replace('action="api/requests"', 'action="mailto:' + escape(words.email) + '" enctype="text/plain"')
+    .replace('data-t="formBody"', 'data-t="mailBody"')
+    .replace('data-t="send"', 'data-t="mailSubmit"')
+    .replace('data-t="privacyBody"', 'data-t="mailPrivacy"')
+    .replace('</form>', '<div id="mail-help" role="status" hidden><span data-t="mailHelp"></span><br><a data-email></a> · <a data-link="telegram" target="_blank" rel="noopener">Telegram</a></div>\n            </form>');
+}
+const html = template
+  .replace('<link rel="stylesheet" href="style.css">', () => '<style>\n' + styles + '\n</style>')
+  .replace(/(<[a-z0-9]+[^>]* data-t="([^"]+)"[^>]*>)[^<]*(<\/[a-z0-9]+>)/g,
+    (_,start,key,end) => start + escape(get(words,key)) + end)
+  .replace(/data-(label|hint|link)="([^"]+)"/g, (attr,type,key) => {
+    const name = {label:"aria-label",hint:"placeholder",link:"href"}[type];
+    return attr + " " + name + '="' + escape(get(words,key)) + '"';
+  })
+  .replaceAll(' data-email></a>', ' data-email href="mailto:' + escape(words.email) + '">' + escape(words.email) + '</a>')
+  .replace('id="portfolio"', 'id="portfolio" href="' + escape(words.portfolio) + '"')
+  .replace(/<title>.*?<\/title>/, "<title>" + escape(words.title) + "</title>")
+  .replace(/name="description" content="[^"]+"/, 'name="description" content="'+escape(words.sub)+'"');
+await writeFile(output,html);
+if (pages) console.log("Static Sorbium site generated in docs/");
+
+const rows = [
+  "# Sorbium — тексты лендинга",
+  "Русский · Українська · English",
+  "Каждая версия включает тексты четырёх экранов, подписи к демо и сообщения формы. Время указано в секундах от начала ролика."
+];
+for (const w of Object.values(copy)) {
+  rows.push("---", "## " + w.lang, w.title, w.notice + " · " + w.limit, w.nav.join("  /  ") + "  /  " + w.join,
+    "### " + w.hero.join(""), w.sub, w.demo + " · " + w.prototype + " · " + w.play,
+    "#### " + w.cc,
+    w.captions.map(([second,text]) => "- " + second.toFixed(1) + " — " + text).join("\n"),
+    "### " + w.compare, "**" + w.check.join(" ") + "**", w.checkBody,
+    w.modes.map((mode,i) => "- **" + mode + "** — " + w.notes[i]).join("\n"),
+    w.example + " · " + w.mockCaption, w.choice, "### " + w.studio, "**" + w.workflow.join(" ") + "**");
+  for (const [title,body] of w.tabs) rows.push("#### " + title,body);
+  rows.push("### " + w.access, "**" + w.offer.join(" ") + "**", w.price + " · " + w.prepay,
+    w.offerBody,w.extra,"#### " + w.formTitle,w.formBody,
+    "- " + w.name + " — " + w.nameHint + "\n- " + w.contact + " — " + w.contactHint,
+    w.send + " · " + w.sending, w.noCharge, "#### " + w.done, w.confirm, w.payment, w.again,
+    "#### " + w.privacy, w.privacyBody, "#### " + w.contacts,
+    [w.email,w.telegram,w.profile,w.portfolio,w.legal,w.address].join("  \n"),
+    "#### Сообщения об ошибках",
+    [w.invalidName,w.invalidContact,w.error,w.offline,w.demoError,w.retry].map(s => "- " + s).join("\n"),
+    "#### Форма на GitHub Pages", w.mailBody, w.mailSubmit, w.mailSubject, w.mailRequest, w.mailHelp, w.mailPrivacy,
+    "#### Подписи элементов и описание изображений", w.previewAlt, w.screenLabel,
+    [w.menu,w.language,w.move,w.back,w.close,w.pause,w.replay,w.full,w.exit,w.seek,w.speed,w.zoom,w.next,w.prev,w.mailLabel,w.copy,w.copyButton,w.copied,w.brand].join(" · "));
+}
+const reviewDir = pages ? "src" : "docs";
+await mkdir(reviewDir,{recursive:true});
+await writeFile(join(reviewDir,"Sorbium_texts.md"),rows.join("\n\n") + "\n");

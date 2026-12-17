@@ -1,0 +1,339 @@
+(() => {
+  "use strict";
+  const one = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const root = document.documentElement;
+  const options = one("#options");
+  const languages = one("#languages");
+  const menu = one(".menu");
+  const nav = one("#nav");
+  const slides = all(".slide");
+  const anchors = all(".anchor");
+  const stages = slides.map(slide => slide.querySelector(".stage"));
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const demo = window.installDemo();
+  const viewer = one("#viewer");
+  const preview = one(".viewport");
+  const policy = one("#policy");
+  const form = one("#request");
+  const send = one("button[type=submit]");
+  const failure = one("#failure");
+  const success = one(".success");
+  const items = [
+    ["prompt","note"], ["compare","images"], ["video","film"],
+    ["character","person"], ["guide","book"], ["costs","bill"]
+  ];
+  let words;
+  let mode = 1;
+  let chapter = 0;
+  let active = -1;
+  let scheduled = false;
+  let clearFeedback;
+
+  function locale() {
+    const requested = new URLSearchParams(location.search).get("lang");
+    let value = requested;
+    if (!requested) {
+      try { value = localStorage.getItem("sorbium-language"); } catch {}
+    }
+    if (value === "ua") return "uk";
+    return Object.hasOwn(window.AICopy, value) ? value : "ru";
+  }
+  function translate(lang) {
+    words = window.AICopy[lang];
+    const translateKey = key => key.split(".").reduce((item, step) => item[step], words);
+    root.lang = lang;
+    document.title = words.title;
+    one('meta[name="description"]').content = words.sub;
+    all("[data-t]").forEach(el => { el.textContent = translateKey(el.dataset.t); });
+    all("[data-label]").forEach(el => {
+      const label = translateKey(el.dataset.label);
+      el.setAttribute("aria-label", label);
+      if (el.tagName === "BUTTON") el.title = label;
+    });
+    all("[data-hint]").forEach(el => { el.placeholder = translateKey(el.dataset.hint); });
+    all("[data-email]").forEach(el => {
+      el.href = "mailto:" + words.email;
+      el.textContent = words.email;
+    });
+    all("[data-link]").forEach(el => { el.href = translateKey(el.dataset.link); });
+    one("#portfolio").href = words.portfolio;
+    one("#locale").textContent = lang === "uk" ? "UA" : lang.toUpperCase();
+    all("[data-lang]").forEach(el => el.setAttribute("aria-pressed", String(lang === el.dataset.lang)));
+    one("#example img").alt = words.previewAlt;
+    one("#feedback").textContent = "";
+    if (!failure.hidden) failure.firstChild.textContent = words[failure.dataset.message];
+    if (send.disabled) send.textContent = words.sending;
+    if (menu.getAttribute("aria-expanded") === "true") setMenu(true);
+    demo.translate(words);
+    changeMode(mode);
+    changeChapter(chapter, false);
+    measure();
+  }
+  function setLanguageMenu(open) {
+    languages.setAttribute("aria-expanded", String(open));
+    options.hidden = !open;
+  }
+  function setMenu(open) {
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? words.close : words.menu);
+    menu.title = open ? words.close : words.menu;
+    menu.querySelector("use").setAttribute("href", open ? "#x" : "#bars");
+    nav.classList.toggle("open", open);
+  }
+  menu.addEventListener("click", () => {
+    setLanguageMenu(false);
+    setMenu(!nav.classList.contains("open"));
+  });
+  languages.addEventListener("click", () => {
+    setMenu(false);
+    setLanguageMenu(options.hidden);
+  });
+  all("[data-lang]").forEach(button => button.addEventListener("click", () => {
+    const lang = button.dataset.lang;
+    try { localStorage.setItem("sorbium-language", lang); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    if (!root.dataset.standalone && /^https?:$/.test(location.protocol)) history.replaceState(null, "", url);
+    const before = anchors[active];
+    const aligned = before && Math.abs(before.getBoundingClientRect().top) < 2;
+    setLanguageMenu(false);
+    translate(lang);
+    if (aligned) before.scrollIntoView({behavior:"instant"});
+    languages.focus({preventScroll:true});
+  }));
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".locale")) setLanguageMenu(false);
+    if (!event.target.closest(".menu")) setMenu(false);
+  });
+  document.addEventListener("focusin", event => {
+    if (!event.target.closest(".locale")) setLanguageMenu(false);
+    if (!event.target.closest("#nav, .menu")) setMenu(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    if (!options.hidden) { setLanguageMenu(false); languages.focus(); }
+    if (nav.classList.contains("open")) { setMenu(false); menu.focus(); }
+  });
+
+  // A tall slide scrolls until its bottom is visible before the next slide covers it.
+  function measure() {
+    root.style.setProperty("--head", one("header").offsetHeight + "px");
+    const viewport = window.innerHeight;
+    const heights = slides.map(slide => slide.offsetHeight);
+    slides.forEach((slide, i) => {
+      slide.style.setProperty("--pin", Math.min(0, viewport - heights[i]) + "px");
+    });
+    updateLocation();
+  }
+  function updateLocation() {
+    scheduled = false;
+    // Measure the static anchors first. On the way back up the effect reverses
+    // with the scroll position, without locking the wheel or touch gestures.
+    const tops = anchors.map(anchor => anchor.getBoundingClientRect().top);
+    const height = Math.max(1, innerHeight);
+    let current = 0;
+    for (let i = 1; i < tops.length; i++) {
+      if (tops[i] <= height * .45) current = i;
+      const coverage = Math.max(0, Math.min(1, 1 - tops[i] / height));
+      const stage = stages[i-1];
+      if (coverage === 0 || reduceMotion.matches) {
+        stage.style.transform = "";
+        stage.style.opacity = "";
+      } else {
+        const t = coverage * coverage * (3 - 2 * coverage);
+        stage.style.transform = "scale(" + (1 - .058 * t) + ")";
+        stage.style.opacity = String(1 - .63 * t);
+      }
+    }
+    if (current === active) return;
+    active = current;
+    for (const link of all("nav a")) {
+      if (link.hash === "#" + anchors[current].id) link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    }
+    if (active !== 0) demo.leave();
+  }
+  addEventListener("scroll", () => {
+    if (!scheduled) { scheduled = true; requestAnimationFrame(updateLocation); }
+  }, {passive:true});
+  const sizes = new ResizeObserver(measure);
+  [one("header"), ...slides].forEach(el => sizes.observe(el));
+  addEventListener("resize", measure);
+  addEventListener("pageshow", measure);
+  reduceMotion.addEventListener?.("change", updateLocation);
+
+  function introduceDemo() {
+    if (reduceMotion.matches || active !== 0 || (location.hash && location.hash !== "#demo")) return;
+    const parts = [one("#hero-title"), one(".hero .sub"), one(".bezel")];
+    parts.forEach((element, index) => {
+      element.animate?.([
+        {opacity: 0, transform: "translateY(" + (14 + index * 6) + "px)"},
+        {opacity: 1, transform: "translateY(0)"}
+      ], {duration: 620 + index * 65, delay: index * 95, easing: "cubic-bezier(.2,.75,.22,1)", fill: "backwards"});
+    });
+  }
+
+  function changeMode(index) {
+    mode = index;
+    one("#example").dataset.state = index;
+    one("#observation").dataset.t = "notes." + index;
+    one("#observation").textContent = words.notes[index];
+    all("[data-mode]").forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+  }
+  all("[data-mode]").forEach((button, i) => button.addEventListener("click", () => changeMode(i)));
+
+  // The same ordered set drives the compact gallery and the full-size dialog.
+  const chapters = items.map(([, icon], index) => {
+    const button = document.createElement("button");
+    button.className = "chapter";
+    button.innerHTML = '<svg aria-hidden="true"><use href="#' + icon + '"/></svg><b data-t="tabs.' + index + '.0"></b><span><small data-t="tabs.' + index + '.1"></small></span>';
+    button.addEventListener("click", () => changeChapter(index));
+    one("#chapters").append(button);
+    return button;
+  });
+  function setZoom(zoom) {
+    preview.classList.toggle("zoomed", zoom);
+    preview.scrollTop = preview.scrollLeft = 0;
+    one(".magnify").setAttribute("aria-pressed", String(zoom));
+    one(".magnify").title = zoom ? words.exit : words.zoom;
+    one(".magnify").setAttribute("aria-label", one(".magnify").title);
+    one(".magnify use").setAttribute("href", zoom ? "#shrink" : "#zoom");
+  }
+  function changeChapter(next, animate = true) {
+    chapter = (next + items.length) % items.length;
+    const [title, note] = words.tabs[chapter];
+    const imageKey = items[chapter][0];
+    const src = window.AIEmbeddedScreens?.[imageKey] ?? ("media/" + imageKey + ".webp");
+    chapters.forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(chapter === i));
+      button.querySelector("span").setAttribute("aria-hidden", String(chapter !== i));
+    });
+    one(".mobile-note").textContent = note;
+    one("#counter").textContent = (chapter + 1) + " / " + items.length;
+    one("#screen-name").textContent = title;
+    const screen = one("#screen");
+    if (screen.getAttribute("src") !== src) {
+      screen.src = src;
+      if (animate && !reduceMotion.matches) {
+        screen.animate?.([{opacity:.55,transform:"scale(1.018)"},{opacity:1,transform:"scale(1)"}],
+          {duration:360,easing:"ease-out"});
+      }
+    }
+    screen.alt = title + " · " + words.screenLabel;
+    if (viewer.open) {
+      one(".viewport img").src = src;
+      one(".viewport img").alt = screen.alt;
+      setZoom(false);
+    }
+  }
+  one("#enlarge").addEventListener("click", () => {
+    viewer.showModal();
+    changeChapter(chapter, false);
+  });
+  one(".previous").addEventListener("click", () => changeChapter(chapter-1));
+  one(".next").addEventListener("click", () => changeChapter(chapter+1));
+  viewer.addEventListener("keydown", event => {
+    if (preview.classList.contains("zoomed")) return;
+    if (event.key === "ArrowLeft") changeChapter(chapter - 1);
+    if (event.key === "ArrowRight") changeChapter(chapter + 1);
+  });
+  for (const control of all(".magnify,.viewport img")) {
+    control.addEventListener("click", () => setZoom(!preview.classList.contains("zoomed")));
+  }
+  one("#privacy").addEventListener("click", () => policy.showModal());
+  for (const dialog of [policy, viewer]) {
+    dialog.querySelector(".close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+  }
+  one("#copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(words.email);
+      one("#feedback").textContent = words.copied;
+      clearTimeout(clearFeedback);
+      clearFeedback = setTimeout(() => { one("#feedback").textContent = ""; }, 1800);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(one(".contact [data-email]"));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+    }
+  });
+
+  function message(key) {
+    failure.dataset.message = key;
+    failure.firstChild.textContent = words[key];
+    failure.hidden = false;
+  }
+  function invalid(field, key) {
+    const el = one("#" + field);
+    const error = one("#" + field + "-error");
+    el.setAttribute("aria-invalid", String(Boolean(key)));
+    error.hidden = !key;
+    if (key) {
+      error.dataset.t = key;
+      error.textContent = words[key];
+    }
+  }
+  form.addEventListener("input", event => {
+    invalid(event.target.id, null);
+    failure.hidden = true;
+  });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (send.disabled) return;
+    const name = one("#name").value.trim();
+    const contact = one("#contact").value.trim();
+    const fields = window.checkRequest({name,contact});
+    invalid("name", fields.name);
+    invalid("contact", fields.contact);
+    if (fields.name || fields.contact) {
+      one(fields.name ? "#name" : "#contact").focus();
+      return;
+    }
+    if (root.dataset.pages === "true") {
+      // On Pages the visitor sends the draft. Opening a mail app is not a receipt.
+      const body = [words.mailRequest, "", words.name + " — " + name, words.contact + " — " + contact].join("\r\n");
+      one("#mail-help").hidden = false;
+      const query = "subject=" + encodeURIComponent(words.mailSubject) + "&body=" + encodeURIComponent(body);
+      location.href = "mailto:" + words.email + "?" + query;
+      return;
+    }
+    if (root.dataset.standalone || !/^https?:$/.test(location.protocol)) return message("offline");
+    const body = JSON.stringify({name, contact, lang:root.lang});
+    failure.hidden = true;
+    send.disabled = true;
+    send.textContent = words.sending;
+    for (const field of form.querySelectorAll("input")) field.readOnly = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    try {
+      const result = await fetch("./api/requests", {
+        method:"POST", headers:{"Content-Type":"application/json"}, body, signal:controller.signal
+      });
+      if (!result.ok || (await result.json()).saved !== true) throw new Error("Unavailable");
+      form.reset();
+      form.hidden = true;
+      success.hidden = false;
+      success.focus({preventScroll:true});
+    } catch {
+      message("error");
+    } finally {
+      clearTimeout(timeout);
+      send.disabled = false;
+      send.textContent = words.send;
+      for (const field of form.querySelectorAll("input")) field.readOnly = false;
+    }
+  });
+  one(".again").addEventListener("click", () => {
+    form.hidden = false;
+    success.hidden = true;
+    one("#name").focus({preventScroll:true});
+  });
+  translate(locale());
+  introduceDemo();
+})();

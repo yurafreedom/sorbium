@@ -1,0 +1,10 @@
+{
+  "name": "sorbium",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "build": "node scripts/render.mjs --pages",
+    "test": "npm run build && node scripts/check-pages.mjs"
+  }
+}
