@@ -9,7 +9,7 @@ const source = pages ? "src/index.html" : join(outputDir, "index.html");
 const scope = {window:{}};
 vm.runInNewContext(await readFile(join(outputDir,"content.js"),"utf8"),scope);
 const copy = scope.window.AICopy;
-const words = copy.ru;
+const words = copy.en;
 const output = join(outputDir, "index.html");
 const get = (dict,key) => key.split(".").reduce((obj,k) => obj[k],dict);
 const escape = text => text.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -17,7 +17,7 @@ const styles = await readFile(join(outputDir,"style.css"),"utf8");
 let template = await readFile(source, "utf8");
 if (pages) {
   template = template
-    .replace('<html lang="ru">','<html lang="ru" data-pages="true">')
+    .replace('<html lang="en">','<html lang="en" data-pages="true">')
     .replace('  <title>', '  <link rel="canonical" href="https://sachenkolabs.tech/sorbium/">\n  <title>')
     .replace('action="api/requests"', 'action="mailto:' + escape(words.email) + '" enctype="text/plain"')
     .replace('data-t="formBody"', 'data-t="mailBody"')

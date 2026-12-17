@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru" data-pages="true">
+<html lang="en" data-pages="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#09080f">
   <link rel="canonical" href="https://sachenkolabs.tech/sorbium/">
-  <title>Sorbium — студия для создания фото и видео с ИИ</title>
-  <meta name="description" content="Sorbium собирает промпты, помогает выбрать кадры и превратить раскадровку в видео.">
+  <title>Sorbium — a studio for AI images and video</title>
+  <meta name="description" content="Sorbium writes prompts from your brief, helps you pick the right frames and turns your storyboard into a video.">
   <link rel="icon" type="image/png" sizes="144x144" href="sorbium.png">
   <link rel="preload" href="fonts/inter-tight.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/literata.ttf" as="font" type="font/ttf" crossorigin>
@@ -141,7 +141,8 @@ header {
 .positions a:is(:hover,:focus-visible)::before { opacity: 1 }
 
 /* Each independent anchor stays in document flow when its section is pinned. */
-.anchor { scroll-snap-align: start }
+/* The last section must allow free scrolling all the way through its footer. */
+.anchor:not(#access) { scroll-snap-align: start }
 .slide {
   position: sticky;
   top: var(--pin,0px);
@@ -366,24 +367,32 @@ html:has(dialog[open]) { overflow: hidden }
 
 /* Early access */
 .signup {
+  position: relative;
+  top: auto;
   background-image: radial-gradient(ellipse 43% 37% at 65% 100%, #e97ca852,transparent 75%),
     radial-gradient(ellipse 52% 59% at 67% 90%, #7242c05e,transparent 82%);
 }
-.signup .stage { min-height: calc(100svh - 1px); display: flex; flex-direction: column; padding-block: calc(var(--head) + 46px) 0 }
+.signup .stage { min-height: calc(100svh - 1px); display: flex; flex-direction: column; padding-block: calc(var(--head) + clamp(18px, 3.4svh, 36px)) 0 }
 .offer { width: min(1080px, 100%); margin: auto; grid-template-columns: 1.12fr 1fr; gap: min(8vw, 106px) }
 .glass, #policy { border-radius: 28px; border: 1px solid #d5c9ff29; background: linear-gradient(140deg,#292431f0,#14121ce8 68%,#1b1725f5); box-shadow: 0 14px 48px #0005, inset 0 1px 1px #fff1; padding: clamp(26px, 2.65vw, 44px) }
+.glass { padding: clamp(22px, 3.2svh, 32px) clamp(24px, 2.4vw, 36px); border-radius: 23px }
+.offer h2 { font-size: clamp(26px, 3.8svh, 32px); line-height: 1.16 }
+.offer .eyebrow { margin-bottom: 12px }
+.offer .body-copy { margin-top: 1em; font-size: 16px; line-height: 1.55 }
+.offer .muted { margin-top: .85em; font-size: 14px; line-height: 1.5 }
+#request > p:not(.fine), .success > p { font-size: 15px; line-height: 1.48 }
 .price { display: flex; gap: 13px; align-items: center; margin-top: 25px; color: #c9c4d6; font-size: 1.1rem }
 .price b { font-weight: 500; font-size: 1.65rem; line-height: 1.18; color: white; letter-spacing: -.025em }
 .glass p, #policy p { color: var(--dim); margin-top: .55em }
-.glass label { display: block; margin-block: 20px 7px; font-size: .94rem; font-weight: 490; color: #e2ddea }
-.glass input { scroll-margin-top: calc(var(--head) + 40px); width: 100%; border-radius: 12px; padding: 0 15px; height: 49px; border: 1px solid #ffffff29; background: #15141c; transition: border-color .2s }
+.glass label { display: block; margin-block: 14px 5px; font-size: .9rem; font-weight: 490; color: #e2ddea }
+.glass input { scroll-margin-top: calc(var(--head) + 18px); width: 100%; border-radius: 11px; padding: 0 14px; height: 45px; border: 1px solid #ffffff29; background: #15141c; transition: border-color .2s }
 .glass input:focus { border-color: var(--accent); outline: 3px solid #a788ed1e }
 .glass input[aria-invalid=true] { border-color: #ff9eb0 }
 .error { display: block; font-size: .9rem; margin-top: 6px; color: #ffadbd }
 .error a { text-decoration: underline }
-.glass .button { margin-top: 25px; width: 100%; min-height: 48px; font-size: 1.035rem }
-.fine, #privacy { font-size: .875rem; text-align: center }
-.glass .fine { margin: 16px 0 0 }
+.glass .button { margin-top: 18px; width: 100%; min-height: 45px; font-size: 1rem }
+.fine, #privacy { font-size: .83rem; text-align: center }
+.glass .fine { margin: 10px 0 0 }
 #mail-help { font-size: .92rem; text-align: center; margin-top: 14px }
 #mail-help a { color: var(--accent); text-decoration: underline; text-underline-offset: .16em }
 #privacy { display: block; margin: 4px auto 0; padding-block: 3px; text-decoration: underline; text-decoration-color: #bcb3cc77; text-underline-offset: .2em; color: #cdc6d9 }
@@ -400,22 +409,22 @@ html:has(dialog[open]) { overflow: hidden }
 #policy a { display: inline-block; margin-top: 18px; color: var(--accent) }
 #policy .close { position: absolute; top: 13px; right: 13px }
 /* Contact cards use the labels, values and copy control from engineering.html. */
-footer { width: min(100%,1080px); margin: clamp(34px,5svh,64px) auto 0; padding-block: 20px max(24px,env(safe-area-inset-bottom)); border-top: 1px solid var(--line) }
+footer { width: min(100%,1080px); margin: clamp(16px,3svh,36px) auto 0; padding-block: 15px max(16px,env(safe-area-inset-bottom)); border-top: 1px solid var(--line) }
 .contact { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr)); gap: 12px }
-.contact .card { position: relative; display: grid; gap: 6px; align-content: start; min-width: 0; padding: 16px 18px; border: 1px solid #37303a; border-radius: 10px; background: #111018; transition: border-color .2s }
+.contact .card { position: relative; display: grid; gap: 5px; align-content: center; min-width: 0; padding: 12px 16px; border: 1px solid #37303a; border-radius: 10px; background: #111018; transition: border-color .2s }
 .contact .card:hover, .contact .card:focus-visible { border-color: #7a6889 }
 .kicker { color: #b1aab9 }
 .contact .val { font: 400 15px/1.55 var(--font-mono); color: #f3f1fa; user-select: all; overflow-wrap: anywhere }
-#copy { justify-self: start; font: 500 13px var(--font-ui); padding: 4px 10px; border: 1px solid #5a5060; border-radius: 6px; color: #c6c1cc }
-#feedback { position: absolute; left: 130px; bottom: 20px; font-size: 13px; color: var(--accent) }
-.legal { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 1.6; color: #b1aab9 }
+#copy { position: absolute; top: 7px; right: 12px; font: 500 13px var(--font-ui); padding: 4px 10px; border: 1px solid #5a5060; border-radius: 6px; color: #c6c1cc }
+#feedback { position: absolute; right: 12px; top: 7px; font-size: 13px; color: var(--accent); background: #111018; line-height: 26px; text-align: right; pointer-events: none }
+#feedback:not(:empty) { min-width: 112px }
+.legal { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 1.45; color: #b1aab9 }
 .legal a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
 address { font-style: normal; margin-top: 4px }
 #copy:hover, .contact a:hover, .legal a:hover { color: #e6d2ff }
 @media (max-width: 845px) {
   .contact { grid-template-columns: 1fr }
   .contact .card { padding-block: 12px }
-  #feedback { bottom: 16px }
 }
 @media (min-width: 961px) and (max-height: 810px) {
   .bar { min-height: 63px }
@@ -423,12 +432,35 @@ address { font-style: normal; margin-top: 4px }
   .hero .stage { padding-block: calc(var(--head) + 3.05svh) 4px }
   .bezel { margin-top: 3svh; width: min(100%,1040px,max(570px,(88svh - var(--head) - 145px) * 1.6)) }
   .sub { margin-top: 11px; font-size: 1.125rem }
-  .workspace .stage,.signup .stage,.framing .stage { padding-top: calc(var(--head) + 27px) }
+  .workspace .stage,.framing .stage { padding-top: calc(var(--head) + 27px) }
   .workspace .stage,.framing .stage { padding-bottom: 30px }
   .tour { margin-top: 3.9svh }
   .chapter { padding-block: 9px }
-  .glass { padding: 26px 30px }
-  .glass label { margin-top: 16px }
+  .signup .stage { padding-top: calc(var(--head) + 15px) }
+  .glass { padding: clamp(15px, 2.7svh, 22px) 26px }
+  .offer .price { margin-top: 16px; font-size: 1rem }
+  .offer .price b { font-size: 1.5rem }
+  .glass label { margin-block: 10px 4px }
+  .glass input { height: 41px }
+  .glass .button { margin-top: 14px; min-height: 42px }
+  .glass .fine { margin-top: 8px }
+  #privacy { margin-top: 1px }
+  footer { margin-top: 16px; padding-block: 12px max(12px,env(safe-area-inset-bottom)) }
+  .contact .card { padding-block: 10px }
+  .contact .val { font-size: 14px }
+  #copy, #feedback { top: 5px }
+  .legal { margin-top: 9px }
+  address { margin-top: 1px }
+}
+@media (min-width: 961px) and (max-height: 660px) {
+  .offer .eyebrow { margin-bottom: 8px }
+  .offer .price { margin-top: 12px }
+  .offer .body-copy { font-size: 15px; margin-top: .8em }
+  .offer .muted { margin-top: .7em }
+  .glass { padding-block: 14px }
+  .glass label { margin-top: 7px }
+  .glass p { margin-top: .3em }
+  footer { margin-top: 12px; padding-block: 9px max(10px,env(safe-area-inset-bottom)) }
 }
 @media (max-width: 1090px) {
   #nav { padding: 0; gap: 20px }
@@ -618,64 +650,64 @@ address { font-style: normal; margin-top: 4px }
   </svg>
   <header>
     <div class="notice">
-      <span><i class="flag" aria-hidden="true"></i><span data-t="notice">Поддерживаем Украину</span></span>
-      <span data-t="limit">Продукт недоступен гражданам РФ</span>
+      <span><i class="flag" aria-hidden="true"></i><span data-t="notice">We support Ukraine</span></span>
+      <span data-t="limit">This product is unavailable to Russian citizens</span>
     </div>
     <div class="bar wrap">
-      <a class="brand" href="#demo" data-label="back" aria-label="К началу"><img src="sorbium.png" alt="" width="30" height="30">Sorbium</a>
-      <nav id="nav" data-label="move" aria-label="Перейти к разделу">
-        <a href="#demo" data-t="nav.0" aria-current="location">Демо</a>
-        <a href="#check" data-t="nav.1">Проверка кадра</a>
-        <a href="#studio" data-t="nav.2">Студия</a>
-        <a href="#access" data-t="nav.3">Ранний доступ</a>
+      <a class="brand" href="#demo" data-label="back" aria-label="Back to top"><img src="sorbium.png" alt="" width="30" height="30">Sorbium</a>
+      <nav id="nav" data-label="move" aria-label="Go to section">
+        <a href="#demo" data-t="nav.0" aria-current="location">Demo</a>
+        <a href="#check" data-t="nav.1">Frame check</a>
+        <a href="#studio" data-t="nav.2">Studio</a>
+        <a href="#access" data-t="nav.3">Early access</a>
       </nav>
       <div class="actions">
         <div class="locale">
-          <button id="languages" aria-expanded="false" aria-controls="options" data-label="language" aria-label="Выбрать язык"><svg><use href="#globe"/></svg><span id="locale">RU</span><svg><use href="#down"/></svg></button>
+          <button id="languages" aria-expanded="false" aria-controls="options" data-label="language" aria-label="Choose language"><svg><use href="#globe"/></svg><span id="locale">EN</span><svg><use href="#down"/></svg></button>
           <div class="pop" id="options" hidden>
-            <button lang="ru" data-lang="ru">Русский</button>
-            <button lang="uk" data-lang="uk">Українська</button>
             <button lang="en" data-lang="en">English</button>
+            <button lang="uk" data-lang="uk">Українська</button>
+            <button lang="ru" data-lang="ru">Русский</button>
           </div>
         </div>
-        <a class="button" href="#access" data-t="join">Записаться</a>
-        <button class="menu" data-label="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg><use href="#bars"/></svg></button>
+        <a class="button" href="#access" data-t="join">Get early access</a>
+        <button class="menu" data-label="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#bars"/></svg></button>
       </div>
     </div>
   </header>
-  <nav class="positions" data-label="move" aria-label="Перейти к разделу">
-    <a href="#demo" data-label="nav.0" aria-label="Демо" aria-current="location"></a>
-    <a href="#check" data-label="nav.1" aria-label="Проверка кадра"></a>
-    <a href="#studio" data-label="nav.2" aria-label="Студия"></a>
-    <a href="#access" data-label="nav.3" aria-label="Ранний доступ"></a>
+  <nav class="positions" data-label="move" aria-label="Go to section">
+    <a href="#demo" data-label="nav.0" aria-label="Demo" aria-current="location"></a>
+    <a href="#check" data-label="nav.1" aria-label="Frame check"></a>
+    <a href="#studio" data-label="nav.2" aria-label="Studio"></a>
+    <a href="#access" data-label="nav.3" aria-label="Early access"></a>
   </nav>
   <main>
     <div class="anchor" id="demo"></div>
     <section class="slide hero" aria-labelledby="hero-title">
       <div class="wrap stage">
-        <h1 id="hero-title"><span data-t="hero.0">От брифа до </span><span class="ink" data-t="hero.1">готового ролика</span></h1>
-        <p class="sub" data-t="sub">Sorbium собирает промпты, помогает выбрать кадры и превратить раскадровку в видео.</p>
+        <h1 id="hero-title"><span data-t="hero.0">From brief to </span><span class="ink" data-t="hero.1">final cut</span></h1>
+        <p class="sub" data-t="sub">Sorbium writes prompts from your brief, helps you pick the right frames and turns your storyboard into a video.</p>
         <div class="bezel">
-          <div id="player" class="player cover" role="group" data-label="demo" aria-label="Демо приложения">
-            <video id="movie" poster="media/demo-start.webp" controls muted playsinline preload="none" data-label="demo" aria-label="Демо приложения" src="media/demo.mp4"></video>
+          <div id="player" class="player cover" role="group" data-label="demo" aria-label="Product demo">
+            <video id="movie" poster="media/demo-start.webp" controls muted playsinline preload="none" data-label="demo" aria-label="Product demo" src="media/demo.mp4"></video>
             <img class="poster" src="media/demo-start.webp" fetchpriority="high" width="1600" height="1000" alt="">
-            <div class="film-label"><svg><use href="#film"/></svg><span data-t="demo">Демо приложения</span></div>
-            <button class="big-play" data-label="play" aria-label="Смотреть демо"><svg><use href="#play"/></svg><span data-t="play">Смотреть демо</span></button>
+            <div class="film-label"><svg><use href="#film"/></svg><span data-t="demo">Product demo</span></div>
+            <button class="big-play" data-label="play" aria-label="Play demo"><svg><use href="#play"/></svg><span data-t="play">Play demo</span></button>
             <div class="captions" hidden><span></span></div>
             <div class="controls">
-              <button class="toggle" data-label="play" aria-label="Смотреть демо"><svg><use href="#play"/></svg></button>
+              <button class="toggle" data-label="play" aria-label="Play demo"><svg><use href="#play"/></svg></button>
               <span class="timer"><span id="now">0:00</span> <span>/</span> <span id="end">0:46</span></span>
-              <input type="range" id="seek" data-label="seek" aria-label="Позиция воспроизведения" min="0" max="46.13" step="0.01" value="0">
-              <button id="speed" data-label="speed" aria-label="Скорость">1×</button>
-              <button id="subtitles" aria-pressed="true" data-label="cc" aria-label="Субтитры"><svg><use href="#cc"/></svg></button>
-              <button id="fullscreen" data-label="full" aria-label="На весь экран"><svg><use href="#expand"/></svg></button>
+              <input type="range" id="seek" data-label="seek" aria-label="Playback position" min="0" max="46.13" step="0.01" value="0">
+              <button id="speed" data-label="speed" aria-label="Playback speed">1×</button>
+              <button id="subtitles" aria-pressed="true" data-label="cc" aria-label="Captions"><svg><use href="#cc"/></svg></button>
+              <button id="fullscreen" data-label="full" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
             </div>
             <div class="problem" hidden role="alert">
-              <p data-t="demoError">Не удалось загрузить видео.</p><button data-t="retry" class="button">Повторить</button>
+              <p data-t="demoError">The video couldn’t load.</p><button data-t="retry" class="button">Try again</button>
             </div>
           </div>
         </div>
-        <a href="#check" class="scroll" data-label="next" aria-label="Дальше"><svg><use href="#down"/></svg></a>
+        <a href="#check" class="scroll" data-label="next" aria-label="Next"><svg><use href="#down"/></svg></a>
       </div>
     </section>
 
@@ -683,23 +715,23 @@ address { font-style: normal; margin-top: 4px }
     <section class="slide framing" aria-labelledby="check-title">
       <div class="wrap stage split">
         <div class="intro">
-          <p class="eyebrow"><svg><use href="#crop"/></svg><span data-t="compare">Проверка кадра</span></p>
-          <h2 id="check-title"><span data-t="check.0">Что попадёт</span> <span data-t="check.1" class="ink">в готовый ролик?</span></h2>
-          <p data-t="checkBody" class="body-copy">Клиент просит показать закат и льняную рубашку в Reels. Посмотри, что произойдёт с этой сценой после обрезки и наезда камеры.</p>
-          <p data-t="choice" class="muted">Sorbium поможет заметить риск до платной генерации видео. Решение остаётся за тобой.</p>
+          <p class="eyebrow"><svg><use href="#crop"/></svg><span data-t="compare">Frame check</span></p>
+          <h2 id="check-title"><span data-t="check.0">What makes it</span> <span data-t="check.1" class="ink">into the final cut?</span></h2>
+          <p data-t="checkBody" class="body-copy">Your client wants a Reel with a linen shirt and the setting sun. See what happens to this shot when you crop it and move the camera closer.</p>
+          <p data-t="choice" class="muted">Sorbium helps spot risks before you pay for video generation. You make the call.</p>
         </div>
         <div class="lab">
-          <div class="modes" role="group" data-label="compare" aria-label="Проверка кадра">
-            <button data-mode="0"><svg><use href="#wide"/></svg><span data-t="modes.0">Оригинал</span></button>
-            <button data-mode="1"><svg><use href="#crop"/></svg><span data-t="modes.1">Кроп 9:16</span></button>
-            <button data-mode="2"><svg><use href="#zoom"/></svg><span data-t="modes.2">Наезд</span></button>
+          <div class="modes" role="group" data-label="compare" aria-label="Frame check">
+            <button data-mode="0"><svg><use href="#wide"/></svg><span data-t="modes.0">Original</span></button>
+            <button data-mode="1"><svg><use href="#crop"/></svg><span data-t="modes.1">9:16 crop</span></button>
+            <button data-mode="2"><svg><use href="#zoom"/></svg><span data-t="modes.2">Push-in</span></button>
           </div>
-          <figure id="example" data-state="1" data-label="example" aria-label="Пример для Reels">
+          <figure id="example" data-state="1" data-label="example" aria-label="Reels example">
             <img src="media/dusk.webp" alt="" width="1672" height="941">
             <div class="crop"><span>9:16</span></div>
-            <figcaption data-t="mockCaption">Коллекция из льна</figcaption>
+            <figcaption data-t="mockCaption">Linen collection</figcaption>
           </figure>
-          <div class="observation" aria-live="polite"><svg><use href="#info"/></svg><p id="observation" data-t="notes.1">В вертикальном кадре осталось лицо, а солнце исчезло. Для Reels стоит сразу поставить героиню ближе к закату.</p></div>
+          <div class="observation" aria-live="polite"><svg><use href="#info"/></svg><p id="observation" data-t="notes.1">The vertical crop keeps her face but loses the sun. For Reels, frame the model closer to the sun from the start.</p></div>
         </div>
       </div>
     </section>
@@ -707,16 +739,16 @@ address { font-style: normal; margin-top: 4px }
     <div class="anchor" id="studio"></div>
     <section class="slide workspace" aria-labelledby="studio-title">
       <div class="wrap stage">
-        <p class="eyebrow"><img src="sorbium.png" alt="" width="20" height="20"><span data-t="studio">Внутри Sorbium</span></p>
-        <h2 id="studio-title"><span data-t="workflow.0">Один проект</span> <span class="ink" data-t="workflow.1">от идеи до сдачи</span></h2>
+        <p class="eyebrow"><img src="sorbium.png" alt="" width="20" height="20"><span data-t="studio">Inside Sorbium</span></p>
+        <h2 id="studio-title"><span data-t="workflow.0">One project</span> <span class="ink" data-t="workflow.1">from idea to delivery</span></h2>
         <div class="tour">
-          <div id="chapters" role="group" data-label="studio" aria-label="Внутри Sorbium"></div>
-          <figure class="prototype" data-label="prototype" aria-label="Прототип">
-            <button id="enlarge" data-label="zoom" aria-label="Увеличить экран" aria-haspopup="dialog">
+          <div id="chapters" role="group" data-label="studio" aria-label="Inside Sorbium"></div>
+          <figure class="prototype" data-label="prototype" aria-label="Prototype">
+            <button id="enlarge" data-label="zoom" aria-label="Enlarge screen" aria-haspopup="dialog">
               <img id="screen" width="1440" height="900" src="media/prompt.webp" loading="lazy" alt="">
               <span><svg><use href="#zoom"/></svg></span>
             </button>
-            <figcaption><span data-t="screenLabel">Экран прототипа на русском языке</span><span id="counter"></span></figcaption>
+            <figcaption><span data-t="screenLabel">Prototype screen in Russian</span><span id="counter"></span></figcaption>
           </figure>
           <p class="mobile-note" aria-live="polite"></p>
         </div>
@@ -728,43 +760,43 @@ address { font-style: normal; margin-top: 4px }
       <div class="wrap stage">
         <div class="offer">
           <div class="intro">
-            <p class="eyebrow"><svg><use href="#mail"/></svg><span data-t="access">Ранний доступ</span></p>
-            <h2 id="offer-title"><span data-t="offer.0">Первые три месяца</span> <span data-t="offer.1" class="ink">бесплатно</span></h2>
-            <p class="price"><b data-t="price">$11</b> <span data-t="prepay">разовая предоплата</span></p>
-            <p class="body-copy" data-t="offerBody">Sorbium ещё в разработке. После предоплаты ты попадёшь в лист ожидания и получишь доступ в числе первых. Три бесплатных месяца начнутся с момента открытия доступа.</p>
-            <p class="muted" data-t="extra">В бете для компьютера понадобятся свой аккаунт Higgsfield и API-ключ Anthropic. Генерации и запросы к ИИ оплачиваются отдельно.</p>
+            <p class="eyebrow"><svg><use href="#mail"/></svg><span data-t="access">Early access</span></p>
+            <h2 id="offer-title"><span data-t="offer.0">Your first three</span> <span data-t="offer.1" class="ink">months free</span></h2>
+            <p class="price"><b data-t="price">$11</b> <span data-t="prepay">one-time prepayment</span></p>
+            <p class="body-copy" data-t="offerBody">Sorbium is in development. Prepay to join the waitlist and be among the first to get in. Your three free months start when you get access.</p>
+            <p class="muted" data-t="extra">The desktop beta requires your own Higgsfield account and Anthropic API key. Generation credits and AI usage are billed separately.</p>
           </div>
           <div class="glass">
             <form id="request" method="post" action="mailto:yura@sachenkolabs.tech" enctype="text/plain" novalidate>
-              <h3 data-t="formTitle">Оставь заявку</h3>
-              <p data-t="mailBody">Мы подготовим письмо. Отправь его из своей почты, и мы сообщим, когда откроется предоплата.</p>
-              <label for="name" data-t="name">Имя</label>
-              <input id="name" name="name" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="name-error" data-hint="nameHint" placeholder="Как тебя зовут?">
+              <h3 data-t="formTitle">Request early access</h3>
+              <p data-t="mailBody">We’ll prepare a draft. Send it from your email app and we’ll let you know when prepayment opens.</p>
+              <label for="name" data-t="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="name-error" data-hint="nameHint" placeholder="Your name">
               <span class="error" id="name-error" hidden></span>
-              <label for="contact" data-t="contact">Email или Telegram</label>
-              <input id="contact" name="contact" type="text" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="contact-error" data-hint="contactHint" placeholder="name@example.com или @username">
+              <label for="contact" data-t="contact">Email or Telegram</label>
+              <input id="contact" name="contact" type="text" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="contact-error" data-hint="contactHint" placeholder="name@example.com or @username">
               <span class="error" id="contact-error" hidden></span>
               <div class="error" id="failure" role="alert" hidden><span></span> <a data-email href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a></div>
-              <button class="button" type="submit" data-t="mailSubmit">Открыть почту</button>
-              <p class="fine" data-t="noCharge">Сейчас ничего платить не нужно.</p>
-            <div id="mail-help" role="status" hidden><span data-t="mailHelp">Почта не открылась? Напиши напрямую</span><br><a data-email href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a> · <a data-link="telegram" href="https://t.me/yurii_sachenko" target="_blank" rel="noopener">Telegram</a></div>
+              <button class="button" type="submit" data-t="mailSubmit">Open email app</button>
+              <p class="fine" data-t="noCharge">No payment is due today.</p>
+            <div id="mail-help" role="status" hidden><span data-t="mailHelp">No email app? Contact us directly</span><br><a data-email href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a> · <a data-link="telegram" href="https://t.me/yurii_sachenko" target="_blank" rel="noopener">Telegram</a></div>
             </form>
             <div class="success" hidden tabindex="-1" role="status">
               <div class="stamp"><svg><use href="#tick"/></svg></div>
-              <h3 data-t="done">Заявка принята</h3>
-              <p data-t="confirm">Сообщим, когда станет доступна предоплата $11. До оплаты место в листе ожидания не подтверждено.</p>
-              <div class="locked"><svg><use href="#lock"/></svg><span data-t="payment">Оплата через WayForPay пока закрыта</span></div>
-              <button class="again" data-t="again">Оставить другую заявку</button>
+              <h3 data-t="done">Request received</h3>
+              <p data-t="confirm">We’ll let you know when you can prepay $11. Your waitlist spot is confirmed only after payment.</p>
+              <div class="locked"><svg><use href="#lock"/></svg><span data-t="payment">WayForPay payments are not open yet</span></div>
+              <button class="again" data-t="again">Send another request</button>
             </div>
-            <button id="privacy" data-t="privacy" aria-haspopup="dialog">Как мы используем данные</button>
+            <button id="privacy" data-t="privacy" aria-haspopup="dialog">How we use your data</button>
           </div>
         </div>
         <footer>
-          <div class="contact" data-label="contacts" aria-label="Связаться с Юрой" role="group">
+          <div class="contact" data-label="contacts" aria-label="Contact Yura" role="group">
             <div class="card">
-              <span class="kicker" data-t="mailLabel">Почта</span>
+              <span class="kicker" data-t="mailLabel">Email</span>
               <a class="val" data-email href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>
-              <button id="copy" data-label="copy" aria-label="Скопировать почту" data-t="copyButton">Копировать</button>
+              <button id="copy" data-label="copy" aria-label="Copy email" data-t="copyButton">Copy</button>
               <span role="status" id="feedback"></span>
             </div>
             <a class="card" data-link="telegram" href="https://t.me/yurii_sachenko" target="_blank" rel="noopener">
@@ -775,26 +807,26 @@ address { font-style: normal; margin-top: 4px }
             </a>
           </div>
           <div class="legal">
-            <div><span data-t="legal">© 2026 Hughlings OÜ · Регистрационный код 17603435</span><address lang="en" data-t="address">Padriku tee 12/3-4, 11912 Tallinn, Estonia</address></div>
-            <a id="portfolio" href="https://sachenkolabs.tech/ru/engineering.html" data-t="brand" target="_blank" rel="noopener">Сайт разработчика</a>
+            <div><span data-t="legal">© 2026 Hughlings OÜ · Estonian registry code 17603435</span><address lang="en" data-t="address">Padriku tee 12/3-4, 11912 Tallinn, Estonia</address></div>
+            <a id="portfolio" href="https://sachenkolabs.tech/en/engineering.html" data-t="brand" target="_blank" rel="noopener">Developer’s site</a>
           </div>
         </footer>
       </div>
     </section>
   </main>
   <dialog id="policy" aria-labelledby="policy-title">
-    <button class="close" data-label="close" aria-label="Закрыть" autofocus><svg><use href="#x"/></svg></button>
-    <h3 id="policy-title" data-t="privacy">Как мы используем данные</h3>
-    <p data-t="mailPrivacy">Сайт не сохраняет данные формы. Если ты отправишь письмо, Hughlings OÜ использует имя и контакт для связи по поводу раннего доступа к Sorbium. Изменить или удалить данные можно по запросу на yura@sachenkolabs.tech.</p>
+    <button class="close" data-label="close" aria-label="Close" autofocus><svg><use href="#x"/></svg></button>
+    <h3 id="policy-title" data-t="privacy">How we use your data</h3>
+    <p data-t="mailPrivacy">This page does not store your form details. If you send the email, Hughlings OÜ will use your name and contact details to get in touch about early access to Sorbium. To update or delete your details, email yura@sachenkolabs.tech.</p>
     <a data-email href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>
   </dialog>
   <dialog id="viewer" aria-labelledby="screen-name">
     <div class="viewer-bar">
-      <button class="previous" data-label="prev" aria-label="Назад"><svg><use href="#down"/></svg></button>
+      <button class="previous" data-label="prev" aria-label="Previous"><svg><use href="#down"/></svg></button>
       <b id="screen-name"></b>
-      <button class="next" data-label="next" aria-label="Дальше"><svg><use href="#down"/></svg></button>
-      <button class="magnify" data-label="zoom" aria-label="Увеличить экран" aria-pressed="false"><svg><use href="#zoom"/></svg></button>
-      <button class="close" data-label="close" aria-label="Закрыть" autofocus><svg><use href="#x"/></svg></button>
+      <button class="next" data-label="next" aria-label="Next"><svg><use href="#down"/></svg></button>
+      <button class="magnify" data-label="zoom" aria-label="Enlarge screen" aria-pressed="false"><svg><use href="#zoom"/></svg></button>
+      <button class="close" data-label="close" aria-label="Close" autofocus><svg><use href="#x"/></svg></button>
     </div>
     <div class="viewport"><img loading="lazy" src="media/prompt.webp" width="1440" height="900" alt=""></div>
   </dialog>

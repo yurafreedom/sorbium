@@ -15,7 +15,7 @@ window.installDemo = function installDemo() {
   const full = frame.querySelector("#fullscreen");
   const problem = frame.querySelector(".problem");
   const rates = [1, 1.25, 1.5, 2, 0.75];
-  let words = window.AICopy.ru;
+  let words = window.AICopy.en;
   let timer;
   let queuedSeek = null;
   let started = false;

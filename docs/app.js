@@ -31,13 +31,9 @@
   let clearFeedback;
 
   function locale() {
-    const requested = new URLSearchParams(location.search).get("lang");
-    let value = requested;
-    if (!requested) {
-      try { value = localStorage.getItem("sorbium-language"); } catch {}
-    }
+    const value = new URLSearchParams(location.search).get("lang");
     if (value === "ua") return "uk";
-    return Object.hasOwn(window.AICopy, value) ? value : "ru";
+    return ["ru","uk","en"].includes(value) ? value : "en";
   }
   function translate(lang) {
     words = window.AICopy[lang];
@@ -91,7 +87,6 @@
   });
   all("[data-lang]").forEach(button => button.addEventListener("click", () => {
     const lang = button.dataset.lang;
-    try { localStorage.setItem("sorbium-language", lang); } catch {}
     const url = new URL(location.href);
     url.searchParams.set("lang", lang);
     if (!root.dataset.standalone && /^https?:$/.test(location.protocol)) history.replaceState(null, "", url);
