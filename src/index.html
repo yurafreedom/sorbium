@@ -213,21 +213,26 @@
               <address lang="en" data-t="address"></address>
             </div>
             <div>
-              <strong data-t="seller"></strong>
-              <span lang="uk">ФОП Саченко Юрій Валерійович</span>
-              <span><span data-t="taxId"></span> <bdi>3653907213</bdi></span>
+              <div class="seller-line"><strong data-t="seller"></strong><a href="tel:+380751235750" dir="ltr" data-business="phone">+380 75 123 57 50</a></div>
+              <span lang="uk" data-business="name">ФОП Саченко Юрій Валерійович</span>
+              <span><span data-t="taxId"></span> <bdi data-business="tax">3653907213</bdi></span>
             </div>
             <div>
-              <strong lang="uk">Акціонерне товариство «УНІВЕРСАЛ БАНК»</strong>
+              <strong lang="uk" data-business="bank">Акціонерне товариство «УНІВЕРСАЛ БАНК»</strong>
               <div class="bank-codes">
-                <span><span data-t="bankCode"></span> <bdi>322001</bdi></span>
-                <span><span data-t="bankRegistry"></span> <bdi>21133352</bdi></span>
+                <span><span data-t="bankCode"></span> <bdi data-business="mfo">322001</bdi></span>
+                <span><span data-t="bankRegistry"></span> <bdi data-business="edrpou">21133352</bdi></span>
               </div>
-              <div class="iban">IBAN <bdi id="iban" dir="ltr">UA093220010000026005340044124</bdi>
+              <div class="iban">IBAN <bdi id="iban" dir="ltr" data-business="iban">UA093220010000026005340044124</bdi>
                 <button id="copy-iban" type="button" data-label="copyIban"><svg aria-hidden="true"><use href="#copy-icon"/></svg></button>
                 <span role="status" id="iban-feedback"></span>
               </div>
             </div>
+          </div>
+          <div class="doc-links" role="navigation" data-label="documents">
+            <a href="en/offer.html" aria-haspopup="dialog" data-doc="offer" data-t="offerLink"></a>
+            <a href="en/payments.html" aria-haspopup="dialog" data-doc="payments" data-t="paymentsLink"></a>
+            <a href="en/privacy.html" aria-haspopup="dialog" data-doc="privacy" data-t="privacyLink"></a>
           </div>
         </footer>
       </div>
@@ -237,8 +242,22 @@
     <button class="close" data-label="close" autofocus><svg><use href="#x"/></svg></button>
     <h3 id="policy-title" data-t="privacy"></h3>
     <p data-t="privacyBody"></p>
+    <a class="read-policy" href="en/privacy.html" aria-haspopup="dialog" data-doc="privacy" data-t="fullPrivacy"></a>
     <a data-email></a>
   </dialog>
+  <dialog id="reader" data-label="documents">
+    <div class="doc-bar">
+      <div class="doc-languages" role="group" data-label="language">
+        <button type="button" data-edition="en" lang="en" aria-label="English">EN</button>
+        <button type="button" data-edition="uk" lang="uk" aria-label="Українська">UA</button>
+        <button type="button" data-edition="ru" lang="ru" aria-label="Русский">RU</button>
+      </div>
+      <a id="open-doc" target="_blank" rel="noopener"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <button type="button" class="close" data-label="close" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <div class="doc-scroll" tabindex="0"></div>
+  </dialog>
+  <!-- DOCUMENT_TEMPLATES -->
   <dialog id="viewer" aria-labelledby="screen-name">
     <div class="viewer-bar">
       <button class="previous" data-label="prev"><svg><use href="#down"/></svg></button>

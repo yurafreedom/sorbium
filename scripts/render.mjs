@@ -3,6 +3,7 @@ import {readFile, writeFile, mkdir} from "node:fs/promises";
 import vm from "node:vm";
 import {join} from "node:path";
 import {createHash} from "node:crypto";
+import {legalPages} from "./legal.mjs";
 
 const pages = process.argv[2] === "--pages";
 const outputDir = pages ? "docs" : join(process.argv[2], "client");
@@ -43,7 +44,9 @@ if (pages) {
     .replace('</form>', '<div id="mail-help" role="status" hidden><span data-t="mailHelp"></span><br><a data-email></a> · <a data-link="telegram" target="_blank" rel="noopener">Telegram</a></div>\n            </form>');
   }
 }
+const documents = await legalPages({outputDir,template,copy,styles});
 const html = template
+  .replace("<!-- DOCUMENT_TEMPLATES -->", () => documents)
   .replace('<link rel="stylesheet" href="style.css">', () => '<style>\n' + styles + '\n</style>')
   .replace(/(<[a-z0-9]+[^>]* data-t="([^"]+)"[^>]*>)[^<]*(<\/[a-z0-9]+>)/g,
     (_,start,key,end) => start + escape(get(words,key)) + end)
@@ -79,6 +82,7 @@ for (const w of Object.values(copy)) {
     "#### " + w.privacy, w.privacyBody, "#### " + w.contacts,
     [w.email,w.telegram,w.profile,w.portfolio,w.legal + " · " + w.registry,w.address].join("  \n"),
     [w.seller,w.taxId,w.bankCode,w.bankRegistry,w.copyIban].join(" · "),
+    [w.documents,w.offerLink,w.paymentsLink,w.privacyLink,w.fullPrivacy,w.openDoc,w.editionDate,w.toSite].join(" · "),
     "#### Сообщения об ошибках",
     [w.invalidName,w.invalidContact,w.error,w.offline,w.demoError,w.retry].map(s => "- " + s).join("\n"),
     "#### Telegram", w.telegramPrivacy, w.telegramError, w.rateLimited,

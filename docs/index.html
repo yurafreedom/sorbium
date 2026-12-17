@@ -421,7 +421,7 @@ footer { width: min(100%,1080px); margin: clamp(16px,3svh,36px) auto 0; padding-
 .legal { margin-top: 14px; font-size: 13px; line-height: 1.45; color: #c2bbce; font-variant-numeric: tabular-nums }
 .legal > div { display: grid; min-width: 0; grid-template-columns: minmax(0,1fr); align-content: start; gap: 2px }
 .legal strong { color: #eeeaf7; font-weight: 550 }
-.company, .bank-codes { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px }
+.company, .bank-codes, .seller-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px }
 .bank-codes > span + span { border-left: 1px solid #ffffff40; padding-left: 12px; line-height: 1.05 }
 .legal a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
 address { font-style: normal }
@@ -638,6 +638,106 @@ address { font-style: normal }
   *,*::before,*::after { transition: none !important; animation: none !important }
 }
 
+/* Document links, reader and printable pages share the visual language of the data notice. */
+.doc-links { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 24px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font: 450 14px/1.5 var(--font-ui) }
+.doc-links a, .read-policy, #open-doc, .doc-back { color: var(--accent); text-underline-offset: 4px }
+.doc-links a:hover, .read-policy:hover, #open-doc:hover, .doc-back:hover { color: #f2e6ff; text-decoration: underline }
+footer .doc-links { justify-content: center; font-size: 13px; color: var(--dim) }
+footer .doc-links a { padding: 2px 0; color: #d6c8ee }
+footer .doc-links a:hover { color: #fff }
+#policy .read-policy { display: block; width: fit-content; text-decoration: underline }
+#policy a[data-email] { margin-top: 8px }
+#reader, .doc-page {
+  border-radius: 26px; border: 1px solid #d5c9ff30; color: #faf9ff;
+  background: linear-gradient(137deg,#292431,#17141e 50%,#1b1725);
+  box-shadow: 0 24px 84px #0008, inset 0 1px #ffffff0a;
+  --indent: clamp(25px,4vw,52px);
+}
+#reader { width: min(800px,94vw); max-width: none; max-height: none; overflow: hidden; padding: 0 }
+#reader[open] { display: flex; flex-direction: column; height: min(880px,90vh); height: min(880px,90dvh) }
+.doc-bar { display: flex; align-items: center; gap: 18px; flex: none; min-height: 68px; padding: 10px 18px 10px var(--indent); border-bottom: 1px solid var(--line); font-size: 14px }
+.doc-languages { display: inline-flex; gap: 2px; border-radius: 11px; padding: 3px; background: #0e0b145c; border: 1px solid var(--line) }
+.doc-languages > * { min-width: 39px; border-radius: 7px; text-align: center; color: #c9c1d7; font: 500 13px/31px var(--font-mono) }
+.doc-languages > :is(a,button):hover { background: #ffffff10; color: #fff }
+.doc-languages > :is([aria-current="page"],[aria-pressed="true"]) { background: #d7c5ff20; box-shadow: inset 0 0 0 1px #caa5ff47; color: #efdeff }
+#open-doc { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; padding: 8px 0 }
+#open-doc svg { width: 17px; height: 17px }
+#reader .close { color: #e5e1ed }
+.doc-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: #756783 transparent; scrollbar-width: thin; scroll-padding-block: 14px }
+.doc-scroll:focus-visible { outline: none; box-shadow: inset 0 0 0 1px #d4bcff61 }
+.document { padding: clamp(25px,4svh,43px) var(--indent) clamp(28px,5svh,52px); color: #cdc7d8; font: 400 16px/1.72 var(--font-text); overflow-wrap: anywhere }
+.document h1, .document h2 { color: #f9f8ff; max-width: none; margin: 0; letter-spacing: -.018em; text-wrap: pretty }
+.document h1 { font: 640 clamp(26px,3.25vw,36px)/1.2 var(--font-ui); margin-top: 10px }
+.document h2 { display: flex; gap: 12px; font: 590 20px/1.34 var(--font-ui); margin-top: 32px; align-items: baseline }
+.document h2 span { color: var(--accent); font: 450 13px/1.3 var(--font-mono); letter-spacing: .03em }
+.document p { margin-top: 12px; text-wrap: pretty }
+.document .doc-date { margin: 0; font: 450 12px/1.5 var(--font-mono); color: #d2baff }
+.document .doc-intro { color: #ece5f9; margin-top: 17px; padding-bottom: 24px; border-bottom: 1px solid var(--line); font-size: 1.06em; line-height: 1.63 }
+.document a { color: #d3bdff; text-decoration: underline; text-underline-offset: 3px }
+.document a:hover { color: #ffebfa }
+.doc-contact { display: grid; gap: 5px; padding: 20px; margin-top: 28px; border-radius: 15px; border: 1px solid var(--line); background-color: #0e0a1447; font: 420 15px/1.45 var(--font-ui); grid-template-columns: minmax(0,1fr) }
+.doc-contact a { width: fit-content; max-width: 100% }
+.doc-contact strong { color: #f9f8ff; font-weight: 560 }
+.doc-contact bdi { font: 400 .94em var(--font-mono); user-select: all }
+.document .doc-links { margin-top: 25px; padding-top: 20px; justify-content: space-between }
+.reading { scroll-snap-type: none; scroll-behavior: auto }
+.reading body { min-height: 100svh; background: radial-gradient(ellipse 75% 560px at 47% 0,#3924508a,transparent),var(--bg); padding: clamp(18px,4vw,64px) 18px }
+.doc-page { max-width: 840px; margin: auto }
+.doc-page .doc-bar { justify-content: space-between; padding: 15px var(--indent) }
+.doc-page .brand { font-size: 20px }
+.doc-page .brand img { width: 26px; height: 26px }
+.doc-page .doc-back { display: inline-block; margin: 0 var(--indent) 32px; font-size: 15px }
+@media (min-width: 961px) and (max-height: 810px) {
+  footer .doc-links { margin-top: 8px; padding-top: 0; border: 0 }
+  .signup .stage { padding-top: calc(var(--head) + 12px) }
+  footer { margin-top: 12px; padding-block: 10px max(9px,env(safe-area-inset-bottom)) }
+  .glass label { margin-top: 8px }
+}
+@media (min-width: 961px) and (max-height: 660px) {
+  .signup .stage { padding-top: calc(var(--head) + 8px) }
+  .glass { padding-block: 11px }
+  .glass label { margin-block: 5px 3px }
+  .glass .button { margin-top: 11px; min-height: 40px }
+  .glass .fine { margin-top: 6px }
+  .glass input { height: 39px }
+  footer { margin-top: 9px; padding-block: 8px max(7px,env(safe-area-inset-bottom)) }
+  footer .doc-links { margin-top: 5px }
+}
+@media (max-width: 630px) {
+  footer .doc-links { display: grid; gap: 0; justify-content: stretch; font-size: 14px }
+  footer .doc-links a { padding-block: 10px }
+  #reader, .doc-page { --indent: clamp(17px,5.5vw,27px); border-radius: 20px }
+  #reader[open] { width: calc(100vw - 20px); height: calc(100dvh - 32px) }
+  .doc-bar { gap: 8px; padding: 8px 10px 8px var(--indent); min-height: 58px }
+  .doc-languages > * { min-width: 35px; line-height: 32px }
+  #open-doc { font-size: 13px; gap: 2px }
+  .document { font-size: 15px; line-height: 1.68 }
+  .document h1 { font-size: 26px }
+  .document h2 { font-size: 18px; margin-top: 27px; gap: 8px }
+  .doc-contact { padding: 15px }
+  .doc-contact bdi { font-size: 12px }
+  .document .doc-links { flex-direction: column; align-items: start; gap: 15px }
+  .reading body { padding: 8px }
+  .doc-page .doc-bar { gap: 5px; padding-inline: 14px }
+  .doc-page .brand { font-size: 17px; gap: 6px }
+}
+@media (max-width: 374px) {
+  #open-doc { padding: 8px; position: relative }
+  #open-doc svg { width: 20px; height: 20px }
+  #open-doc span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .document h1 { font-size: 23px; overflow-wrap: break-word }
+}
+@media print {
+  .reading { color-scheme: light }
+  .reading body, .doc-page, .document, .doc-contact { color: #111; background: white; border: 0; padding: 0; box-shadow: none }
+  .doc-bar, .doc-links, .doc-back, .doc-page .doc-back { display: none }
+  .document { font-size: 10.5pt; line-height: 1.45 }
+  .document :is(h1,h2,strong,a,span,.doc-date,.doc-intro) { color: #111 }
+  .document h2, .document h1 { break-after: avoid }
+  .document h2 { font-size: 13pt; margin-top: 15pt }
+  .doc-contact { break-inside: avoid }
+}
+
 </style>
   <noscript><style>
     .player .poster,.player .big-play,.player .controls,.player .film-label,.scroll,.menu,.locale,.positions,#privacy,#copy,#copy-iban,.modes,#enlarge span,.glass { display:none }
@@ -645,10 +745,10 @@ address { font-style: normal }
     .tour,.offer { grid-template-columns:minmax(0,1fr) }
     .slide { position:relative }
   </style></noscript>
-  <script defer src="content.js?v=b13868f08192"></script>
+  <script defer src="content.js?v=3014b940daf9"></script>
   <script defer src="player.js?v=c73fc25c4957"></script>
   <script defer src="validation.js?v=f85803081456"></script>
-  <script defer src="app.js?v=82e75d994b28"></script>
+  <script defer src="app.js?v=409e245858c1"></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -792,7 +892,7 @@ address { font-style: normal }
             <p class="eyebrow"><svg><use href="#mail"/></svg><span data-t="access">Early access</span></p>
             <h2 id="offer-title"><span data-t="offer.0">Your first three</span> <span data-t="offer.1" class="ink">months free</span></h2>
             <p class="price"><b data-t="price">$11</b> <span data-t="prepay">one-time prepayment</span></p>
-            <p class="body-copy" data-t="offerBody">Sorbium is in development. Prepay to join the waitlist and be among the first to get in. Your three free months start when you get access.</p>
+            <p class="body-copy" data-t="offerBody">Sorbium is in development. Prepay for early access and get three months free from the day you can use it. After that, you choose whether to subscribe. No automatic charges.</p>
             <p class="muted" data-t="extra">The desktop beta requires your own Higgsfield account and Anthropic API key. Generation credits and AI usage are billed separately.</p>
           </div>
           <div class="glass">
@@ -842,21 +942,26 @@ address { font-style: normal }
               <address lang="en" data-t="address">Padriku tee 12/3-4, 11912 Tallinn, Estonia</address>
             </div>
             <div>
-              <strong data-t="seller">Seller in Ukraine</strong>
-              <span lang="uk">ФОП Саченко Юрій Валерійович</span>
-              <span><span data-t="taxId">Tax ID (ІПН/ЄДРПОУ)</span> <bdi>3653907213</bdi></span>
+              <div class="seller-line"><strong data-t="seller">Seller in Ukraine</strong><a href="tel:+380751235750" dir="ltr" data-business="phone">+380 75 123 57 50</a></div>
+              <span lang="uk" data-business="name">ФОП Саченко Юрій Валерійович</span>
+              <span><span data-t="taxId">Tax ID (ІПН/ЄДРПОУ)</span> <bdi data-business="tax">3653907213</bdi></span>
             </div>
             <div>
-              <strong lang="uk">Акціонерне товариство «УНІВЕРСАЛ БАНК»</strong>
+              <strong lang="uk" data-business="bank">Акціонерне товариство «УНІВЕРСАЛ БАНК»</strong>
               <div class="bank-codes">
-                <span><span data-t="bankCode">MFO</span> <bdi>322001</bdi></span>
-                <span><span data-t="bankRegistry">Bank EDRPOU</span> <bdi>21133352</bdi></span>
+                <span><span data-t="bankCode">MFO</span> <bdi data-business="mfo">322001</bdi></span>
+                <span><span data-t="bankRegistry">Bank EDRPOU</span> <bdi data-business="edrpou">21133352</bdi></span>
               </div>
-              <div class="iban">IBAN <bdi id="iban" dir="ltr">UA093220010000026005340044124</bdi>
+              <div class="iban">IBAN <bdi id="iban" dir="ltr" data-business="iban">UA093220010000026005340044124</bdi>
                 <button id="copy-iban" type="button" data-label="copyIban" aria-label="Copy IBAN"><svg aria-hidden="true"><use href="#copy-icon"/></svg></button>
                 <span role="status" id="iban-feedback"></span>
               </div>
             </div>
+          </div>
+          <div class="doc-links" role="navigation" data-label="documents" aria-label="Sorbium documents">
+            <a href="en/offer.html" aria-haspopup="dialog" data-doc="offer" data-t="offerLink">Public Offer</a>
+            <a href="en/payments.html" aria-haspopup="dialog" data-doc="payments" data-t="paymentsLink">Payments &amp; Refunds</a>
+            <a href="en/privacy.html" aria-haspopup="dialog" data-doc="privacy" data-t="privacyLink">Privacy Policy</a>
           </div>
         </footer>
       </div>
@@ -865,9 +970,280 @@ address { font-style: normal }
   <dialog id="policy" aria-labelledby="policy-title">
     <button class="close" data-label="close" aria-label="Close" autofocus><svg><use href="#x"/></svg></button>
     <h3 id="policy-title" data-t="privacy">How we use your data</h3>
-    <p data-t="telegramPrivacy">When you submit, your name, contact details, language and request time are sent to Hughlings OÜ via Telegram for early access to Sorbium. To update or delete your details, email yura@sachenkolabs.tech.</p>
+    <p data-t="telegramPrivacy">Ukrainian sole proprietor Yurii Sachenko and Hughlings OÜ handle requests together. Cloudflare forwards your name, contact, language and request time to our Telegram work chat so we can tell you when prepayments open. Email us to correct or delete your data or withdraw consent.</p>
+    <a class="read-policy" href="en/privacy.html" aria-haspopup="dialog" data-doc="privacy" data-t="fullPrivacy">Read the full Privacy Policy</a>
     <a data-email href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>
   </dialog>
+  <dialog id="reader" data-label="documents" aria-label="Sorbium documents">
+    <div class="doc-bar">
+      <div class="doc-languages" role="group" data-label="language" aria-label="Choose language">
+        <button type="button" data-edition="en" lang="en" aria-label="English">EN</button>
+        <button type="button" data-edition="uk" lang="uk" aria-label="Українська">UA</button>
+        <button type="button" data-edition="ru" lang="ru" aria-label="Русский">RU</button>
+      </div>
+      <a id="open-doc" target="_blank" rel="noopener"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <button type="button" class="close" data-label="close" aria-label="Close" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <div class="doc-scroll" tabindex="0"></div>
+  </dialog>
+  <template id="text-en-offer"><article lang="en" class="document">
+<p class="doc-date"><time datetime="2026-12-17">Updated 17 December 2026</time></p>
+<h1>Public Offer for Early Access to Sorbium</h1>
+<p class="doc-intro">Sorbium is in development. You can currently request a free notification when sales open. This is a preview of the terms for early access. You cannot accept the offer or place a paid order yet.</p>
+<h2><span>01</span>Parties and scope</h2>
+<p>Yurii Valeriiovych Sachenko, a sole proprietor registered in Ukraine as ФОП Саченко Юрій Валерійович (the Seller), offers early access to Sorbium through <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>. These terms and the details of your order form the agreement. The buyer is a person who has the legal capacity to enter into the agreement and accepts it as described below.</p>
+<p>The Seller and Hughlings OÜ handle notification requests together. The Seller is responsible for fulfilling orders, resolving complaints and issuing refunds under this agreement. Sorbium is unavailable to citizens of the Russian Federation.</p>
+<h2><span>02</span>What early access includes</h2>
+<p>Sorbium is a creative tool for making images and videos. It helps you turn a brief into prompts, compare frames and turn a storyboard into a video. The demo illustrates the workflow. The features, compatible systems and technical requirements of the beta you are ordering will be listed before payment.</p>
+<p>Once your prepayment is confirmed, the Seller reserves your place on the waitlist and will provide early access by the deadline in your order. A confirmed place does not mean immediate access. You receive three months of Sorbium with no subscription fee, regardless of the eventual monthly price. The three months begin when you can actually use the service.</p>
+<h2><span>03</span>How the agreement is made</h2>
+<p>Requesting a notification does not reserve a place, commit you to paying or constitute acceptance. When orders open, you will be able to check and correct your contact details and review the total price, what the prepayment covers, how and when access will be provided, and the refund terms.</p>
+<p>To accept the offer, you must expressly agree to the terms and make the prepayment at checkout. The agreement takes effect when the Seller receives electronic confirmation of both your acceptance and the successful payment. You will receive confirmation of the order number, amount, agreed terms and support contacts. Please keep it with your payment receipt.</p>
+<h2><span>04</span>Price and third-party services</h2>
+<p>Early access requires a one-time prepayment equivalent to US$11. The conversion method and total in Ukrainian hryvnias (UAH), including mandatory charges, will be shown before payment. The prepayment does not count towards a future subscription. The monthly price has yet to be set. After the three complimentary months, you can choose to buy a subscription separately at the price offered then. There is no automatic renewal or charge.</p>
+<p>The desktop beta requires your own Higgsfield account and Anthropic API key. Generation credits and API usage are billed separately by the respective providers, including during the three complimentary months.</p>
+<h2><span>05</span>Using the software and your materials</h2>
+<p>For the agreed period, you have a non-exclusive right to use the available Sorbium features for their intended purpose. This does not include reselling access, distributing copies of the software or bypassing technical restrictions. Keep your credentials and API keys confidential.</p>
+<p>Rights in source materials remain with their owners. Use only materials for which you have the necessary permissions, including permission to use a person’s likeness where required. The same prompt can produce different results. Before publishing, check the output for accuracy, third-party rights and compliance with the relevant model’s terms.</p>
+<h2><span>06</span>Quality, support and responsibility</h2>
+<p>The Seller is responsible for timely access and for providing the product as described in the order. If you cannot access Sorbium or a feature fails, email <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a> with your order number and a description of the issue. Leave out passwords and API keys.</p>
+<p>The Seller guarantees a full refund of the prepayment if Sorbium is never developed, access is not provided or you have not used the service. If you try it and decide it is not right for you, you may request a full refund within 14 days of receiving usable access. The Payments &amp; Refunds policy explains how. This guarantee is in addition to your statutory rights.</p>
+<h2><span>07</span>Applicable terms and disputes</h2>
+<p>The version you accepted when placing your order applies to it. Updates on the website apply to future orders. Ukrainian law governs the agreement, subject to any mandatory protections you have under applicable law.</p>
+<p>You may email the Seller to resolve a dispute. You may also contact the competent consumer protection authority or bring a claim before a court. The Seller’s details are set out below.</p>
+<div class="doc-contact"><strong lang="uk">ФОП Саченко Юрій Валерійович</strong><span>Tax ID (ІПН/ЄДРПОУ) 3653907213</span><span lang="uk">Акціонерне товариство «УНІВЕРСАЛ БАНК»</span><span>MFO 322001 · Bank EDRPOU 21133352</span><span>IBAN <bdi>UA093220010000026005340044124</bdi></span><a href="tel:+380751235750" dir="ltr">+380 75 123 57 50</a><a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a><a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a></div>
+<div class="doc-links" role="navigation" aria-label="Sorbium documents"><a href="https://sachenkolabs.tech/sorbium/en/payments.html" data-related="payments">Payments &amp; Refunds</a>
+<a href="https://sachenkolabs.tech/sorbium/en/privacy.html" data-related="privacy">Privacy Policy</a></div>
+</article></template>
+<template id="text-en-payments"><article lang="en" class="document">
+<p class="doc-date"><time datetime="2026-12-17">Updated 17 December 2026</time></p>
+<h1>Payments, Access and Refunds</h1>
+<p class="doc-intro">Payments for Sorbium are not open yet. You only need your name and a contact method to request a notification. Please do not transfer funds to the bank account in the footer to reserve a place.</p>
+<h2><span>01</span>What the US$11 covers</h2>
+<p>The one-time prepayment is for early access to Sorbium. It is equivalent to US$11 and secures your place on the waitlist once confirmed. The conversion method, total in Ukrainian hryvnias and deadline for providing access will appear before payment.</p>
+<p>You receive three complimentary months from the time you can use Sorbium. Higgsfield and Anthropic API costs are separate. The monthly subscription price has not been set. The prepayment is not a subscription credit. After three months, you decide whether to purchase a subscription at the price offered. There is no automatic charge.</p>
+<h2><span>02</span>Checking your payment</h2>
+<p>We plan to use WayForPay. Once sales open, follow the payment link from your order and check the recipient, amount and currency. Enter card details only on the payment provider’s page. The Seller will never ask for a PIN, card security code or bank verification code in correspondence.</p>
+<p>The payment provider confirms a successful transaction. If you were charged but have not received an order confirmation, please do not pay again. Send the transaction date, amount and reference to <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p>
+<h2><span>03</span>Receiving access</h2>
+<p>The Seller will send activation instructions using the contact method and deadline agreed in your order. If the deadline passes or the link does not work, please contact support. The complimentary months and the period for trying the service start only when you can use it.</p>
+<h2><span>04</span>Our 100% refund guarantee</h2>
+<p>You can request the entire early access prepayment back if Sorbium is never developed, you do not receive access by the agreed deadline or you have not used the service.</p>
+<p>If you try Sorbium and decide it is not useful to you, send your request within 14 days of receiving usable access. The Seller will refund 100% of your prepayment. You do not have to demonstrate a defect. The date you send your request determines whether it is on time.</p>
+<p>This guarantee covers everything paid to the Seller for early access. For charges made separately by other providers, contact the relevant provider. Your statutory rights remain unaffected.</p>
+<h2><span>05</span>Withdrawal from a distance contract</h2>
+<p>As a general rule, consumers may give notice of withdrawal within 14 days of receiving confirmation of the information required by law. A longer period or a statutory exception may apply in particular circumstances.</p>
+<p>If digital delivery is to begin sooner, the Seller will explain the implications, obtain any required consent and record it in the confirmation before performance begins. Opening an invitation does not by itself take away your right to complain about defects.</p>
+<h2><span>06</span>If the product differs from your order</h2>
+<p>You can ask for the issue to be corrected free of charge, within a reasonable time and without significant inconvenience. If correction is impossible, the issue is serious or recurring, or the Seller fails to resolve it properly, you may be entitled to a proportionate price reduction or to end the agreement.</p>
+<p>For a digital service supplied over time, a statutory proportionate refund takes account of the period affected and any unused prepaid period. Where the full refund guarantee in section 4 applies, there is no deduction from your prepayment.</p>
+<h2><span>07</span>Requesting a refund</h2>
+<p>Email <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a> with the subject “Sorbium refund”. Include your order contact, order number or transaction reference, date, amount and what you are requesting. For a technical problem, add a brief description. Please do not send a full card number.</p>
+<p>For refunds covered by Article 16 of Ukraine’s Law on Digital Content and Digital Services, the Seller will refund you without a fee within a reasonable time and no later than 14 days after receiving the relevant request or notice of withdrawal. The original payment method is used unless you agree otherwise. Other statutory time limits apply where required by law.</p>
+<div class="doc-contact"><strong lang="uk">ФОП Саченко Юрій Валерійович</strong><span>Tax ID (ІПН/ЄДРПОУ) 3653907213</span><span lang="uk">Акціонерне товариство «УНІВЕРСАЛ БАНК»</span><span>MFO 322001 · Bank EDRPOU 21133352</span><span>IBAN <bdi>UA093220010000026005340044124</bdi></span><a href="tel:+380751235750" dir="ltr">+380 75 123 57 50</a><a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a><a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a></div>
+<div class="doc-links" role="navigation" aria-label="Sorbium documents"><a href="https://sachenkolabs.tech/sorbium/en/offer.html" data-related="offer">Public Offer</a>
+<a href="https://sachenkolabs.tech/sorbium/en/privacy.html" data-related="privacy">Privacy Policy</a></div>
+</article></template>
+<template id="text-en-privacy"><article lang="en" class="document">
+<p class="doc-date"><time datetime="2026-12-17">Updated 17 December 2026</time></p>
+<h1>Privacy Policy</h1>
+<p class="doc-intro">This policy explains how we use your information when you visit <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>, request an early access notification or contact support. It also sets out what will change when paid orders open.</p>
+<h2><span>01</span>Who is responsible for your data</h2>
+<p>Ukrainian sole proprietor ФОП Саченко Юрій Валерійович and Hughlings OÜ (registry code 17603435, Padriku tee 12/3-4, 11912 Tallinn, Estonia) are joint controllers for early access requests. They decide together why and how to process requests. Both can access the requests and respond to you. The sole proprietor, as Seller, is separately responsible for order fulfilment, payments and refunds. You can reach either party at <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p>
+<h2><span>02</span>What the form collects</h2>
+<p>You supply your name and one contact method, either an email address or a Telegram username. The request includes the selected site language and submission time in UTC. We use these details to process your request, reply in your language and let you know when prepayments open. We need a contact method to send the notification.</p>
+<p>Requesting a notification is optional. By submitting the form, you ask to receive that notification and consent to the use of your data for this purpose. You can withdraw consent at any time by email. This does not affect the lawfulness of earlier processing. The form does not sign you up for unrelated advertising.</p>
+<h2><span>03</span>How your request reaches us</h2>
+<p>The website is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security. A Cloudflare Worker checks form submissions and uses the IP address to limit repeated requests. We rely on our legitimate interest in preventing spam and keeping the website available for this security processing.</p>
+<p>A bot sends your name, contact, language and submission time to a Telegram work chat. The message is stored in a cloud chat and is visible to the members handling requests. This happens even when you give an email address. If you prefer to avoid Telegram, you can email us directly.</p>
+<h2><span>04</span>Orders and support</h2>
+<p>Once sales open, the Seller will process your contact details, order number, amount, currency, payment status and reference, access and refund details to perform the agreement and meet accounting obligations. The provider identified at checkout, currently planned to be WayForPay, will handle card details. The current request form does not collect them.</p>
+<p>We use your correspondence and any attachments to answer your questions. Do not submit passwords, API keys or confidential files through the form. It does not upload your projects, videos or prompts. Information about processing your creative materials within the application will be provided separately before you use it.</p>
+<h2><span>05</span>Website technology and international transfers</h2>
+<p>The landing page does not set advertising cookies or use automated profiling to make decisions about access. External sites you choose to visit have their own privacy policies.</p>
+<p>Hosting, security, email and messaging providers may process data outside Ukraine and the European Economic Area, where protections may differ. You can contact the relevant controller for information about recipients, the grounds for a particular transfer and the safeguards that apply.</p>
+<h2><span>06</span>How long we keep data</h2>
+<p>We need your request until we send the notification, you withdraw consent or we close the waitlist, whichever comes first. We then delete the request from the work chat unless there is a separate lawful reason to keep it. Providers apply their own retention periods to technical logs.</p>
+<p>We retain correspondence until the issue is resolved and, where necessary, for the period needed to handle legal claims. Payment records are kept for the period required by accounting law.</p>
+<h2><span>07</span>Your rights and how to contact us</h2>
+<p>You can request access, correction, deletion, restriction or portability where applicable and object to processing based on legitimate interests. Email <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a> with the contact you used and what you would like us to do. We may need to verify that the contact belongs to you.</p>
+<p>You can complain to the Ukrainian Parliament Commissioner for Human Rights, the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon) or another competent authority, and seek a judicial remedy. The date at the top identifies this version of the policy. The Ukrainian Seller’s contact details follow.</p>
+<div class="doc-contact"><strong lang="uk">ФОП Саченко Юрій Валерійович</strong><span>Tax ID (ІПН/ЄДРПОУ) 3653907213</span><a href="tel:+380751235750" dir="ltr">+380 75 123 57 50</a><a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a><a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a></div>
+<div class="doc-links" role="navigation" aria-label="Sorbium documents"><a href="https://sachenkolabs.tech/sorbium/en/offer.html" data-related="offer">Public Offer</a>
+<a href="https://sachenkolabs.tech/sorbium/en/payments.html" data-related="payments">Payments &amp; Refunds</a></div>
+</article></template>
+<template id="text-uk-offer"><article lang="uk" class="document">
+<p class="doc-date"><time datetime="2026-12-17">Редакція від 17 грудня 2026 р.</time></p>
+<h1>Публічна оферта про ранній доступ до Sorbium</h1>
+<p class="doc-intro">Sorbium перебуває в розробці. Наразі на сайті можна безоплатно замовити сповіщення про початок продажів. Нижче наведено попередню редакцію умов. До відкриття замовлень оферту неможливо акцептувати.</p>
+<h2><span>01</span>Сторони та сфера дії</h2>
+<p>Фізична особа — підприємець Саченко Юрій Валерійович (далі — Продавець) пропонує ранній доступ до Sorbium на умовах цієї оферти та конкретного замовлення на сайті <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>. Покупцем є особа, яка має право укласти договір і прийняла ці умови в порядку, описаному нижче.</p>
+<p>Продавець і Hughlings OÜ спільно опрацьовують заявки на сповіщення. За виконання замовлення, розгляд претензій та повернення коштів за цим договором відповідає Продавець. Продукт недоступний громадянам Російської Федерації.</p>
+<h2><span>02</span>Що отримує покупець</h2>
+<p>Sorbium — цифровий інструмент для роботи із зображеннями й відео. Він допомагає складати промпти за творчим завданням, порівнювати варіанти кадрів і створювати відео за розкадруванням. Демонстрація на сайті ілюструє процес роботи. Перелік функцій, сумісні системи та вимоги конкретної бета-версії буде вказано до оплати.</p>
+<p>Після підтвердження передоплати Продавець закріплює за покупцем місце у списку очікування та надає ранній доступ у строк, зазначений у замовленні. Місце у списку не означає негайної активації. Покупець отримує в подарунок три місяці користування Sorbium без абонентської плати незалежно від майбутнього тарифу. Відлік починається, коли покупець фактично отримує можливість користуватися сервісом.</p>
+<h2><span>03</span>Як укладається договір</h2>
+<p>Запит на сповіщення не резервує місце, не створює обов’язку платити та не є акцептом. Після відкриття продажів перед оформленням замовлення покупець зможе перевірити й виправити контактні дані, переглянути кінцеву ціну, призначення передоплати, строк і спосіб надання доступу та умови повернення.</p>
+<p>Для акцепту покупець окремо підтверджує згоду з умовами та здійснює передоплату через сторінку замовлення. Договір укладено, коли Продавець отримав електронне підтвердження згоди й успішної оплати. Покупцеві надсилається підтвердження з номером замовлення, сумою, погодженими умовами й контактами для звернень. Збережіть його разом із платіжним документом.</p>
+<h2><span>04</span>Ціна та сторонні сервіси</h2>
+<p>За ранній доступ передбачено разову передоплату в розмірі, еквівалентному 11 доларам США. Перед оплатою буде зазначено порядок розрахунку та кінцеву суму у гривнях з усіма обов’язковими платежами. Ця сума не зараховується в оплату майбутньої підписки. Місячний тариф ще не визначено. Після трьох подарункових місяців підписку можна буде придбати окремо за ціною, з якою покупець погодиться. Автоматичних списань немає.</p>
+<p>Для настільної бета-версії потрібні власний обліковий запис Higgsfield і ключ Anthropic API. Генерації та використання API оплачуються окремо за тарифами відповідних постачальників, зокрема протягом трьох місяців без абонентської плати Sorbium.</p>
+<h2><span>05</span>Використання програми та матеріалів</h2>
+<p>На погоджений строк покупець отримує невиключне право користуватися доступними функціями Sorbium за призначенням. Це право не передбачає перепродажу доступу, поширення копій програми чи обходу технічних обмежень. Зберігайте свої ключі й облікові дані в таємниці.</p>
+<p>Права на вихідні матеріали залишаються за їхніми правовласниками. Використовуйте лише матеріали, для яких маєте необхідні дозволи, зокрема згоду на використання зображень людей, якщо вона потрібна. Результати генерації можуть відрізнятися навіть за однакових запитів. Перед публікацією перевірте їхню точність, права третіх осіб та умови відповідної моделі.</p>
+<h2><span>06</span>Якість, підтримка та відповідальність</h2>
+<p>Продавець відповідає за своєчасне надання доступу та відповідність продукту погодженому опису. Якщо ви не отримали доступ або функція не працює, повідомте про це на <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>. Вкажіть номер замовлення та опишіть проблему без розкриття паролів чи ключів.</p>
+<p>Продавець гарантує повне повернення передоплати, якщо продукт не буде розроблено, доступ не надано або покупець не скористався сервісом. Якщо після випробування Sorbium покупець вважає, що сервіс йому не підходить, він може попросити про повне повернення протягом 14 днів із моменту фактичного надання доступу. Деталі викладено в документі «Оплата й повернення». Ця гарантія доповнює передбачені законом права.</p>
+<h2><span>07</span>Редакція договору та спори</h2>
+<p>До замовлення застосовуються умови, підтверджені на момент його укладення. Оновлення на сайті стосуються майбутніх замовлень. Договір регулюється правом України зі збереженням обов’язкових гарантій, які діють для покупця за застосовним законодавством.</p>
+<p>Для врегулювання спору можна звернутися до Продавця електронною поштою. Покупець також має право звернутися до компетентного органу захисту прав споживачів або суду. Нижче наведено реквізити Продавця.</p>
+<div class="doc-contact"><strong lang="uk">ФОП Саченко Юрій Валерійович</strong><span>ІПН/ЄДРПОУ 3653907213</span><span lang="uk">Акціонерне товариство «УНІВЕРСАЛ БАНК»</span><span>МФО 322001 · ЄДРПОУ банку 21133352</span><span>IBAN <bdi>UA093220010000026005340044124</bdi></span><a href="tel:+380751235750" dir="ltr">+380 75 123 57 50</a><a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a><a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a></div>
+<div class="doc-links" role="navigation" aria-label="Документи Sorbium"><a href="https://sachenkolabs.tech/sorbium/uk/payments.html" data-related="payments">Оплата й повернення</a>
+<a href="https://sachenkolabs.tech/sorbium/uk/privacy.html" data-related="privacy">Політика конфіденційності</a></div>
+</article></template>
+<template id="text-uk-payments"><article lang="uk" class="document">
+<p class="doc-date"><time datetime="2026-12-17">Редакція від 17 грудня 2026 р.</time></p>
+<h1>Оплата, надання доступу та повернення коштів</h1>
+<p class="doc-intro">Прийом платежів за Sorbium ще не відкрито. Щоб отримати сповіщення, достатньо залишити ім’я та контакт. Не переказуйте кошти за реквізитами з підвала сайту для бронювання місця.</p>
+<h2><span>01</span>Вартість раннього доступу</h2>
+<p>Разова передоплата за ранній доступ до Sorbium становить еквівалент 11 доларів США. Після підтвердження платежу за вами закріплюється місце у списку очікування. До оплати ви побачите розрахунок гривневого еквівалента, кінцеву суму у гривнях і строк надання доступу.</p>
+<p>У подарунок ви отримуєте три місяці без абонентської плати з моменту, коли сервіс стає доступним для вас. Витрати на Higgsfield і Anthropic API оплачуються окремо. Місячний тариф Sorbium ще не визначено. Передоплата не зараховується в рахунок підписки. Після трьох місяців ви самі вирішуєте, чи купувати її за запропонованою ціною.</p>
+<h2><span>02</span>Як перевірити платіж</h2>
+<p>Для оплати планується використовувати WayForPay. Після відкриття продажів перейдіть на платіжну сторінку зі свого замовлення. Звірте одержувача, суму та валюту. Вводьте дані картки лише на сторінці платіжного сервісу. Продавець не запитує PIN, CVV або банківські коди в листуванні.</p>
+<p>Успішну оплату засвідчує підтвердження платіжного сервісу. Якщо кошти списано, але підтвердження замовлення не надійшло, утримайтеся від повторної оплати. Напишіть на <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>, указавши дату, суму та ідентифікатор операції.</p>
+<h2><span>03</span>Коли надійде запрошення</h2>
+<p>Продавець надішле інструкції з активації у строк і в спосіб, зазначені у замовленні. Якщо строк минув або посилання не працює, зверніться по допомогу. До моменту, коли ви зможете скористатися сервісом, відлік подарункових місяців і строку для випробування не починається.</p>
+<h2><span>04</span>Гарантія повернення 100% передоплати</h2>
+<p>Якщо Sorbium не буде розроблено, ви не отримаєте доступ у погоджений строк або не скористаєтеся сервісом, ви можете вимагати повернення всієї суми передоплати за ранній доступ.</p>
+<p>Якщо ви спробували Sorbium і вирішили, що він вам не підходить, надішліть запит протягом 14 днів із моменту фактичного надання доступу. Продавець поверне 100% передоплати. Доводити наявність технічного недоліку не потрібно. Своєчасність звернення визначається за датою його надсилання.</p>
+<p>Гарантія охоплює всю суму, сплачену Продавцю за ранній доступ. Платежі за сторонні сервіси розглядають їхні постачальники. Гарантія не обмежує законних прав споживача.</p>
+<h2><span>05</span>Відмова від дистанційного договору</h2>
+<p>За загальним правилом споживач може повідомити про розірвання дистанційного договору протягом 14 днів з моменту підтвердження передбаченої законом інформації. В окремих випадках строк може бути довшим або право на відмову може мати законні винятки.</p>
+<p>Якщо надання цифрового продукту має розпочатися раніше, Продавець до початку виконання пояснить можливі наслідки, отримає необхідну згоду й зафіксує її у підтвердженні. Сам факт відкриття запрошення не позбавляє вас права заявити про недоліки.</p>
+<h2><span>06</span>Якщо продукт не відповідає замовленню</h2>
+<p>Ви можете вимагати безоплатного усунення невідповідності в розумний строк і без значних незручностей. Якщо її неможливо усунути, вона є істотною, повторюється або Продавець не усунув її належним чином, закон може надавати право на пропорційне зменшення ціни або відмову від договору.</p>
+<p>За законодавством про цифрові послуги для розрахунку пропорційного повернення враховуються період невідповідності та невикористана передоплачена частина. Якщо застосовується гарантія повного повернення за розділом 4, з передоплати нічого не вираховується.</p>
+<h2><span>07</span>Як звернутися за поверненням</h2>
+<p>Напишіть на <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a> з темою «Sorbium — повернення». Вкажіть контакт із замовлення, його номер або ідентифікатор платежу, дату, суму й вашу вимогу. Якщо повідомляєте про технічний збій, додайте короткий опис. Не надсилайте повний номер картки.</p>
+<p>За вимогами про повернення, на які поширюється стаття 16 Закону України «Про цифровий контент та цифрові послуги», Продавець повертає кошти без комісії в розумний строк, щонайпізніше протягом 14 днів з дня отримання відповідної вимоги або повідомлення про відмову. Повернення здійснюється тим самим способом, якщо ви не погодили інший. Для інших підстав діють строки, встановлені законом.</p>
+<div class="doc-contact"><strong lang="uk">ФОП Саченко Юрій Валерійович</strong><span>ІПН/ЄДРПОУ 3653907213</span><span lang="uk">Акціонерне товариство «УНІВЕРСАЛ БАНК»</span><span>МФО 322001 · ЄДРПОУ банку 21133352</span><span>IBAN <bdi>UA093220010000026005340044124</bdi></span><a href="tel:+380751235750" dir="ltr">+380 75 123 57 50</a><a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a><a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a></div>
+<div class="doc-links" role="navigation" aria-label="Документи Sorbium"><a href="https://sachenkolabs.tech/sorbium/uk/offer.html" data-related="offer">Публічна оферта</a>
+<a href="https://sachenkolabs.tech/sorbium/uk/privacy.html" data-related="privacy">Політика конфіденційності</a></div>
+</article></template>
+<template id="text-uk-privacy"><article lang="uk" class="document">
+<p class="doc-date"><time datetime="2026-12-17">Редакція від 17 грудня 2026 р.</time></p>
+<h1>Політика конфіденційності</h1>
+<p class="doc-intro">Ця політика пояснює, що відбувається з вашими даними під час відвідування <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>, подання заявки на ранній доступ і звернення по підтримку. Окремо описано обробку даних після відкриття продажів.</p>
+<h2><span>01</span>Хто відповідає за ваші дані</h2>
+<p>ФОП Саченко Юрій Валерійович (Україна) і Hughlings OÜ (реєстраційний код 17603435, Padriku tee 12/3-4, 11912 Tallinn, Естонія) спільно визначають, як і для чого обробляти заявки на ранній доступ. Обидві сторони мають доступ до заявок і можуть відповісти на ваш запит. За дані для виконання замовлень, розрахунків та повернень окремо відповідає ФОП як Продавець. Ви можете звернутися до будь-якої зі сторін за спільною адресою <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p>
+<h2><span>02</span>Дані у формі</h2>
+<p>Ви надаєте ім’я та один спосіб зв’язку — електронну адресу або ім’я користувача в Telegram. До заявки додаються вибрана мова сайту та час подання за UTC. Ці відомості потрібні, щоб опрацювати запит, відповісти вашою мовою і сповістити про початок прийому передоплат. Без контакту надіслати сповіщення неможливо.</p>
+<p>Заявка добровільна. Натискаючи кнопку сповіщення, ви просите надіслати вам це повідомлення і погоджуєтеся на обробку даних із цією метою. Відкликати згоду можна будь-коли електронною поштою. Це не впливає на законність попередньої обробки. Заявка не підписує вас на сторонню рекламу.</p>
+<h2><span>03</span>Як заявка потрапляє до команди</h2>
+<p>Сайт розміщено на GitHub Pages. GitHub реєструє IP-адреси відвідувачів у цілях безпеки. Запит із форми проходить через Cloudflare Workers, де дані перевіряються, а IP-адреса використовується для обмеження частоти запитів. Підстава такої обробки — законний інтерес у запобіганні спаму та захисті доступності сайту.</p>
+<p>Бот передає ім’я, контакт, мову і час заявки до робочого чату в Telegram. Повідомлення зберігається у хмарному чаті та доступне його учасникам, які працюють із заявками. Навіть якщо ви вказали електронну адресу, заявка проходить через Telegram. Якщо вам це не підходить, напишіть нам напряму електронною поштою.</p>
+<h2><span>04</span>Дані про замовлення й підтримку</h2>
+<p>Після відкриття продажів Продавець оброблятиме контакт, номер замовлення, суму, валюту, статус та ідентифікатор платежу, відомості про доступ і повернення для виконання договору та обов’язків з обліку. Карткові дані оброблятиме платіжний сервіс, зазначений перед оплатою (планується WayForPay). Наразі форма таких даних не збирає.</p>
+<p>Для відповіді на звернення використовуємо зміст листування і надані вами матеріали. Не надсилайте паролі, API-ключі або конфіденційні файли через форму. Вона не завантажує ваші проєкти, відео чи промпти. Умови обробки матеріалів у самій програмі повідомляються окремо до її використання.</p>
+<h2><span>05</span>Технічні засоби та передача за кордон</h2>
+<p>Сайт не встановлює рекламних cookie та не використовує автоматизоване профілювання для прийняття рішень про доступ. Зовнішні сайти, які ви відкриваєте за посиланнями, мають власні правила обробки даних.</p>
+<p>Постачальники хостингу, захисту, пошти й обміну повідомленнями можуть обробляти дані за межами України та Європейської економічної зони. Вимоги до захисту там можуть відрізнятися. Щоб дізнатися про конкретних одержувачів, підстави передачі та застосовні гарантії, зверніться до відповідального за обробку.</p>
+<h2><span>06</span>Строки зберігання</h2>
+<p>Заявка потрібна до надсилання запитаного сповіщення, відкликання згоди або закриття списку очікування — залежно від того, що станеться раніше. Після цього дані заявки видаляються з робочого чату, якщо немає окремої законної підстави для зберігання. Технічні журнали постачальників мають власні строки зберігання.</p>
+<p>Листування зберігається до вирішення питання та, за необхідності, на час захисту прав у спорі. Документи про платежі зберігаються протягом установленого для обліку строку.</p>
+<h2><span>07</span>Ваші права та звернення</h2>
+<p>Ви можете попросити доступ до даних, їх виправлення, видалення, обмеження обробки або перенесення, коли це передбачено законом, а також заперечити проти обробки на підставі законного інтересу. Напишіть на <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>, зазначивши контакт із заявки та бажану дію. Може знадобитися підтвердження, що контакт належить вам.</p>
+<p>Ви можете подати скаргу Уповноваженому Верховної Ради України з прав людини, Інспекції із захисту даних Естонії (Andmekaitse Inspektsioon) або іншому компетентному органу та звернутися до суду. Дату поточної редакції політики зазначено на початку документа. Нижче наведено контакти українського Продавця.</p>
+<div class="doc-contact"><strong lang="uk">ФОП Саченко Юрій Валерійович</strong><span>ІПН/ЄДРПОУ 3653907213</span><a href="tel:+380751235750" dir="ltr">+380 75 123 57 50</a><a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a><a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a></div>
+<div class="doc-links" role="navigation" aria-label="Документи Sorbium"><a href="https://sachenkolabs.tech/sorbium/uk/offer.html" data-related="offer">Публічна оферта</a>
+<a href="https://sachenkolabs.tech/sorbium/uk/payments.html" data-related="payments">Оплата й повернення</a></div>
+</article></template>
+<template id="text-ru-offer"><article lang="ru" class="document">
+<p class="doc-date"><time datetime="2026-12-17">Редакция от 17 декабря 2026 г.</time></p>
+<h1>Публичная оферта о раннем доступе к Sorbium</h1>
+<p class="doc-intro">Sorbium находится в разработке. Сейчас на сайте можно бесплатно запросить уведомление о начале продаж. Ниже приведена предварительная редакция условий. До открытия заказов принять оферту и внести оплату нельзя.</p>
+<h2><span>01</span>Стороны и область применения</h2>
+<p>Физическое лицо — предприниматель, зарегистрированный в Украине как ФОП Саченко Юрій Валерійович (далее — Продавец), предлагает ранний доступ к Sorbium на условиях этой оферты и конкретного заказа на сайте <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>. Покупатель — лицо, которое вправе заключить договор и приняло условия в описанном ниже порядке.</p>
+<p>Продавец и Hughlings OÜ совместно обрабатывают заявки на уведомление. За исполнение заказа, рассмотрение претензий и возврат денег по этому договору отвечает Продавец. Продукт недоступен гражданам Российской Федерации.</p>
+<h2><span>02</span>Что получает покупатель</h2>
+<p>Sorbium — цифровой инструмент для работы с изображениями и видео. Он помогает составлять промпты по творческому заданию, сравнивать варианты кадров и создавать видео по раскадровке. Демонстрация на сайте иллюстрирует процесс работы. Перечень функций, совместимые системы и требования конкретной бета-версии будут указаны до оплаты.</p>
+<p>После подтверждения предоплаты Продавец закрепляет за покупателем место в списке ожидания и предоставляет ранний доступ в срок, указанный в заказе. Место в списке не означает немедленной активации. Покупатель получает в подарок три месяца пользования Sorbium без абонентской платы независимо от будущего тарифа. Срок отсчитывается с момента, когда покупатель фактически может пользоваться сервисом.</p>
+<h2><span>03</span>Как заключается договор</h2>
+<p>Запрос уведомления не резервирует место, не создаёт обязанности платить и не является акцептом. Когда продажи откроются, до оформления заказа покупатель сможет проверить и исправить контактные данные, ознакомиться с итоговой ценой, назначением предоплаты, сроком и способом предоставления доступа и условиями возврата.</p>
+<p>Для принятия оферты покупатель отдельно подтверждает согласие с условиями и вносит предоплату на странице заказа. Договор заключён, когда Продавец получил электронное подтверждение согласия и успешной оплаты. Покупателю направляется подтверждение с номером заказа, суммой, согласованными условиями и контактами для обращений. Сохраните его вместе с платёжным документом.</p>
+<h2><span>04</span>Цена и сторонние сервисы</h2>
+<p>За ранний доступ предусмотрена разовая предоплата в размере, эквивалентном 11 долларам США. Порядок расчёта и итоговая сумма в гривнах с учётом всех обязательных платежей будут указаны до оплаты. Предоплата не засчитывается в счёт будущей подписки. Месячный тариф ещё не определён. После трёх подарочных месяцев подписку можно будет купить отдельно по цене, с которой покупатель согласится. Автоматических списаний нет.</p>
+<p>Для настольной бета-версии нужны собственный аккаунт Higgsfield и ключ Anthropic API. Генерации и использование API оплачиваются отдельно по тарифам соответствующих поставщиков, в том числе в течение трёх месяцев без абонентской платы Sorbium.</p>
+<h2><span>05</span>Использование программы и материалов</h2>
+<p>На согласованный срок покупатель получает неисключительное право пользоваться доступными функциями Sorbium по назначению. Это право не предусматривает перепродажу доступа, распространение копий программы или обход технических ограничений. Храните ключи и учётные данные в тайне.</p>
+<p>Права на исходные материалы сохраняются за правообладателями. Используйте только те материалы, на которые у вас есть необходимые разрешения, включая согласие на использование изображений людей, когда оно требуется. Результаты генерации могут различаться при одинаковых запросах. Перед публикацией проверьте точность результата, соблюдение прав третьих лиц и условий соответствующей модели.</p>
+<h2><span>06</span>Качество, поддержка и ответственность</h2>
+<p>Продавец отвечает за своевременное предоставление доступа и соответствие продукта согласованному описанию. Если вы не получили доступ или функция не работает, напишите на <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>. Укажите номер заказа и опишите проблему, не раскрывая пароли и ключи.</p>
+<p>Продавец гарантирует полный возврат предоплаты, если продукт не будет разработан, доступ не предоставлен или покупатель не воспользовался сервисом. Если после пробы Sorbium покупатель решит, что сервис ему не подходит, он может запросить полный возврат в течение 14 дней с момента фактического предоставления доступа. Подробности изложены в документе «Оплата и возврат». Эта гарантия дополняет предусмотренные законом права.</p>
+<h2><span>07</span>Редакция договора и споры</h2>
+<p>К заказу применяются условия, подтверждённые при его оформлении. Изменения на сайте относятся к будущим заказам. Договор регулируется правом Украины с сохранением обязательных гарантий, которые действуют для покупателя по применимому законодательству.</p>
+<p>Для урегулирования спора можно обратиться к Продавцу по электронной почте. Покупатель также вправе обратиться в компетентный орган защиты прав потребителей или в суд. Ниже приведены реквизиты Продавца.</p>
+<div class="doc-contact"><strong lang="uk">ФОП Саченко Юрій Валерійович</strong><span>ІПН/ЄДРПОУ 3653907213</span><span lang="uk">Акціонерне товариство «УНІВЕРСАЛ БАНК»</span><span>МФО 322001 · ЕГРПОУ банка 21133352</span><span>IBAN <bdi>UA093220010000026005340044124</bdi></span><a href="tel:+380751235750" dir="ltr">+380 75 123 57 50</a><a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a><a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a></div>
+<div class="doc-links" role="navigation" aria-label="Документы Sorbium"><a href="https://sachenkolabs.tech/sorbium/ru/payments.html" data-related="payments">Оплата и возврат</a>
+<a href="https://sachenkolabs.tech/sorbium/ru/privacy.html" data-related="privacy">Политика конфиденциальности</a></div>
+</article></template>
+<template id="text-ru-payments"><article lang="ru" class="document">
+<p class="doc-date"><time datetime="2026-12-17">Редакция от 17 декабря 2026 г.</time></p>
+<h1>Оплата, предоставление доступа и возврат средств</h1>
+<p class="doc-intro">Приём платежей за Sorbium ещё не открыт. Чтобы получить уведомление, достаточно оставить имя и контакт. Не переводите деньги по реквизитам из подвала сайта для бронирования места.</p>
+<h2><span>01</span>Стоимость раннего доступа</h2>
+<p>Разовая предоплата за ранний доступ к Sorbium составляет эквивалент 11 долларов США. После подтверждения платежа за вами закрепляется место в списке ожидания. До оплаты вы увидите расчёт гривневого эквивалента, итоговую сумму в гривнах и срок предоставления доступа.</p>
+<p>В подарок вы получите три месяца без абонентской платы с момента, когда сервис станет вам доступен. Расходы на Higgsfield и Anthropic API оплачиваются отдельно. Месячный тариф Sorbium ещё не определён. Предоплата не засчитывается в счёт подписки. Через три месяца вы сами решите, покупать ли её по предложенной цене. Автоматического списания не будет.</p>
+<h2><span>02</span>Как проверить платёж</h2>
+<p>Для оплаты планируется использовать WayForPay. После открытия продаж перейдите на платёжную страницу из своего заказа. Сверьте получателя, сумму и валюту. Вводите данные карты только на странице платёжного сервиса. Продавец не запрашивает PIN, CVV или банковские коды в переписке.</p>
+<p>Успешную оплату подтверждает платёжный сервис. Если деньги списаны, но подтверждение заказа не пришло, не оплачивайте заказ повторно. Напишите на <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>, указав дату, сумму и идентификатор операции.</p>
+<h2><span>03</span>Когда придёт приглашение</h2>
+<p>Продавец отправит инструкции по активации в срок и способом, указанными в заказе. Если срок прошёл или ссылка не работает, обратитесь в поддержку. Отсчёт подарочных месяцев и срока для пробы начинается только тогда, когда вы сможете пользоваться сервисом.</p>
+<h2><span>04</span>Гарантия возврата 100% предоплаты</h2>
+<p>Если Sorbium не будет разработан, вы не получите доступ в согласованный срок или не воспользуетесь сервисом, вы можете потребовать возврат всей суммы предоплаты за ранний доступ.</p>
+<p>Если вы попробовали Sorbium и решили, что сервис вам не подходит, отправьте запрос в течение 14 дней с момента фактического предоставления доступа. Продавец вернёт 100% предоплаты. Доказывать наличие технического недостатка не требуется. Своевременность обращения определяется по дате его отправки.</p>
+<p>Гарантия распространяется на всю сумму, уплаченную Продавцу за ранний доступ. Платежи за сторонние сервисы рассматривают их поставщики. Гарантия не ограничивает законных прав потребителя.</p>
+<h2><span>05</span>Отказ от дистанционного договора</h2>
+<p>По общему правилу потребитель может сообщить о расторжении дистанционного договора в течение 14 дней с момента подтверждения предусмотренной законом информации. В отдельных случаях срок может быть дольше или к праву на отказ могут применяться законные исключения.</p>
+<p>Если предоставление цифрового продукта должно начаться раньше, Продавец до начала исполнения объяснит возможные последствия, получит необходимое согласие и зафиксирует его в подтверждении. Само по себе открытие приглашения не лишает вас права заявить о недостатках.</p>
+<h2><span>06</span>Если продукт не соответствует заказу</h2>
+<p>Вы можете потребовать бесплатного устранения несоответствия в разумный срок и без существенных неудобств. Если устранить его невозможно, нарушение существенно, повторяется или Продавец не устранил его надлежащим образом, закон может давать право на пропорциональное снижение цены или отказ от договора.</p>
+<p>По законодательству о цифровых услугах при расчёте пропорционального возврата учитываются период несоответствия и неиспользованная предоплаченная часть. Если действует гарантия полного возврата по разделу 4, из предоплаты ничего не вычитается.</p>
+<h2><span>07</span>Как запросить возврат</h2>
+<p>Напишите на <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a> с темой «Sorbium — возврат». Укажите контакт из заказа, его номер или идентификатор платежа, дату, сумму и ваше требование. Если обращение связано с техническим сбоем, кратко опишите его. Не отправляйте полный номер карты.</p>
+<p>По требованиям о возврате, подпадающим под статью 16 Закона Украины «О цифровом контенте и цифровых услугах», Продавец возвращает деньги без комиссии в разумный срок, не позднее 14 дней со дня получения соответствующего требования или заявления об отказе. Возврат производится тем же способом, если вы не согласовали другой. Для иных оснований действуют установленные законом сроки.</p>
+<div class="doc-contact"><strong lang="uk">ФОП Саченко Юрій Валерійович</strong><span>ІПН/ЄДРПОУ 3653907213</span><span lang="uk">Акціонерне товариство «УНІВЕРСАЛ БАНК»</span><span>МФО 322001 · ЕГРПОУ банка 21133352</span><span>IBAN <bdi>UA093220010000026005340044124</bdi></span><a href="tel:+380751235750" dir="ltr">+380 75 123 57 50</a><a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a><a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a></div>
+<div class="doc-links" role="navigation" aria-label="Документы Sorbium"><a href="https://sachenkolabs.tech/sorbium/ru/offer.html" data-related="offer">Публичная оферта</a>
+<a href="https://sachenkolabs.tech/sorbium/ru/privacy.html" data-related="privacy">Политика конфиденциальности</a></div>
+</article></template>
+<template id="text-ru-privacy"><article lang="ru" class="document">
+<p class="doc-date"><time datetime="2026-12-17">Редакция от 17 декабря 2026 г.</time></p>
+<h1>Политика конфиденциальности</h1>
+<p class="doc-intro">Эта политика объясняет, что происходит с вашими данными при посещении <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>, подаче заявки на ранний доступ и обращении в поддержку. Отдельно описана обработка данных после открытия продаж.</p>
+<h2><span>01</span>Кто отвечает за ваши данные</h2>
+<p>ФОП Саченко Юрій Валерійович (Украина) и Hughlings OÜ (регистрационный код 17603435, Padriku tee 12/3-4, 11912 Tallinn, Эстония) совместно определяют цели и способы обработки заявок на ранний доступ. Обе стороны имеют доступ к заявкам и могут ответить на ваш запрос. За данные для исполнения заказов, расчётов и возвратов отдельно отвечает ФОП как Продавец. Вы можете обратиться к любой из сторон по общему адресу <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p>
+<h2><span>02</span>Данные в форме</h2>
+<p>Вы указываете имя и один способ связи — электронную почту или имя пользователя в Telegram. К заявке добавляются выбранный язык сайта и время отправки по UTC. Эти сведения нужны, чтобы обработать запрос, ответить на вашем языке и сообщить об открытии предоплаты. Без контакта отправить уведомление невозможно.</p>
+<p>Заявка добровольна. Отправляя форму, вы просите прислать это уведомление и соглашаетесь на обработку данных с этой целью. Отозвать согласие можно в любой момент по электронной почте. Это не влияет на законность предыдущей обработки. Заявка не подписывает вас на постороннюю рекламу.</p>
+<h2><span>03</span>Как заявка попадает к команде</h2>
+<p>Сайт размещён на GitHub Pages. GitHub регистрирует IP-адреса посетителей в целях безопасности. Запрос из формы проходит через Cloudflare Workers, где данные проверяются, а IP-адрес используется для ограничения частоты запросов. Основание такой обработки — законный интерес в предотвращении спама и обеспечении доступности сайта.</p>
+<p>Бот передаёт имя, контакт, язык и время заявки в рабочий чат Telegram. Сообщение хранится в облачном чате и доступно его участникам, которые работают с заявками. Даже если вы указали электронную почту, заявка проходит через Telegram. Если вам это не подходит, напишите нам напрямую по электронной почте.</p>
+<h2><span>04</span>Данные о заказах и поддержке</h2>
+<p>После открытия продаж Продавец будет обрабатывать контакт, номер заказа, сумму, валюту, статус и идентификатор платежа, сведения о доступе и возвратах для исполнения договора и обязанностей по учёту. Данные карты будет обрабатывать платёжный сервис, указанный до оплаты (планируется WayForPay). Сейчас форма таких данных не собирает.</p>
+<p>Для ответа на обращение мы используем содержание переписки и присланные материалы. Не отправляйте через форму пароли, ключи API или конфиденциальные файлы. Она не загружает ваши проекты, видео или промпты. Условия обработки материалов в самом приложении будут предоставлены отдельно до начала его использования.</p>
+<h2><span>05</span>Технические средства и передача за границу</h2>
+<p>Сайт не устанавливает рекламные cookie и не использует автоматизированное профилирование для принятия решений о доступе. Внешние сайты, на которые вы переходите по ссылкам, имеют собственные правила обработки данных.</p>
+<p>Поставщики хостинга, защиты, почты и обмена сообщениями могут обрабатывать данные за пределами Украины и Европейской экономической зоны. Требования к защите там могут отличаться. Чтобы узнать о конкретных получателях, основаниях передачи и применимых гарантиях, обратитесь к ответственной за обработку стороне.</p>
+<h2><span>06</span>Сроки хранения</h2>
+<p>Заявка нужна до отправки запрошенного уведомления, отзыва согласия или закрытия списка ожидания в зависимости от того, что произойдёт раньше. После этого данные заявки удаляются из рабочего чата, если нет отдельного законного основания для хранения. Сроки хранения технических журналов определяют поставщики сервисов.</p>
+<p>Переписка хранится до решения вопроса и при необходимости в течение срока для защиты прав в споре. Платёжные документы хранятся в течение установленного для учёта срока.</p>
+<h2><span>07</span>Ваши права и обращения</h2>
+<p>Вы можете запросить доступ к данным, их исправление, удаление, ограничение обработки или перенос, когда это предусмотрено законом, а также возразить против обработки на основании законного интереса. Напишите на <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>, указав контакт из заявки и желаемое действие. Может потребоваться подтверждение, что контакт принадлежит вам.</p>
+<p>Вы можете подать жалобу Уполномоченному Верховной Рады Украины по правам человека, Инспекции по защите данных Эстонии (Andmekaitse Inspektsioon) или другому компетентному органу и обратиться в суд. Дата текущей редакции политики указана в начале документа. Ниже приведены контакты украинского Продавца.</p>
+<div class="doc-contact"><strong lang="uk">ФОП Саченко Юрій Валерійович</strong><span>ІПН/ЄДРПОУ 3653907213</span><a href="tel:+380751235750" dir="ltr">+380 75 123 57 50</a><a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a><a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a></div>
+<div class="doc-links" role="navigation" aria-label="Документы Sorbium"><a href="https://sachenkolabs.tech/sorbium/ru/offer.html" data-related="offer">Публичная оферта</a>
+<a href="https://sachenkolabs.tech/sorbium/ru/payments.html" data-related="payments">Оплата и возврат</a></div>
+</article></template>
   <dialog id="viewer" aria-labelledby="screen-name">
     <div class="viewer-bar">
       <button class="previous" data-label="prev" aria-label="Previous"><svg><use href="#down"/></svg></button>

@@ -24,7 +24,7 @@ assert.ok(!existsSync('docs/CNAME') && existsSync('docs/.nojekyll'));
 assert.equal((html.match(/<section class="slide /g) || []).length, 4);
 const files = new Set(['prompt','compare','video','character','guide','costs'].map(n => 'media/' + n + '.webp'));
 for (const [,path] of html.matchAll(/(?: (?:href|src|poster)="|url\(")([^"]+)"/g)) {
-  if (/^(#|https?:|mailto:)/.test(path)) continue;
+  if (/^(#|https?:|mailto:|tel:)/.test(path)) continue;
   assert.ok(new URL(path,base).href.startsWith(base.href),path);
   files.add(path.split('?')[0]);
 }
@@ -47,3 +47,31 @@ for (const copy of Object.values(ctx.window.AICopy)) {
 }
 assert.doesNotMatch(html + read('content.js'),/AI Creator|mark\.svg|action="api\//i);
 console.log('OK – Sorbium, EN default, 3 languages, ' + (endpoint ? 'Telegram' : 'email fallback') + ', transparent logo and ' + files.size + ' relative assets');
+// Direct legal pages must have the same body as their localized reader.
+const docKeys = ["offer", "payments", "privacy"];
+const languages = Object.keys(ctx.window.AICopy);
+assert.equal((html.match(/<template id="text-/g) || []).length, 9);
+for (const lang of languages) {
+  for (const key of docKeys) {
+    const pathname = lang + "/" + key + ".html";
+    const page = read(pathname);
+    assert.ok(page.includes('<html class="reading" lang="' + lang + '">'), pathname);
+    assert.ok(page.includes('rel="canonical" href="' + base.href + pathname + '"'), pathname);
+    const body = page.match(/<article [^>]+>[\s\S]*?<\/article>/)?.[0];
+    assert.ok(body && html.includes('<template id="text-' + lang + '-' + key + '">' + body + '</template>'), pathname);
+    assert.equal((body.match(/<h2>/g) || []).length, 7, pathname);
+    assert.ok(body.includes('href="tel:+380751235750"') && body.includes('mailto:' + ctx.window.AICopy[lang].email));
+    for (const other of languages) assert.ok(page.includes('href="../' + other + '/' + key + '.html"'));
+    for (const related of docKeys.filter(k => k !== key))
+      assert.ok(body.includes('href="' + base.href + lang + '/' + related + '.html"'));
+    if (key === "privacy") {
+      for (const name of ["Hughlings OÜ", "ФОП Саченко Юрій Валерійович", "Telegram", "Cloudflare", "GitHub Pages"])
+        assert.ok(body.includes(name), pathname + ": " + name);
+    } else {
+      assert.ok(body.includes("11") && body.includes("14") && body.includes("IBAN"));
+      if (key === "payments") assert.ok(body.includes("100%") && body.includes("WayForPay"));
+    }
+    assert.doesNotMatch(page,/metaleader|weblium|undefined|\bTODO\b|<script/i);
+  }
+}
+console.log("OK – 9 standalone legal pages, equivalent dialogs, seller details and language links");

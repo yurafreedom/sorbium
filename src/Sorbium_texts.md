@@ -83,7 +83,7 @@ Sorbium поможет заметить риск до платной генер�
 
 $11 · разовая предоплата
 
-Sorbium ещё в разработке. После предоплаты ты попадёшь в лист ожидания и получишь доступ в числе первых. Три бесплатных месяца начнутся с момента открытия доступа.
+Sorbium ещё в разработке. Предоплата закрепит за тобой ранний доступ. С момента открытия доступа три месяца подписки в подарок. Дальше подписка по желанию, без автосписаний.
 
 В бете для компьютера понадобятся свой аккаунт Higgsfield и API-ключ Anthropic. Генерации и запросы к ИИ оплачиваются отдельно.
 
@@ -108,7 +108,7 @@ Sorbium ещё в разработке. После предоплаты ты п�
 
 #### Как мы используем данные
 
-Hughlings OÜ сохраняет имя, контакт, язык и дату заявки, чтобы связаться с тобой по поводу раннего доступа к Sorbium. Для исправления или удаления заявки напиши на yura@sachenkolabs.tech.
+ФОП Саченко Юрій Валерійович и Hughlings OÜ используют твоё имя, контакт, язык и время заявки, чтобы сообщить об открытии предоплаты за Sorbium. Чтобы изменить или удалить данные, напиши нам.
 
 #### Связаться с Юрой
 
@@ -121,6 +121,8 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 Продавец в Украине · ІПН/ЄДРПОУ · МФО · ЕГРПОУ банка · Скопировать IBAN
 
+Документы Sorbium · Публичная оферта · Оплата и возврат · Политика конфиденциальности · Читать политику конфиденциальности · Открыть отдельно · Редакция от 17 декабря 2026 г. · Вернуться на сайт
+
 #### Сообщения об ошибках
 
 - Укажи имя, до 80 символов.
@@ -132,7 +134,7 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 #### Telegram
 
-При отправке заявки Hughlings OÜ получит через Telegram твоё имя, контакт, язык и время заявки для связи по поводу раннего доступа к Sorbium. Чтобы изменить или удалить данные, напиши на yura@sachenkolabs.tech.
+ФОП Саченко Юрій Валерійович и Hughlings OÜ вместе обрабатывают заявки. Через Cloudflare в наш рабочий чат Telegram поступят твоё имя, контакт, язык и время заявки. Они нужны, чтобы сообщить об открытии предоплаты. Чтобы изменить данные или отозвать согласие, напиши нам.
 
 Не удалось подтвердить доставку. Повтори попытку или напиши нам на почту.
 
@@ -150,7 +152,7 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 Почта не открылась? Напиши напрямую
 
-Сайт не сохраняет данные формы. Если ты отправишь письмо, Hughlings OÜ использует имя и контакт для связи по поводу раннего доступа к Sorbium. Изменить или удалить данные можно по запросу на yura@sachenkolabs.tech.
+Если ты отправишь письмо, ФОП Саченко Юрій Валерійович и Hughlings OÜ используют твоё имя и контакт, чтобы сообщить об открытии предоплаты за Sorbium. Чтобы изменить или удалить данные, напиши нам.
 
 #### Подписи элементов и описание изображений
 
@@ -239,7 +241,7 @@ Sorbium допоможе помітити ризик до платної ген�
 
 $11 · одноразова передоплата
 
-Sorbium ще в розробці. Після передоплати ти потрапиш до списку очікування й отримаєш доступ серед перших. Три безкоштовні місяці почнуться з моменту відкриття доступу.
+Sorbium ще в розробці. Передоплата закріпить за тобою ранній доступ. З моменту відкриття доступу три місяці підписки в подарунок. Далі підписка за бажанням, без автоматичних списань.
 
 Для бета-версії на комп’ютері знадобляться власний акаунт Higgsfield та API-ключ Anthropic. Генерації й запити до ШІ оплачуються окремо.
 
@@ -264,7 +266,7 @@ Sorbium ще в розробці. Після передоплати ти пот�
 
 #### Як ми використовуємо дані
 
-Hughlings OÜ зберігає ім’я, контакт, мову та дату заявки, щоб зв’язатися з тобою щодо раннього доступу до Sorbium. Щоб виправити або видалити заявку, напиши на yura@sachenkolabs.tech.
+ФОП Саченко Юрій Валерійович і Hughlings OÜ використовують твоє ім’я, контакт, мову й час заявки, щоб сповістити про початок прийому передоплат за Sorbium. Щоб змінити або видалити дані, напиши нам.
 
 #### Зв’язатися з Юрою
 
@@ -277,6 +279,8 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 Продавець в Україні · ІПН/ЄДРПОУ · МФО · ЄДРПОУ банку · Скопіювати IBAN
 
+Документи Sorbium · Публічна оферта · Оплата й повернення · Політика конфіденційності · Читати політику конфіденційності · Відкрити окремо · Редакція від 17 грудня 2026 р. · Повернутися на сайт
+
 #### Сообщения об ошибках
 
 - Вкажи ім’я до 80 символів.
@@ -288,7 +292,7 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 #### Telegram
 
-Після надсилання заявки Hughlings OÜ отримає через Telegram твоє ім’я, контакт, мову та час заявки для зв’язку щодо раннього доступу до Sorbium. Щоб змінити або видалити дані, напиши на yura@sachenkolabs.tech.
+ФОП Саченко Юрій Валерійович і Hughlings OÜ спільно обробляють заявки. Через Cloudflare до нашого робочого чату в Telegram надійдуть твоє ім’я, контакт, мова й час заявки. Ці дані потрібні, щоб повідомити про початок прийому передоплат. Щоб змінити дані або відкликати згоду, напиши нам.
 
 Не вдалося підтвердити доставку. Спробуй ще раз або напиши нам на пошту.
 
@@ -306,7 +310,7 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 Пошта не відкрилася? Напиши напряму
 
-Сайт не зберігає дані форми. Якщо ти надішлеш лист, Hughlings OÜ використає ім’я та контакт для зв’язку щодо раннього доступу до Sorbium. Змінити або видалити дані можна за запитом на yura@sachenkolabs.tech.
+Якщо ти надішлеш лист, ФОП Саченко Юрій Валерійович і Hughlings OÜ використають твоє ім’я й контакт, щоб сповістити про початок прийому передоплат за Sorbium. Щоб змінити або видалити дані, напиши нам.
 
 #### Подписи элементов и описание изображений
 
@@ -395,7 +399,7 @@ See the price before each run. The log tracks the cost of each frame and take, i
 
 $11 · one-time prepayment
 
-Sorbium is in development. Prepay to join the waitlist and be among the first to get in. Your three free months start when you get access.
+Sorbium is in development. Prepay for early access and get three months free from the day you can use it. After that, you choose whether to subscribe. No automatic charges.
 
 The desktop beta requires your own Higgsfield account and Anthropic API key. Generation credits and AI usage are billed separately.
 
@@ -420,7 +424,7 @@ Send another request
 
 #### How we use your data
 
-Hughlings OÜ stores your name, contact, language and submission date to contact you about early access to Sorbium. To update or remove your details, email yura@sachenkolabs.tech.
+Ukrainian sole proprietor Yurii Sachenko and Hughlings OÜ use your name, contact, language and submission time to tell you when prepayments open for Sorbium. Email us to update or delete your details.
 
 #### Contact Yura
 
@@ -433,6 +437,8 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 Seller in Ukraine · Tax ID (ІПН/ЄДРПОУ) · MFO · Bank EDRPOU · Copy IBAN
 
+Sorbium documents · Public Offer · Payments & Refunds · Privacy Policy · Read the full Privacy Policy · Open as a page · Updated 17 December 2026 · Back to the website
+
 #### Сообщения об ошибках
 
 - Enter your name, up to 80 characters.
@@ -444,7 +450,7 @@ Seller in Ukraine · Tax ID (ІПН/ЄДРПОУ) · MFO · Bank EDRPOU · Copy 
 
 #### Telegram
 
-When you submit, your name, contact details, language and request time are sent to Hughlings OÜ via Telegram for early access to Sorbium. To update or delete your details, email yura@sachenkolabs.tech.
+Ukrainian sole proprietor Yurii Sachenko and Hughlings OÜ handle requests together. Cloudflare forwards your name, contact, language and request time to our Telegram work chat so we can tell you when prepayments open. Email us to correct or delete your data or withdraw consent.
 
 We couldn’t confirm delivery. Try again or email us.
 
@@ -462,7 +468,7 @@ Hi! Please let me know when prepayment opens for Sorbium.
 
 No email app? Contact us directly
 
-This page does not store your form details. If you send the email, Hughlings OÜ will use your name and contact details to get in touch about early access to Sorbium. To update or delete your details, email yura@sachenkolabs.tech.
+If you send an email, Ukrainian sole proprietor Yurii Sachenko and Hughlings OÜ will use your name and contact to tell you when prepayments open for Sorbium. Email us to update or delete your details.
 
 #### Подписи элементов и описание изображений
 
