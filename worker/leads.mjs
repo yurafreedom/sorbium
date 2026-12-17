@@ -73,8 +73,10 @@ export async function handle(request, env, transport = fetch) {
   try {
     // Wait for Bot API confirmation. A timeout may mean a delivered message,
     // so never retry the POST automatically or return an assumed success.
+    // This Workers compatibility date rejects redirect:"error" before sending.
+    // Do not follow redirects. The status check below rejects 3xx responses.
     const result = await transport("https://api.telegram.org/bot" + env.BOT_TOKEN + "/sendMessage", {
-      method:"POST", redirect:"error", signal:AbortSignal.timeout(8000),
+      method:"POST", redirect:"manual", signal:AbortSignal.timeout(8000),
       headers:{"Content-Type":"application/json"},
       body: JSON.stringify({chat_id:String(env.ID_CHAT),text,link_preview_options:{is_disabled:true}})
     });

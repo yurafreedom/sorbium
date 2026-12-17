@@ -1,0 +1,5 @@
+{
+  "name": "sorbium-request-test",
+  "main": "request.workerd.mjs",
+  "compatibility_date": "2025-09-01"
+}

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {handle} from '../worker/leads.mjs';
 const origin='https://sachenkolabs.tech';
 const url='https://worker.invalid/api/requests';
@@ -10,6 +11,12 @@ const request=(body=lead,headers={})=>new Request(url,{
   body:typeof body==='string'?body:JSON.stringify(body)
 });
 const ok=()=>Response.json({ok:true,result:{message_id:10}});
+test('workerd and production use the same compatibility date and flags',()=>{
+  const config=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
+  const production=config('../worker/wrangler.jsonc'), fixture=config('./wrangler.jsonc');
+  assert.equal(fixture.compatibility_date,production.compatibility_date);
+  assert.deepEqual(fixture.compatibility_flags,production.compatibility_flags);
+});
 test('browser preflight and public health expose no personal data',async()=>{
   const cors=await handle(new Request(url,{method:'OPTIONS',headers:{Origin:origin}}),env);
   assert.equal(cors.status,204);
@@ -26,7 +33,7 @@ test('immediately sends one plain text message, awaits Telegram receipt, hides r
       calls++;
       assert.equal(endpoint,'https://api.telegram.org/botmock-token/sendMessage');
       assert.equal(init.method,'POST');
-      assert.equal(init.redirect,'error');
+      assert.equal(init.redirect,'manual');
       const body=JSON.parse(init.body);
       assert.equal(body.chat_id,env.ID_CHAT);
       assert.ok(body.text.includes(contact) && body.text.includes(lead.name.trim()) && body.text.includes('Sorbium'));
@@ -59,6 +66,7 @@ test('no Telegram request for bad input, unrelated origins, missing secrets or t
 test('no false success or automatic resend on Telegram error, malformed result, or timeout',async()=>{
   for(const [send,expected] of [
     [()=>Response.json({ok:false}),502],[()=>Response.json({ok:true}),502],
+    [()=>Response.json({ok:true,result:{message_id:10}},{status:307,headers:{Location:"https://elsewhere.invalid/"}}),502],
     [()=>new Response('bad gateway',{status:502}),502],[()=>new Response('',{status:429}),429],
     [()=>{throw new DOMException('Timeout','TimeoutError')},502]
   ]){

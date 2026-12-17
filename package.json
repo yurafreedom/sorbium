@@ -6,6 +6,8 @@
   "scripts": {
     "build": "node scripts/render.mjs --pages",
     "test": "npm run build && node scripts/check-pages.mjs && node --test tests/*.test.mjs",
+    "test:worker": "npx --yes --package wrangler@4 workerd test tests/wrangler.jsonc",
+    "deploy:worker": "npx --yes wrangler@4 deploy --config worker/wrangler.jsonc --keep-vars",
     "telegram": "node scripts/setup-telegram.mjs"
   }
 }
