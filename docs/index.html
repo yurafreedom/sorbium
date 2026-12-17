@@ -330,7 +330,7 @@ body:has(.theater) :is(header,.positions,.scroll) { display: none }
 
 /* Prototype */
 .workspace { background-image: radial-gradient(ellipse 52% 52% at 71% 78%, #41236475, transparent) }
-.workspace .stage { padding-bottom: clamp(32px,6vh,80px) }
+.workspace .stage { padding-block: calc(var(--head) + clamp(32px,4svh,70px)) clamp(32px,5svh,80px) }
 .workspace h2,.workspace .eyebrow { justify-content: center; text-align: center }
 .workspace .eyebrow { margin-bottom: 13px }
 .tour { display: grid; grid-template-columns: minmax(300px, .82fr) minmax(0, 1.78fr); align-items: center; gap: clamp(28px, 4.2vw, 68px); margin: clamp(32px, 5.8svh, 80px) auto 0; max-width: clamp(1000px, 141svh, 1250px) }
@@ -458,38 +458,84 @@ address { font-style: normal }
   .hero .stage { padding-block: calc(var(--head) + 3.05svh) 4px }
   .bezel { margin-top: 3svh; width: min(100%,1040px,max(570px,(88svh - var(--head) - 145px) * 1.6)) }
   .sub { margin-top: 11px; font-size: 1.125rem }
-  .workspace .stage,.framing .stage { padding-top: calc(var(--head) + 27px) }
-  .workspace .stage,.framing .stage { padding-bottom: 30px }
-  .tour { margin-top: 3.9svh }
-  .chapter { padding-block: 9px }
-  .signup .stage { padding-top: calc(var(--head) + 15px) }
+  /* Budget the images against the measured header and the text around them.
+     Keep the stages intrinsically sized so zoom or extra lines can still scroll. */
+  .workspace .stage, .framing .stage {
+    --space: clamp(14px, 6svh - 20px, 30px);
+    --room: calc(100svh - var(--head) - 2 * var(--space) - 1px);
+    padding-block: calc(var(--head) + var(--space)) var(--space);
+  }
+  .modes { margin-bottom: 14px }
+  .modes button { padding-block: 7px }
+  .observation { margin-top: 14px; font-size: 1rem; min-height: 4.5em }
+  .observation p { line-height: 1.5 }
+  /* Mode controls, two gaps and up to three lines of commentary. */
+  .lab { width: min(100%, max(420px, (var(--room) - 152px) * 1672 / 941)); justify-self: center }
+  .workspace .eyebrow { margin-bottom: 9px }
+  .workspace .tour {
+    /* Eyebrow + title (70px), caption (34px) and the gap above the tour. */
+    --preview: max(420px, (var(--room) - 104px - var(--space)) * 1.6);
+    grid-template-columns: clamp(300px, 26vw, 346px) minmax(0, var(--preview));
+    justify-content: center;
+    margin-top: var(--space);
+  }
+  .prototype figcaption { margin-top: 11px }
+  #chapters { gap: 4px }
+  .chapter { padding-block: clamp(5px, 2svh - 6px, 9px); line-height: 1.32 }
+  .chapter small { font-size: 15px; line-height: 1.45 }
+  .chapter[aria-pressed=true] span { padding-top: 8px }
+  .signup .stage { padding-top: calc(var(--head) + 12px) }
   .glass { padding: clamp(15px, 2.7svh, 22px) 26px }
   .offer .price { margin-top: 16px; font-size: 1rem }
   .offer .price b { font-size: 1.5rem }
-  .glass label { margin-block: 10px 4px }
+  .glass label { margin-block: 8px 4px }
   .glass input { height: 41px }
   .glass .button { margin-top: 14px; min-height: 42px }
   .glass .fine { margin-top: 8px }
   #privacy { margin-top: 1px }
-  footer { margin-top: 16px; padding-block: 12px max(12px,env(safe-area-inset-bottom)) }
+  footer { margin-top: 12px; padding-block: 10px max(9px,env(safe-area-inset-bottom)) }
   .contact .card { padding-block: 10px }
   .contact .val { font-size: 14px }
   #copy, #feedback { top: 5px }
   .legal { margin-top: 10px }
   .legal > div { gap: 1px }
 }
-@media (min-width: 961px) and (max-height: 660px) {
-  .signup .stage { padding-top: calc(var(--head) + 10px) }
+@media (min-width: 961px) and (max-height: 700px) {
+  .notice { min-height: 28px; padding-block: 5px }
+  .bar { min-height: 55px }
+  .hero h1 { font-size: clamp(32px, 5.7svh, 40px); max-width: 34ch }
+  .sub { font-size: clamp(16px, 2.68svh, 18px); line-height: 1.5; margin-top: 9px }
+  .bezel { width: min(100%, max(420px, (79svh - var(--head) - 61px) * 1.6)) }
+  .signup .stage { padding-top: calc(var(--head) + 8px) }
   .offer .eyebrow { margin-bottom: 8px }
   .offer .price { margin-top: 12px }
   .offer .body-copy { font-size: 15px; margin-top: .8em }
   .offer .muted { margin-top: .7em }
-  .glass { padding-block: 13px }
-  .glass label { margin-top: 7px }
+  .glass { padding: 11px clamp(16px, 5vw - 36px, 26px) }
+  .glass label { margin-block: 5px 3px }
+  .glass .button { margin-top: 11px; min-height: 40px }
+  .glass .fine { margin-top: 6px }
+  .glass input { height: 39px }
   .glass p { margin-top: .3em }
-  footer { margin-top: 12px; padding-block: 9px max(10px,env(safe-area-inset-bottom)) }
+  footer { margin-top: 9px; padding-block: 8px max(7px,env(safe-area-inset-bottom)) }
   .contact .card { padding-block: 8px }
   .legal { margin-top: 8px; line-height: 1.35 }
+}
+@media (min-width: 961px) and (max-width: 1160px) and (max-height: 700px) {
+  #request > p:not(.fine) { font-size: 14px }
+}
+@media (min-width: 961px) and (max-height: 600px) {
+  .offer .muted { line-height: 1.4 }
+  .offer .body-copy { line-height: 1.48 }
+  .glass label { line-height: 1.25 }
+  .glass .fine { margin-top: 4px }
+  #privacy { padding-block: 1px; margin-top: 0 }
+  .stamp { margin-bottom: 12px }
+  .locked { padding-block: 14px }
+  footer { margin-top: 7px; padding-block: 6px max(5px,env(safe-area-inset-bottom)) }
+  .contact .card { gap: 1px; padding-block: 4px }
+  #copy, #feedback { top: 2px }
+  #copy { padding-block: 2px }
 }
 @media (max-width: 1090px) {
   #nav { padding: 0; gap: 20px }
@@ -502,7 +548,7 @@ address { font-style: normal }
   .offer { gap: 40px; grid-template-columns: 1fr 1.06fr }
 }
 @media (max-width: 960px) {
-  :root { --rim: 5.5vw }
+  :root { --rim: 5.5vw; scroll-snap-type: none }
   .positions { display: none }
   .bar { min-height: 68px }
   .menu { display: grid; place-items: center; width: 34px; height: 42px }
@@ -537,7 +583,7 @@ address { font-style: normal }
   .glass { padding: 32px }
 }
 @media (max-width: 630px) {
-  :root { --rim: clamp(16px,5vw,29px); --head: 105px; scroll-snap-type: none }
+  :root { --rim: clamp(16px,5vw,29px); --head: 105px }
   .notice { padding: 7px 4px; gap: 3px; min-height: 33px; font-size: .75rem; text-align: center }
   .notice > span { gap: 6px; justify-content: center; line-height: 1.25 }
   .notice > span + span::before { margin: 0 4px 0 7px; height: 15px; flex-shrink: 0 }
@@ -620,16 +666,19 @@ address { font-style: normal }
   #languages svg:last-child { display: none }
 }
 @media (max-height: 560px) and (orientation: landscape) {
+  :root { scroll-snap-type: none }
   header { position: absolute }
   .slide { position: relative; top: auto }
   .stage { transform: none !important; opacity: 1 !important }
-  .stage { padding-block: 32px }
+  .workspace .stage, .framing .stage { --head: 0px; --space: 20px; padding-block: var(--space) }
+  .signup .stage { padding-top: 38px }
+  .captions { font-size: 1rem }
+}
+@media (max-width: 960px) and (max-height: 560px) and (orientation: landscape) {
   .hero .stage { padding-top: calc(var(--head) + 24px) }
   h1 .ink { display: inline }
   .bezel { width: min(100%,142svh); margin-top: 19px }
   .scroll { margin-top: 6px }
-  .signup .stage { padding-top: 38px }
-  .captions { font-size: 1rem }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; scroll-snap-type: none }
@@ -689,18 +738,8 @@ footer .doc-links a:hover { color: #fff }
 .doc-page .doc-back { display: inline-block; margin: 0 var(--indent) 32px; font-size: 15px }
 @media (min-width: 961px) and (max-height: 810px) {
   footer .doc-links { margin-top: 8px; padding-top: 0; border: 0 }
-  .signup .stage { padding-top: calc(var(--head) + 12px) }
-  footer { margin-top: 12px; padding-block: 10px max(9px,env(safe-area-inset-bottom)) }
-  .glass label { margin-top: 8px }
 }
-@media (min-width: 961px) and (max-height: 660px) {
-  .signup .stage { padding-top: calc(var(--head) + 8px) }
-  .glass { padding-block: 11px }
-  .glass label { margin-block: 5px 3px }
-  .glass .button { margin-top: 11px; min-height: 40px }
-  .glass .fine { margin-top: 6px }
-  .glass input { height: 39px }
-  footer { margin-top: 9px; padding-block: 8px max(7px,env(safe-area-inset-bottom)) }
+@media (min-width: 961px) and (max-height: 700px) {
   footer .doc-links { margin-top: 5px }
 }
 @media (max-width: 630px) {
