@@ -768,9 +768,10 @@ address { font-style: normal; margin-top: 4px }
             <p class="muted" data-t="extra">The desktop beta requires your own Higgsfield account and Anthropic API key. Generation credits and AI usage are billed separately.</p>
           </div>
           <div class="glass">
-            <form id="request" method="post" action="mailto:yura@sachenkolabs.tech" enctype="text/plain" novalidate>
+            <form id="request" method="post" action="https://sorbium-leads-yurafreedom.sachenkolabs-site.workers.dev/api/requests" data-delivery="telegram" novalidate>
               <h3 data-t="formTitle">Request early access</h3>
-              <p data-t="mailBody">Send us an email to hear when prepayment opens.</p>
+              <p data-t="formBody">We’ll let you know when prepayment opens.</p>
+              <input type="text" id="website" name="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
               <label for="name" data-t="name">Name</label>
               <input id="name" name="name" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="name-error" data-hint="nameHint" placeholder="Your name">
               <span class="error" id="name-error" hidden></span>
@@ -778,9 +779,8 @@ address { font-style: normal; margin-top: 4px }
               <input id="contact" name="contact" type="text" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="contact-error" data-hint="contactHint" placeholder="name@example.com or @username">
               <span class="error" id="contact-error" hidden></span>
               <div class="error" id="failure" role="alert" hidden><span></span> <a data-email href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a></div>
-              <button class="button" type="submit" data-t="mailSubmit">Open email app</button>
+              <button class="button" type="submit" data-t="send">Notify me</button>
               <p class="fine" data-t="noCharge">No payment is due today.</p>
-            <div id="mail-help" role="status" hidden><span data-t="mailHelp">No email app? Contact us directly</span><br><a data-email href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a> · <a data-link="telegram" href="https://t.me/yurii_sachenko" target="_blank" rel="noopener">Telegram</a></div>
             </form>
             <div class="success" hidden tabindex="-1" role="status">
               <div class="stamp"><svg><use href="#tick"/></svg></div>
@@ -818,7 +818,7 @@ address { font-style: normal; margin-top: 4px }
   <dialog id="policy" aria-labelledby="policy-title">
     <button class="close" data-label="close" aria-label="Close" autofocus><svg><use href="#x"/></svg></button>
     <h3 id="policy-title" data-t="privacy">How we use your data</h3>
-    <p data-t="mailPrivacy">This page does not store your form details. If you send the email, Hughlings OÜ will use your name and contact details to get in touch about early access to Sorbium. To update or delete your details, email yura@sachenkolabs.tech.</p>
+    <p data-t="telegramPrivacy">When you submit, your name, contact details, language and request time are sent to Hughlings OÜ via Telegram for early access to Sorbium. To update or delete your details, email yura@sachenkolabs.tech.</p>
     <a data-email href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>
   </dialog>
   <dialog id="viewer" aria-labelledby="screen-name">
