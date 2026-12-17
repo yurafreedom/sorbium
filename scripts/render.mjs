@@ -2,6 +2,7 @@
 import {readFile, writeFile, mkdir} from "node:fs/promises";
 import vm from "node:vm";
 import {join} from "node:path";
+import {createHash} from "node:crypto";
 
 const pages = process.argv[2] === "--pages";
 const outputDir = pages ? "docs" : join(process.argv[2], "client");
@@ -16,14 +17,31 @@ const escape = text => text.replaceAll("&","&amp;").replaceAll("<","&lt;").repla
 const styles = await readFile(join(outputDir,"style.css"),"utf8");
 let template = await readFile(source, "utf8");
 if (pages) {
+  const {endpoint} = JSON.parse(await readFile("src/lead-endpoint.json","utf8"));
+  if (endpoint !== "" && (typeof endpoint !== "string" ||
+      !/^https:\/\/sorbium-leads-yurafreedom\.[a-z0-9-]+\.workers\.dev\/api\/requests$/.test(endpoint)))
+    throw new Error("Invalid public lead endpoint");
   template = template
     .replace('<html lang="en">','<html lang="en" data-pages="true">')
-    .replace('  <title>', '  <link rel="canonical" href="https://sachenkolabs.tech/sorbium/">\n  <title>')
+    .replace('  <title>', '  <link rel="canonical" href="https://sachenkolabs.tech/sorbium/">\n  <title>');
+  // Tie the scripts to the same form contract as this document, including on a CDN.
+  for (const [,name] of template.matchAll(/<script defer src="([\w.-]+\.js)"/g)) {
+    const version = createHash("sha256").update(await readFile(join(outputDir,name))).digest("hex").slice(0,12);
+    template = template.replace('src="' + name + '"','src="' + name + '?v=' + version + '"');
+  }
+  if (endpoint) {
+    template = template
+      .replace('action="api/requests"','action="' + endpoint + '" data-delivery="telegram"')
+      .replace('data-t="privacyBody"', 'data-t="telegramPrivacy"')
+      .replace('<label for="name"', '<input type="text" id="website" name="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">\n              <label for="name"');
+  } else {
+    template = template
     .replace('action="api/requests"', 'action="mailto:' + escape(words.email) + '" enctype="text/plain"')
     .replace('data-t="formBody"', 'data-t="mailBody"')
     .replace('data-t="send"', 'data-t="mailSubmit"')
     .replace('data-t="privacyBody"', 'data-t="mailPrivacy"')
     .replace('</form>', '<div id="mail-help" role="status" hidden><span data-t="mailHelp"></span><br><a data-email></a> · <a data-link="telegram" target="_blank" rel="noopener">Telegram</a></div>\n            </form>');
+  }
 }
 const html = template
   .replace('<link rel="stylesheet" href="style.css">', () => '<style>\n' + styles + '\n</style>')
@@ -62,7 +80,8 @@ for (const w of Object.values(copy)) {
     [w.email,w.telegram,w.profile,w.portfolio,w.legal,w.address].join("  \n"),
     "#### Сообщения об ошибках",
     [w.invalidName,w.invalidContact,w.error,w.offline,w.demoError,w.retry].map(s => "- " + s).join("\n"),
-    "#### Форма на GitHub Pages", w.mailBody, w.mailSubmit, w.mailSubject, w.mailRequest, w.mailHelp, w.mailPrivacy,
+    "#### Telegram", w.telegramPrivacy, w.telegramError, w.rateLimited,
+    "#### Форма без подключения Telegram", w.mailBody, w.mailSubmit, w.mailSubject, w.mailRequest, w.mailHelp, w.mailPrivacy,
     "#### Подписи элементов и описание изображений", w.previewAlt, w.screenLabel,
     [w.menu,w.language,w.move,w.back,w.close,w.pause,w.replay,w.full,w.exit,w.seek,w.speed,w.zoom,w.next,w.prev,w.mailLabel,w.copy,w.copyButton,w.copied,w.brand].join(" · "));
 }

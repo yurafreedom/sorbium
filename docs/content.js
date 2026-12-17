@@ -97,7 +97,7 @@ window.AICopy = {
     "extra": "В бете для компьютера понадобятся свой аккаунт Higgsfield и API-ключ Anthropic. Генерации и запросы к ИИ оплачиваются отдельно.",
     "formTitle": "Оставь заявку",
     "formBody": "Сообщим, когда откроется предоплата.",
-    "mailBody": "Мы подготовим письмо. Отправь его из своей почты, и мы сообщим, когда откроется предоплата.",
+    "mailBody": "Напиши нам, и мы сообщим о старте предоплаты.",
     "mailSubmit": "Открыть почту",
     "mailSubject": "Ранний доступ к Sorbium",
     "mailRequest": "Привет! Хочу узнать, когда откроется предоплата за Sorbium.",
@@ -185,7 +185,10 @@ window.AICopy = {
     "copyButton": "Копировать",
     "mailLabel": "Почта",
     "telegramLabel": "t.me/yurii_sachenko",
-    "profileLabel": "github.com/yurafreedom"
+    "profileLabel": "github.com/yurafreedom",
+    "telegramPrivacy": "При отправке заявки Hughlings OÜ получит через Telegram твоё имя, контакт, язык и время заявки для связи по поводу раннего доступа к Sorbium. Чтобы изменить или удалить данные, напиши на yura@sachenkolabs.tech.",
+    "telegramError": "Не удалось подтвердить доставку. Повтори попытку или напиши нам на почту.",
+    "rateLimited": "Слишком много попыток. Подожди минуту или напиши нам на почту."
   },
   "uk": {
     "lang": "Українська",
@@ -285,7 +288,7 @@ window.AICopy = {
     "extra": "Для бета-версії на комп’ютері знадобляться власний акаунт Higgsfield та API-ключ Anthropic. Генерації й запити до ШІ оплачуються окремо.",
     "formTitle": "Залиш заявку",
     "formBody": "Сповістимо, коли можна буде внести передоплату.",
-    "mailBody": "Ми підготуємо лист. Надішли його зі своєї пошти, і ми повідомимо, коли відкриється передоплата.",
+    "mailBody": "Напиши нам, і ми повідомимо про початок передоплати.",
     "mailSubmit": "Відкрити пошту",
     "mailSubject": "Ранній доступ до Sorbium",
     "mailRequest": "Привіт! Хочу дізнатися, коли відкриється передоплата за Sorbium.",
@@ -373,7 +376,10 @@ window.AICopy = {
     "copyButton": "Копіювати",
     "mailLabel": "Пошта",
     "telegramLabel": "t.me/yurii_sachenko",
-    "profileLabel": "github.com/yurafreedom"
+    "profileLabel": "github.com/yurafreedom",
+    "telegramPrivacy": "Після надсилання заявки Hughlings OÜ отримає через Telegram твоє ім’я, контакт, мову та час заявки для зв’язку щодо раннього доступу до Sorbium. Щоб змінити або видалити дані, напиши на yura@sachenkolabs.tech.",
+    "telegramError": "Не вдалося підтвердити доставку. Спробуй ще раз або напиши нам на пошту.",
+    "rateLimited": "Забагато спроб. Зачекай хвилину або напиши нам на пошту."
   },
   "en": {
     "lang": "English",
@@ -473,7 +479,7 @@ window.AICopy = {
     "extra": "The desktop beta requires your own Higgsfield account and Anthropic API key. Generation credits and AI usage are billed separately.",
     "formTitle": "Request early access",
     "formBody": "We’ll let you know when prepayment opens.",
-    "mailBody": "We’ll prepare a draft. Send it from your email app and we’ll let you know when prepayment opens.",
+    "mailBody": "Send us an email to hear when prepayment opens.",
     "mailSubmit": "Open email app",
     "mailSubject": "Early access to Sorbium",
     "mailRequest": "Hi! Please let me know when prepayment opens for Sorbium.",
@@ -561,6 +567,9 @@ window.AICopy = {
     "copyButton": "Copy",
     "mailLabel": "Email",
     "telegramLabel": "t.me/yurii_sachenko",
-    "profileLabel": "github.com/yurafreedom"
+    "profileLabel": "github.com/yurafreedom",
+    "telegramPrivacy": "When you submit, your name, contact details, language and request time are sent to Hughlings OÜ via Telegram for early access to Sorbium. To update or delete your details, email yura@sachenkolabs.tech.",
+    "telegramError": "We couldn’t confirm delivery. Try again or email us.",
+    "rateLimited": "Too many attempts. Please wait a minute or email us."
   }
 };

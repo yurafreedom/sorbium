@@ -128,9 +128,17 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 - Не удалось загрузить видео.
 - Повторить
 
-#### Форма на GitHub Pages
+#### Telegram
 
-Мы подготовим письмо. Отправь его из своей почты, и мы сообщим, когда откроется предоплата.
+При отправке заявки Hughlings OÜ получит через Telegram твоё имя, контакт, язык и время заявки для связи по поводу раннего доступа к Sorbium. Чтобы изменить или удалить данные, напиши на yura@sachenkolabs.tech.
+
+Не удалось подтвердить доставку. Повтори попытку или напиши нам на почту.
+
+Слишком много попыток. Подожди минуту или напиши нам на почту.
+
+#### Форма без подключения Telegram
+
+Напиши нам, и мы сообщим о старте предоплаты.
 
 Открыть почту
 
@@ -274,9 +282,17 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 - Не вдалося завантажити відео.
 - Повторити
 
-#### Форма на GitHub Pages
+#### Telegram
 
-Ми підготуємо лист. Надішли його зі своєї пошти, і ми повідомимо, коли відкриється передоплата.
+Після надсилання заявки Hughlings OÜ отримає через Telegram твоє ім’я, контакт, мову та час заявки для зв’язку щодо раннього доступу до Sorbium. Щоб змінити або видалити дані, напиши на yura@sachenkolabs.tech.
+
+Не вдалося підтвердити доставку. Спробуй ще раз або напиши нам на пошту.
+
+Забагато спроб. Зачекай хвилину або напиши нам на пошту.
+
+#### Форма без подключения Telegram
+
+Напиши нам, і ми повідомимо про початок передоплати.
 
 Відкрити пошту
 
@@ -420,9 +436,17 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 - The video couldn’t load.
 - Try again
 
-#### Форма на GitHub Pages
+#### Telegram
 
-We’ll prepare a draft. Send it from your email app and we’ll let you know when prepayment opens.
+When you submit, your name, contact details, language and request time are sent to Hughlings OÜ via Telegram for early access to Sorbium. To update or delete your details, email yura@sachenkolabs.tech.
+
+We couldn’t confirm delivery. Try again or email us.
+
+Too many attempts. Please wait a minute or email us.
+
+#### Форма без подключения Telegram
+
+Send us an email to hear when prepayment opens.
 
 Open email app
 

@@ -453,11 +453,12 @@ address { font-style: normal; margin-top: 4px }
   address { margin-top: 1px }
 }
 @media (min-width: 961px) and (max-height: 660px) {
+  .signup .stage { padding-top: calc(var(--head) + 10px) }
   .offer .eyebrow { margin-bottom: 8px }
   .offer .price { margin-top: 12px }
   .offer .body-copy { font-size: 15px; margin-top: .8em }
   .offer .muted { margin-top: .7em }
-  .glass { padding-block: 14px }
+  .glass { padding-block: 13px }
   .glass label { margin-top: 7px }
   .glass p { margin-top: .3em }
   footer { margin-top: 12px; padding-block: 9px max(10px,env(safe-area-inset-bottom)) }
@@ -616,10 +617,10 @@ address { font-style: normal; margin-top: 4px }
     .tour,.offer { grid-template-columns:minmax(0,1fr) }
     .slide { position:relative }
   </style></noscript>
-  <script defer src="content.js"></script>
-  <script defer src="player.js"></script>
-  <script defer src="validation.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="content.js?v=801982a6bed1"></script>
+  <script defer src="player.js?v=c73fc25c4957"></script>
+  <script defer src="validation.js?v=f85803081456"></script>
+  <script defer src="app.js?v=a5a2d12db852"></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -769,7 +770,7 @@ address { font-style: normal; margin-top: 4px }
           <div class="glass">
             <form id="request" method="post" action="mailto:yura@sachenkolabs.tech" enctype="text/plain" novalidate>
               <h3 data-t="formTitle">Request early access</h3>
-              <p data-t="mailBody">We’ll prepare a draft. Send it from your email app and we’ll let you know when prepayment opens.</p>
+              <p data-t="mailBody">Send us an email to hear when prepayment opens.</p>
               <label for="name" data-t="name">Name</label>
               <input id="name" name="name" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="name-error" data-hint="nameHint" placeholder="Your name">
               <span class="error" id="name-error" hidden></span>

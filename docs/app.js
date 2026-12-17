@@ -16,6 +16,7 @@
   const preview = one(".viewport");
   const policy = one("#policy");
   const form = one("#request");
+  const telegram = form.dataset.delivery === "telegram";
   const send = one("button[type=submit]");
   const failure = one("#failure");
   const success = one(".success");
@@ -275,6 +276,7 @@
     }
   }
   form.addEventListener("input", event => {
+    if (!["name","contact"].includes(event.target.id)) return;
     invalid(event.target.id, null);
     failure.hidden = true;
   });
@@ -290,7 +292,7 @@
       one(fields.name ? "#name" : "#contact").focus();
       return;
     }
-    if (root.dataset.pages === "true") {
+    if (root.dataset.pages === "true" && !telegram) {
       // On Pages the visitor sends the draft. Opening a mail app is not a receipt.
       const body = [words.mailRequest, "", words.name + " — " + name, words.contact + " — " + contact].join("\r\n");
       one("#mail-help").hidden = false;
@@ -299,7 +301,7 @@
       return;
     }
     if (root.dataset.standalone || !/^https?:$/.test(location.protocol)) return message("offline");
-    const body = JSON.stringify({name, contact, lang:root.lang});
+    const body = JSON.stringify({name, contact, lang:root.lang, website:telegram ? one("#website").value : undefined});
     failure.hidden = true;
     send.disabled = true;
     send.textContent = words.sending;
@@ -307,16 +309,19 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12000);
     try {
-      const result = await fetch("./api/requests", {
-        method:"POST", headers:{"Content-Type":"application/json"}, body, signal:controller.signal
+      const result = await fetch(telegram ? form.action : "./api/requests", {
+        method:"POST", headers:{"Content-Type":"application/json"}, body, signal:controller.signal,
+        credentials:"omit", redirect:"error", referrerPolicy:"no-referrer", cache:"no-store"
       });
-      if (!result.ok || (await result.json()).saved !== true) throw new Error("Unavailable");
+      if (result.status === 429) return message("rateLimited");
+      const receipt = result.ok && await result.json();
+      if (receipt?.[telegram ? "delivered" : "saved"] !== true) throw new Error("Unavailable");
       form.reset();
       form.hidden = true;
       success.hidden = false;
       success.focus({preventScroll:true});
     } catch {
-      message("error");
+      message(telegram ? "telegramError" : "error");
     } finally {
       clearTimeout(timeout);
       send.disabled = false;

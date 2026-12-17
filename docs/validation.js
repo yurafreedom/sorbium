@@ -14,3 +14,6 @@ function checkRequest({name, contact}) {
   }
   return errors;
 }
+
+// Also shared with the Worker module, without requiring a bundler on Pages.
+globalThis.checkRequest = checkRequest;
