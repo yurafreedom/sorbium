@@ -119,6 +119,8 @@ https://sachenkolabs.tech/ru/engineering.html
 © 2026 Hughlings OÜ · Регистрационный код 17603435  
 Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
+Продавец в Украине · ІПН/ЄДРПОУ · МФО · ЕГРПОУ банка · Скопировать IBAN
+
 #### Сообщения об ошибках
 
 - Укажи имя, до 80 символов.
@@ -273,6 +275,8 @@ https://sachenkolabs.tech/uk/engineering.html
 © 2026 Hughlings OÜ · Реєстраційний код 17603435  
 Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
+Продавець в Україні · ІПН/ЄДРПОУ · МФО · ЄДРПОУ банку · Скопіювати IBAN
+
 #### Сообщения об ошибках
 
 - Вкажи ім’я до 80 символів.
@@ -426,6 +430,8 @@ https://github.com/yurafreedom
 https://sachenkolabs.tech/en/engineering.html  
 © 2026 Hughlings OÜ · Estonian registry code 17603435  
 Padriku tee 12/3-4, 11912 Tallinn, Estonia
+
+Seller in Ukraine · Tax ID (ІПН/ЄДРПОУ) · MFO · Bank EDRPOU · Copy IBAN
 
 #### Сообщения об ошибках
 

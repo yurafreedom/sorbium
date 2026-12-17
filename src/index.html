@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/jetbrains-mono.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <noscript><style>
-    .player .poster,.player .big-play,.player .controls,.player .film-label,.scroll,.menu,.locale,.positions,#privacy,#copy,.modes,#enlarge span,.glass { display:none }
+    .player .poster,.player .big-play,.player .controls,.player .film-label,.scroll,.menu,.locale,.positions,#privacy,#copy,#copy-iban,.modes,#enlarge span,.glass { display:none }
     #movie { object-fit:contain }
     .tour,.offer { grid-template-columns:minmax(0,1fr) }
     .slide { position:relative }
@@ -207,8 +207,27 @@
             </a>
           </div>
           <div class="legal">
-            <div><span data-t="legal"></span><address lang="en" data-t="address"></address></div>
-            <a id="portfolio" data-t="brand" target="_blank" rel="noopener"></a>
+            <div>
+              <div class="company"><strong data-t="legal"></strong><a id="portfolio" data-t="brand" target="_blank" rel="noopener"></a></div>
+              <span data-t="registry"></span>
+              <address lang="en" data-t="address"></address>
+            </div>
+            <div>
+              <strong data-t="seller"></strong>
+              <span lang="uk">ФОП Саченко Юрій Валерійович</span>
+              <span><span data-t="taxId"></span> <bdi>3653907213</bdi></span>
+            </div>
+            <div>
+              <strong lang="uk">Акціонерне товариство «УНІВЕРСАЛ БАНК»</strong>
+              <div class="bank-codes">
+                <span><span data-t="bankCode"></span> <bdi>322001</bdi></span>
+                <span><span data-t="bankRegistry"></span> <bdi>21133352</bdi></span>
+              </div>
+              <div class="iban">IBAN <bdi id="iban" dir="ltr">UA093220010000026005340044124</bdi>
+                <button id="copy-iban" type="button" data-label="copyIban"><svg aria-hidden="true"><use href="#copy-icon"/></svg></button>
+                <span role="status" id="iban-feedback"></span>
+              </div>
+            </div>
           </div>
         </footer>
       </div>

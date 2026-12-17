@@ -29,7 +29,6 @@
   let chapter = 0;
   let active = -1;
   let scheduled = false;
-  let clearFeedback;
 
   function locale() {
     const value = new URLSearchParams(location.search).get("lang");
@@ -59,6 +58,7 @@
     all("[data-lang]").forEach(el => el.setAttribute("aria-pressed", String(lang === el.dataset.lang)));
     one("#example img").alt = words.previewAlt;
     one("#feedback").textContent = "";
+    one("#iban-feedback").textContent = "";
     if (!failure.hidden) failure.firstChild.textContent = words[failure.dataset.message];
     if (send.disabled) send.textContent = words.sending;
     if (menu.getAttribute("aria-expanded") === "true") setMenu(true);
@@ -246,19 +246,24 @@
       if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
     });
   }
-  one("#copy").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(words.email);
-      one("#feedback").textContent = words.copied;
-      clearTimeout(clearFeedback);
-      clearFeedback = setTimeout(() => { one("#feedback").textContent = ""; }, 1800);
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(one(".contact [data-email]"));
-      window.getSelection().removeAllRanges();
-      window.getSelection().addRange(range);
-    }
-  });
+  function bindCopy(button, source, feedback) {
+    let clearFeedback;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(source.textContent.trim());
+        feedback.textContent = words.copied;
+        clearTimeout(clearFeedback);
+        clearFeedback = setTimeout(() => { feedback.textContent = ""; }, 1800);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+      }
+    });
+  }
+  bindCopy(one("#copy"), one(".contact [data-email]"), one("#feedback"));
+  bindCopy(one("#copy-iban"), one("#iban"), one("#iban-feedback"));
 
   function message(key) {
     failure.dataset.message = key;

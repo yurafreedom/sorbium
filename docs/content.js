@@ -176,7 +176,13 @@ window.AICopy = {
         "Запусти дубль. Его цена видна ещё до нажатия кнопки."
       ]
     ],
-    "legal": "© 2026 Hughlings OÜ · Регистрационный код 17603435",
+    "legal": "© 2026 Hughlings OÜ",
+    "registry": "Регистрационный код 17603435",
+    "seller": "Продавец в Украине",
+    "taxId": "ІПН/ЄДРПОУ",
+    "bankCode": "МФО",
+    "bankRegistry": "ЕГРПОУ банка",
+    "copyIban": "Скопировать IBAN",
     "address": "Padriku tee 12/3-4, 11912 Tallinn, Estonia",
     "portfolio": "https://sachenkolabs.tech/ru/engineering.html",
     "email": "yura@sachenkolabs.tech",
@@ -367,7 +373,13 @@ window.AICopy = {
         "Запусти дубль. Його ціну видно ще до натискання кнопки."
       ]
     ],
-    "legal": "© 2026 Hughlings OÜ · Реєстраційний код 17603435",
+    "legal": "© 2026 Hughlings OÜ",
+    "registry": "Реєстраційний код 17603435",
+    "seller": "Продавець в Україні",
+    "taxId": "ІПН/ЄДРПОУ",
+    "bankCode": "МФО",
+    "bankRegistry": "ЄДРПОУ банку",
+    "copyIban": "Скопіювати IBAN",
     "address": "Padriku tee 12/3-4, 11912 Tallinn, Estonia",
     "portfolio": "https://sachenkolabs.tech/uk/engineering.html",
     "email": "yura@sachenkolabs.tech",
@@ -558,7 +570,13 @@ window.AICopy = {
         "Generate a take. You can see its cost before you click."
       ]
     ],
-    "legal": "© 2026 Hughlings OÜ · Estonian registry code 17603435",
+    "legal": "© 2026 Hughlings OÜ",
+    "registry": "Estonian registry code 17603435",
+    "seller": "Seller in Ukraine",
+    "taxId": "Tax ID (ІПН/ЄДРПОУ)",
+    "bankCode": "MFO",
+    "bankRegistry": "Bank EDRPOU",
+    "copyIban": "Copy IBAN",
     "address": "Padriku tee 12/3-4, 11912 Tallinn, Estonia",
     "portfolio": "https://sachenkolabs.tech/en/engineering.html",
     "email": "yura@sachenkolabs.tech",

@@ -396,7 +396,7 @@ html:has(dialog[open]) { overflow: hidden }
 #policy .close { position: absolute; top: 13px; right: 13px }
 /* Contact cards use the labels, values and copy control from engineering.html. */
 footer { width: min(100%,1080px); margin: clamp(16px,3svh,36px) auto 0; padding-block: 15px max(16px,env(safe-area-inset-bottom)); border-top: 1px solid var(--line) }
-.contact { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr)); gap: 12px }
+.contact, .legal { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px }
 .contact .card { position: relative; display: grid; gap: 5px; align-content: center; min-width: 0; padding: 12px 16px; border: 1px solid #37303a; border-radius: 10px; background: #111018; transition: border-color .2s }
 .contact .card:hover, .contact .card:focus-visible { border-color: #7a6889 }
 .kicker { color: #b1aab9 }
@@ -404,13 +404,39 @@ footer { width: min(100%,1080px); margin: clamp(16px,3svh,36px) auto 0; padding-
 #copy { position: absolute; top: 7px; right: 12px; font: 500 13px var(--font-ui); padding: 4px 10px; border: 1px solid #5a5060; border-radius: 6px; color: #c6c1cc }
 #feedback { position: absolute; right: 12px; top: 7px; font-size: 13px; color: var(--accent); background: #111018; line-height: 26px; text-align: right; pointer-events: none }
 #feedback:not(:empty) { min-width: 112px }
-.legal { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 1.45; color: #b1aab9 }
+.legal { margin-top: 14px; font-size: 13px; line-height: 1.45; color: #c2bbce; font-variant-numeric: tabular-nums }
+.legal > div { display: grid; min-width: 0; grid-template-columns: minmax(0,1fr); align-content: start; gap: 2px }
+.legal strong { color: #eeeaf7; font-weight: 550 }
+.company, .bank-codes { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px }
+.bank-codes > span + span { border-left: 1px solid #ffffff40; padding-left: 12px; line-height: 1.05 }
 .legal a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
-address { font-style: normal; margin-top: 4px }
-#copy:hover, .contact a:hover, .legal a:hover { color: #e6d2ff }
+address { font-style: normal }
+.legal bdi { user-select: all; -webkit-user-select: all }
+.iban { display: flex; align-items: center; position: relative; gap: 6px; width: fit-content; max-width: 100% }
+#iban { font: 400 13px/1.45 var(--font-mono); color: #eeeaf7; overflow-wrap: anywhere }
+#copy-iban { display: grid; flex: none; place-items: center; width: 30px; height: 30px; margin: -5px 0 -5px -4px; border-radius: 6px; color: var(--accent) }
+#copy-iban svg { width: 16px; height: 16px }
+#copy-iban:focus-visible { outline-offset: -2px }
+#copy-iban:hover { background: #ffffff14 }
+#iban-feedback:not(:empty) { position: absolute; right: 0; bottom: calc(100% + 5px); background: #241b33; border: 1px solid var(--line); border-radius: 6px; color: #f4eaff; padding: 3px 9px; pointer-events: none }
+#copy:hover, #copy-iban:hover, .contact a:hover, .legal a:hover { color: #e6d2ff }
+@media (min-width: 846px) and (max-width: 1000px) {
+  #iban { font-size: 12px }
+  .iban { gap: 3px }
+  #copy-iban { width: 24px }
+}
 @media (max-width: 845px) {
-  .contact { grid-template-columns: 1fr }
+  .contact, .legal { grid-template-columns: 1fr }
   .contact .card { padding-block: 12px }
+  .legal { gap: 14px; margin-top: 20px; font-size: 14px }
+  .legal > div + div { padding-top: 14px; border-top: 1px solid var(--line) }
+  .iban { margin-top: 4px }
+  #copy-iban { width: 36px; height: 36px; margin-block: -6px }
+}
+@media (max-width: 355px), (min-width: 846px) and (max-width: 934px) {
+  .iban { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1px 4px }
+  #iban { grid-column: 1 }
+  #copy-iban { grid-area: 1 / 2 / 3 / 3 }
 }
 @media (min-width: 961px) and (max-height: 810px) {
   .bar { min-height: 63px }
@@ -435,8 +461,8 @@ address { font-style: normal; margin-top: 4px }
   .contact .card { padding-block: 10px }
   .contact .val { font-size: 14px }
   #copy, #feedback { top: 5px }
-  .legal { margin-top: 9px }
-  address { margin-top: 1px }
+  .legal { margin-top: 10px }
+  .legal > div { gap: 1px }
 }
 @media (min-width: 961px) and (max-height: 660px) {
   .signup .stage { padding-top: calc(var(--head) + 10px) }
@@ -448,6 +474,8 @@ address { font-style: normal; margin-top: 4px }
   .glass label { margin-top: 7px }
   .glass p { margin-top: .3em }
   footer { margin-top: 12px; padding-block: 9px max(10px,env(safe-area-inset-bottom)) }
+  .contact .card { padding-block: 8px }
+  .legal { margin-top: 8px; line-height: 1.35 }
 }
 @media (max-width: 1090px) {
   #nav { padding: 0; gap: 20px }
