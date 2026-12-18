@@ -4,6 +4,7 @@ import vm from "node:vm";
 import {join} from "node:path";
 import {createHash} from "node:crypto";
 import {legalPages} from "./legal.mjs";
+import {buildReturns} from "./returns.mjs";
 
 const pages = process.argv[2] === "--pages";
 const outputDir = pages ? "docs" : join(process.argv[2], "client");
@@ -18,6 +19,8 @@ const escape = text => text.replaceAll("&","&amp;").replaceAll("<","&lt;").repla
 const styles = await readFile(join(outputDir,"style.css"),"utf8");
 let template = await readFile(source, "utf8");
 if (pages) {
+  const {community} = JSON.parse(await readFile("src/checkout.json","utf8"));
+  await buildReturns({escape,copy,community});
   const {endpoint} = JSON.parse(await readFile("src/lead-endpoint.json","utf8"));
   if (endpoint !== "" && (typeof endpoint !== "string" ||
       !/^https:\/\/sorbium-leads-yurafreedom\.[a-z0-9-]+\.workers\.dev\/api\/requests$/.test(endpoint)))

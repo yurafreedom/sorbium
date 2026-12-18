@@ -1,0 +1,68 @@
+{
+  "en": {
+    "heading": "Early access",
+    "home": "Back to Sorbium",
+    "support": "Payment questions?",
+    "terms": "Payments & refunds",
+    "retry": "Return to checkout",
+    "thanks": {
+      "title": "Thank you for supporting",
+      "text": "Join the Sorbium Telegram chat for work in progress, new demos and the launch announcement.",
+      "button": "Join the Sorbium chat",
+      "note": "Save your WayForPay receipt. Once we confirm payment, we’ll send access details to your email by 31 January 2027. Your three months start when you can use Sorbium."
+    },
+    "declined": {
+      "title": "Payment unsuccessful",
+      "text": "Check the transaction in WayForPay. If no payment went through, return to checkout and try another payment method."
+    },
+    "cancelled": {
+      "title": "Checkout cancelled",
+      "text": "You can return to Sorbium and complete your preorder whenever you’re ready."
+    },
+    "warning": "If your bank shows a charge or a pending payment, don’t pay again. Email us the payment reference so we can check it. Never send card details."
+  },
+  "uk": {
+    "heading": "Ранній доступ",
+    "home": "На сайт Sorbium",
+    "support": "Запитання про оплату?",
+    "terms": "Оплата й повернення",
+    "retry": "Повернутися до замовлення",
+    "thanks": {
+      "title": "Дякуємо за підтримку",
+      "text": "У чаті Sorbium у Telegram я показую, як триває розробка, і ділюся новими демо. Там же оголошу про запуск.",
+      "button": "Доєднатися до чату Sorbium",
+      "note": "Збережи квитанцію WayForPay. Після підтвердження оплати надішлемо доступ на твій email до 31 січня 2027 року включно. Три місяці почнуться, коли ти зможеш користуватися Sorbium."
+    },
+    "declined": {
+      "title": "Оплата не пройшла",
+      "text": "Перевір статус у WayForPay. Якщо оплати немає, повернися до замовлення та спробуй інший спосіб оплати."
+    },
+    "cancelled": {
+      "title": "Оплату скасовано",
+      "text": "Можеш повернутися до Sorbium і завершити передзамовлення, коли буде зручно."
+    },
+    "warning": "Якщо банк показує списання або обробку платежу, не плати повторно. Напиши нам на пошту й додай номер платежу. Дані картки не надсилай."
+  },
+  "ru": {
+    "heading": "Ранний доступ",
+    "home": "На сайт Sorbium",
+    "support": "Вопросы по оплате?",
+    "terms": "Оплата и возврат",
+    "retry": "Вернуться к заказу",
+    "thanks": {
+      "title": "Спасибо за поддержку",
+      "text": "В чате Sorbium в Telegram я показываю, как идёт разработка, и делюсь новыми демо. Там же объявлю о запуске.",
+      "button": "Вступить в чат Sorbium",
+      "note": "Сохрани квитанцию WayForPay. После подтверждения оплаты пришлём доступ на твою почту до 31 января 2027 года включительно. Три месяца начнутся, когда ты сможешь пользоваться Sorbium."
+    },
+    "declined": {
+      "title": "Оплата не прошла",
+      "text": "Проверь статус операции в WayForPay. Если оплата не прошла, вернись к заказу и попробуй другой способ оплаты."
+    },
+    "cancelled": {
+      "title": "Оплата отменена",
+      "text": "Вернуться в Sorbium и завершить предзаказ можно в удобное для тебя время."
+    },
+    "warning": "Если банк показывает списание или платёж в обработке, не плати повторно. Напиши нам на почту и укажи номер платежа. Данные карты не отправляй."
+  }
+}
