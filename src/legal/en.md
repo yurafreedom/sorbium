@@ -1,28 +1,28 @@
 # Public Offer for Early Access to Sorbium
 
-Sorbium is in development. You can currently request a free notification when sales open. This is a preview of the terms for early access. You cannot accept the offer or place a paid order yet.
+Sorbium is in development. You can preorder early access for a one-time payment of US$11 via WayForPay. Access is due by the end of 31 January 2027, Kyiv time. The order includes three months without a subscription fee starting when you can use Sorbium.
 
 ## Parties and scope
 
 Yurii Valeriiovych Sachenko, a sole proprietor registered in Ukraine as ФОП Саченко Юрій Валерійович (the Seller), offers early access to Sorbium through https://sachenkolabs.tech/sorbium/. These terms and the details of your order form the agreement. The buyer is a person who has the legal capacity to enter into the agreement and accepts it as described below.
 
-The Seller and Hughlings OÜ handle notification requests together. The Seller is responsible for fulfilling orders, resolving complaints and issuing refunds under this agreement. Sorbium is unavailable to citizens of the Russian Federation.
+The Seller and Hughlings OÜ handle early access requests together. The Seller is responsible for fulfilling orders, resolving complaints and issuing refunds under this agreement. Sorbium is unavailable to citizens of the Russian Federation.
 
 ## What early access includes
 
-Sorbium is a tool for planning and producing AI images and video. Early access covers the first working version (MVP). Before payment, the Seller will list the included features, compatible systems and required integrations. The order confirmation will record that scope. The demo illustrates the workflow. Features marked as in development are included only if expressly listed in the order.
+The preorder covers the first working version of Sorbium (MVP) for planning AI videos on a computer, preparing shot prompts from a brief and comparing frames. Section 4 describes the third-party services required. The demo shows a prototype. Features marked as in development, including the Claude connector and creator rewards, are outside this preorder.
 
-Once prepayment is confirmed, the Seller reserves your place and undertakes to provide full access to the working MVP by the end of 31 January 2027, Kyiv time. This deadline is essential and cannot be extended unilaterally. Access requires both delivery of working sign-in instructions to your chosen contact and the availability of every function in the order on a compatible system with the specified integrations. A waitlist place, demo or unusable invitation is insufficient. The three months with no subscription fee begin when both conditions are met.
+Once prepayment is confirmed, the Seller reserves your place and undertakes to provide full access to the working MVP by the end of 31 January 2027, Kyiv time. This deadline is essential and cannot be extended unilaterally. Access requires both delivery of working sign-in instructions to the email address on your order and the availability of every function in the order on a compatible system with the specified integrations. A waitlist place, demo or unusable invitation is insufficient. The three months with no subscription fee begin when both conditions are met.
 
 ## How the agreement is made
 
-Requesting a notification does not reserve a place, commit you to paying or constitute acceptance. When orders open, you will be able to check and correct your contact details and review the total price, what the prepayment covers, how and when access will be provided, and the refund terms.
+Review the scope, price, delivery deadline and refund terms. Enter your name and the email for access. You can correct them before continuing. Tick the box accepting the offer and refund terms and proceed to WayForPay. Use the same email there so the Seller can match your payment. You can leave checkout before paying. Submitting the form alone neither charges you nor reserves a place.
 
-To accept the offer, you must expressly agree to the terms and make the prepayment at checkout. The agreement takes effect when the Seller receives electronic confirmation of both your acceptance and the successful payment. You will receive confirmation of the order number, amount, agreed terms and support contacts. Please keep it with your payment receipt.
+You accept this offer by agreeing to its terms and making the one-time prepayment. The agreement takes effect when WayForPay confirms successful payment to the Seller. Keep your receipt and a copy of these terms. The Seller matches the transaction to your request and sends order confirmation to the email provided. Joining the Telegram chat is optional.
 
 ## Price and third-party services
 
-Early access requires a one-time prepayment equivalent to US$11. The conversion method and total in Ukrainian hryvnias (UAH), including mandatory charges, will be shown before payment. The prepayment does not count towards a future subscription. The monthly price has yet to be set. After the three complimentary months, you can choose to buy a subscription separately at the price offered then. There is no automatic renewal or charge.
+Early access requires a one-time prepayment equivalent to US$11. WayForPay displays the amount in Ukrainian hryvnias (UAH) before you pay. Your bank may apply its own conversion rate or fees for a non-UAH card. The prepayment does not count towards a future subscription. The monthly price has yet to be set. After the three complimentary months, you can choose to buy a subscription separately at the price offered then. There is no automatic renewal or charge.
 
 The desktop beta requires your own Anthropic API key for Claude and your own Higgsfield account. MCP connects to Higgsfield through account authorisation and uses plan credits. The separate direct Higgsfield API requires its own key and balance if used. Claude API usage and Higgsfield charges are payable directly to those providers, including during the three complimentary months. Never send us your keys.
 
@@ -48,23 +48,23 @@ You may email the Seller to resolve a dispute. You may also contact the competen
 
 # Payments, Access and Refunds
 
-Payments for Sorbium are not open yet. You only need your name and a contact method to request a notification. Please do not transfer funds to the bank account in the footer to reserve a place.
+Pay for early access on the WayForPay checkout page linked from the Sorbium order form. Please do not transfer money to the bank account in the footer to reserve a place.
 
 ## What the US$11 covers
 
-The one-time prepayment, equivalent to US$11, reserves a place on the early access waitlist once confirmed. Before you pay, you will see the conversion method, total amount in Ukrainian hryvnias, the features included in the first working version (MVP) and the access deadline of 31 January 2027 inclusive, Kyiv time.
+The one-time prepayment is equivalent to US$11. WayForPay shows the UAH amount before you pay. Check it before confirming. Your bank may apply its own exchange rate and fees. A confirmed payment reserves your place for the MVP described in section 2 of the offer, with access by the end of 31 January 2027, Kyiv time.
 
 You receive three complimentary months from the time you can use Sorbium. Higgsfield and Anthropic API costs are separate. The monthly subscription price has not been set. The prepayment is not a subscription credit. After three months, you decide whether to purchase a subscription at the price offered. There is no automatic charge.
 
 ## Checking your payment
 
-We plan to use WayForPay. Once sales open, follow the payment link from your order and check the recipient, amount and currency. Enter card details only on the payment provider’s page. The Seller will never ask for a PIN, card security code or bank verification code in correspondence.
+Use the same email in both forms. Check the payee, amount and currency. Enter card details only on secure.wayforpay.com. The Seller will never ask for a PIN, card security code or bank verification code in correspondence. A Telegram message, a chat invitation or a visit to the thank-you page is not proof of payment.
 
 The payment provider confirms a successful transaction. If you were charged but have not received an order confirmation, please do not pay again. Send the transaction date, amount and reference to yura@sachenkolabs.tech.
 
 ## Receiving access
 
-The Seller must provide full access to the working MVP by the end of 31 January 2027, Kyiv time. We will send working sign-in instructions to your chosen contact. Access begins only once those instructions reach you and all features listed at checkout are available on a compatible system with the specified integrations. A demo, a waitlist spot or a broken link does not start the clock. Your three complimentary months begin at that point, regardless of when you first sign in.
+The Seller must provide full access to the working MVP by the end of 31 January 2027, Kyiv time. We will send working sign-in instructions to the email address on your order. Access begins only once those instructions reach you and all features listed at checkout are available on a compatible system with the specified integrations. A demo, a waitlist spot or a broken link does not start the clock. Your three complimentary months begin at that point, regardless of when you first sign in.
 
 ## Our 100% refund guarantee
 
@@ -96,7 +96,7 @@ The Seller will refund the full prepayment without fees to the original payment 
 
 # Privacy Policy
 
-This policy explains how we use your information when you visit https://sachenkolabs.tech/sorbium/, request an early access notification or contact support. It also sets out what will change when paid orders open.
+This policy explains how we use your information when you visit https://sachenkolabs.tech/sorbium/, preorder early access, pay through WayForPay or contact support.
 
 ## Who is responsible for your data
 
@@ -104,21 +104,21 @@ Ukrainian sole proprietor ФОП Саченко Юрій Валерійович 
 
 ## What the form collects
 
-You supply your name and one contact method, either an email address or a Telegram username. The request includes the selected site language and submission time in UTC. We use these details to process your request, reply in your language and let you know when prepayments open. We need a contact method to send the notification.
+The form requests your name and email. The page language and submission time in UTC accompany the request. We need these details to prepare the order, match the transaction, contact you about your preorder and deliver access. A valid email is required for online orders.
 
-Requesting a notification is optional. By submitting the form, you ask to receive that notification and consent to the use of your data for this purpose. You can withdraw consent at any time by email. This does not affect the lawfulness of earlier processing. The form does not sign you up for unrelated advertising.
+We process these data at your request to take steps before a contract and to perform it. Placing an order does not subscribe you to marketing. If you previously asked for a launch notification, you may withdraw that consent at any time by email.
 
 ## How your request reaches us
 
 The website is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security. A Cloudflare Worker checks form submissions and uses the IP address to limit repeated requests. We rely on our legitimate interest in preventing spam and keeping the website available for this security processing.
 
-A bot sends your name, contact, language and submission time to a Telegram work chat. The message is stored in a cloud chat and is visible to the members handling requests. This happens even when you give an email address. If you prefer to avoid Telegram, you can email us directly.
+A bot delivers your name, email, language and submission time to our private Telegram work chat for order processing. The optional community chat for development updates is separate. Anyone with the invitation link can request to join or join according to the chat settings. Other members may see your profile and posts. Do not post payment or order details there.
 
 ## Orders and support
 
-Once sales open, the Seller will process your contact details, order number, amount, currency, payment status and reference, access and refund details to perform the agreement and meet accounting obligations. The provider identified at checkout, currently planned to be WayForPay, will handle card details. The current request form does not collect them.
+WayForPay processes payment details on its own site. Sorbium does not collect card numbers or security codes. The Seller uses your email, payment reference, amount, currency, transaction status and details of access and refunds for order fulfilment and statutory accounting obligations.
 
-We use your correspondence to respond to you. Never send API keys, passwords, client files or payment card details through this form. The notification form collects no prompts or media and does not enrol you in any creator programme.
+We use your correspondence to respond to you. Never send API keys, passwords, client files or payment card details through this form. The preorder form collects no prompts or media and does not enrol you in any creator programme.
 
 Planned profile sync. If you authorise Higgsfield via MCP, Sorbium will display your available generation history in your private profile. This may include prompts, settings and results. The Sorbium connector for Claude is in development. Profile sync and contributions are separate. Synced generations will not be used to train models.
 
@@ -126,13 +126,13 @@ Optional feedback and creator bonuses are not yet available. We plan to review f
 
 ## Website technology and international transfers
 
-The landing page does not set advertising cookies or use automated profiling to make decisions about access. External sites you choose to visit have their own privacy policies.
+The site uses session storage in the checkout tab to remember only the language for your return from WayForPay. It does not set advertising cookies or use automated profiling to make decisions about access. External sites you choose to visit have their own privacy policies.
 
 Hosting, security, email and messaging providers may process data outside Ukraine and the European Economic Area, where protections may differ. You can contact the relevant controller for information about recipients, the grounds for a particular transfer and the safeguards that apply.
 
 ## How long we keep data
 
-We need your request until we send the notification, you withdraw consent or we close the waitlist, whichever comes first. We then delete the request from the work chat unless there is a separate lawful reason to keep it. Providers apply their own retention periods to technical logs.
+We keep the request for as long as necessary to match the payment, deliver access and handle enquiries. Unmatched requests are deleted from the work chat once no longer needed for that purpose. We delete earlier notification requests once sent, withdrawn or closed unless another lawful basis applies. Providers have their own technical log retention periods.
 
 We retain correspondence until the issue is resolved and, where necessary, for the period needed to handle legal claims. Payment records are kept for the period required by accounting law.
 

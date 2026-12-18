@@ -12,7 +12,7 @@ Sorbium — подготовка кадров для ИИ-видео
 
 Поддерживаем Украину · Продукт недоступен гражданам РФ
 
-Демо  /  Проверка кадра  /  Студия  /  Ранний доступ  /  Уведомить меня
+Демо  /  Проверка кадра  /  Студия  /  Ранний доступ  /  Доступ за $11
 
 ### Какой кадр стоит оживить?
 
@@ -117,7 +117,7 @@ Higgsfield генерирует изображения и видео. Sorbium п
 
 **Чем можно поделиться?**
 
-Ты сам выберешь каждый пример и отдельно разрешишь его использование. Подойдут только собственные материалы, на которые у тебя есть права. Исключи личные данные, заказы клиентов и результаты сторонних генераторов. Мы не будем обучать модели на синхронизированных генерациях. Согласие можно отозвать без потери доступа и полученных бонусов. Форма уведомлений не собирает творческие материалы.
+Ты сам выберешь каждый пример и отдельно разрешишь его использование. Подойдут только собственные материалы, на которые у тебя есть права. Исключи личные данные, заказы клиентов и результаты сторонних генераторов. Мы не будем обучать модели на синхронизированных генерациях. Согласие можно отозвать без потери доступа и полученных бонусов. Форма предзаказа не собирает творческие материалы.
 
 **Что будет через три месяца?**
 
@@ -127,28 +127,30 @@ Higgsfield генерирует изображения и видео. Sorbium п
 
 Можно запросить полный возврат платы за ранний доступ в течение 14 дней с момента, когда ты сможешь пользоваться Sorbium.
 
-#### Узнать о начале предзаказа
+#### Оформить предзаказ
 
-Sorbium в разработке. Оставь контакт, и мы сообщим, когда откроется предоплата.
+Укажи здесь и в WayForPay одну и ту же почту. По ней мы сверим платёж и пришлём доступ.
 
 - Имя — Как тебя зовут?
-- Email или Telegram — Email или @username
+- Email — name@example.com
 
-Уведомить меня · Отправляем…
+Принимаю оферту и условия возврата
 
-Сейчас без оплаты. Место в очереди — после предоплаты.
+Перейти к оплате · $11 · Открываем WayForPay…
 
-#### Заявка получена
+WayForPay покажет сумму в гривнах до оплаты.
 
-Напишем, когда откроется предзаказ.
+#### Оплата через WayForPay
 
-Оплата через WayForPay пока закрыта
+Проверь квитанцию WayForPay. Если деньги уже списались, повторно платить не нужно.
 
-Оставить другую заявку
+Открыть WayForPay
+
+Изменить данные
 
 #### Как мы используем твои данные
 
-ФОП Саченко Юрій Валерійович и Hughlings OÜ используют твоё имя, контакт, язык и время заявки, чтобы сообщить об открытии предоплаты за Sorbium. Чтобы изменить или удалить данные, напиши нам.
+ФОП Саченко Юрій Валерійович и Hughlings OÜ вместе обрабатывают заявку. Cloudflare передаёт имя, почту, язык и время отправки в наш закрытый рабочий чат Telegram. Продавец сверяет платёж по почте и присылает на неё доступ. Данные карты вводятся только в WayForPay. Для изменения или удаления данных напиши нам.
 
 #### Связаться с Юрой
 
@@ -166,7 +168,8 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 #### Сообщения об ошибках
 
 - Укажи имя, до 80 символов.
-- Введи email или Telegram в формате @username.
+- Укажи почту, которую используешь в WayForPay.
+- Чтобы продолжить, прими оферту и условия возврата.
 - Заявка не отправлена. Попробуй ещё раз или напиши нам на почту.
 - В локальном файле заявки не сохраняются. Открой сайт на сервере или напиши нам на почту.
 - Не удалось загрузить видео.
@@ -174,25 +177,11 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 #### Telegram
 
-ФОП Саченко Юрій Валерійович и Hughlings OÜ вместе обрабатывают заявки. Через Cloudflare в наш рабочий чат Telegram поступят твоё имя, контакт, язык и время заявки. Они нужны, чтобы сообщить об открытии предоплаты. Чтобы изменить данные или отозвать согласие, напиши нам.
+ФОП Саченко Юрій Валерійович и Hughlings OÜ вместе обрабатывают заявку. Cloudflare передаёт имя, почту, язык и время отправки в наш закрытый рабочий чат Telegram. Продавец сверяет платёж по почте и присылает на неё доступ. Данные карты вводятся только в WayForPay. Для изменения или удаления данных напиши нам.
 
-Не удалось подтвердить отправку. Данные остались в форме. Проверь соединение и попробуй ещё раз или напиши нам.
+Не удалось сохранить данные. Оплата ещё не началась. Повтори попытку или напиши нам.
 
 Слишком много попыток. Подожди минуту или напиши нам на почту.
-
-#### Форма без подключения Telegram
-
-Напиши нам, и мы сообщим о старте предоплаты.
-
-Открыть почту
-
-Ранний доступ к Sorbium
-
-Привет! Хочу узнать, когда откроется предоплата за Sorbium.
-
-Почта не открылась? Напиши напрямую
-
-Если ты отправишь письмо, ФОП Саченко Юрій Валерійович и Hughlings OÜ используют твоё имя и контакт, чтобы сообщить об открытии предоплаты за Sorbium. Чтобы изменить или удалить данные, напиши нам.
 
 #### Подписи элементов и описание изображений
 
@@ -210,7 +199,7 @@ Sorbium — підготовка кадрів для відео зі ШІ
 
 Підтримуємо Україну · Продукт недоступний громадянам РФ
 
-Демо  /  Перевірка кадру  /  Студія  /  Ранній доступ  /  Сповістити мене
+Демо  /  Перевірка кадру  /  Студія  /  Ранній доступ  /  Доступ за $11
 
 ### Який кадр варто оживити?
 
@@ -315,7 +304,7 @@ Higgsfield генерує зображення й відео. Sorbium допом
 
 **Чим можна поділитися?**
 
-Ти сам обереш кожен приклад і окремо дозволиш його використання. Підійдуть лише власні матеріали, на які маєш права. Не додавай персональних даних, замовлень клієнтів і результатів сторонніх генераторів. Ми не навчатимемо моделі на синхронізованих генераціях. Згоду можна відкликати без втрати доступу й отриманих бонусів. Форма сповіщень не збирає творчих матеріалів.
+Ти сам обереш кожен приклад і окремо дозволиш його використання. Підійдуть лише власні матеріали, на які маєш права. Не додавай персональних даних, замовлень клієнтів і результатів сторонніх генераторів. Ми не навчатимемо моделі на синхронізованих генераціях. Згоду можна відкликати без втрати доступу й отриманих бонусів. Форма передзамовлення не збирає творчих матеріалів.
 
 **Що буде за три місяці?**
 
@@ -325,28 +314,30 @@ Higgsfield генерує зображення й відео. Sorbium допом
 
 Можеш подати запит на повне повернення плати за ранній доступ протягом 14 днів із моменту, коли отримаєш змогу користуватися Sorbium.
 
-#### Дізнатися про старт передзамовлень
+#### Оформити передзамовлення
 
-Sorbium у розробці. Залиш контакт, і ми повідомимо, коли відкриється передоплата.
+Вкажи тут і в WayForPay ту саму пошту. За нею ми звіримо платіж і надішлемо доступ.
 
 - Ім’я — Як тебе звати?
-- Email або Telegram — Email або @username
+- Email — name@example.com
 
-Сповістити мене · Надсилаємо…
+Приймаю оферту та умови повернення
 
-Зараз без оплати. Місце в черзі — після передоплати.
+Перейти до оплати · $11 · Відкриваємо WayForPay…
 
-#### Заявку отримано
+WayForPay покаже суму в гривнях до оплати.
 
-Напишемо, коли відкриються передзамовлення.
+#### Оплата через WayForPay
 
-Оплата через WayForPay поки недоступна
+Перевір квитанцію WayForPay. Якщо кошти вже списано, повторно платити не потрібно.
 
-Залишити ще одну заявку
+Відкрити WayForPay
+
+Змінити дані
 
 #### Як ми використовуємо твої дані
 
-ФОП Саченко Юрій Валерійович і Hughlings OÜ використовують твоє ім’я, контакт, мову й час заявки, щоб сповістити про початок прийому передоплат за Sorbium. Щоб змінити або видалити дані, напиши нам.
+ФОП Саченко Юрій Валерійович і Hughlings OÜ разом опрацьовують заявку. Cloudflare надсилає ім’я, email, мову й час відправлення до нашого закритого робочого чату в Telegram. Продавець звіряє платіж за цією адресою та надсилає на неї доступ. Дані картки вводь лише у WayForPay. Для зміни або видалення даних напиши нам.
 
 #### Зв’язатися з Юрою
 
@@ -364,7 +355,8 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 #### Сообщения об ошибках
 
 - Вкажи ім’я до 80 символів.
-- Введи email або Telegram у форматі @username.
+- Вкажи адресу електронної пошти, яку використаєш у WayForPay.
+- Щоб продовжити, прийми оферту та умови повернення.
 - Не вдалося надіслати заявку. Спробуй ще раз або напиши нам на пошту.
 - Локальний файл не зберігає заявок. Відкрий сайт на сервері або напиши нам на пошту.
 - Не вдалося завантажити відео.
@@ -372,25 +364,11 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 #### Telegram
 
-ФОП Саченко Юрій Валерійович і Hughlings OÜ спільно обробляють заявки. Через Cloudflare до нашого робочого чату в Telegram надійдуть твоє ім’я, контакт, мова й час заявки. Ці дані потрібні, щоб повідомити про початок прийому передоплат. Щоб змінити дані або відкликати згоду, напиши нам.
+ФОП Саченко Юрій Валерійович і Hughlings OÜ разом опрацьовують заявку. Cloudflare надсилає ім’я, email, мову й час відправлення до нашого закритого робочого чату в Telegram. Продавець звіряє платіж за цією адресою та надсилає на неї доступ. Дані картки вводь лише у WayForPay. Для зміни або видалення даних напиши нам.
 
-Не вдалося підтвердити надсилання. Дані залишилися у формі. Перевір з’єднання та спробуй ще раз або напиши нам.
+Не вдалося зберегти дані. Оплата ще не почалася. Спробуй ще раз або напиши нам.
 
 Забагато спроб. Зачекай хвилину або напиши нам на пошту.
-
-#### Форма без подключения Telegram
-
-Напиши нам, і ми повідомимо про початок передоплати.
-
-Відкрити пошту
-
-Ранній доступ до Sorbium
-
-Привіт! Хочу дізнатися, коли відкриється передоплата за Sorbium.
-
-Пошта не відкрилася? Напиши напряму
-
-Якщо ти надішлеш лист, ФОП Саченко Юрій Валерійович і Hughlings OÜ використають твоє ім’я й контакт, щоб сповістити про початок прийому передоплат за Sorbium. Щоб змінити або видалити дані, напиши нам.
 
 #### Подписи элементов и описание изображений
 
@@ -408,7 +386,7 @@ Sorbium — Plan your shots for AI video
 
 We support Ukraine · This product is unavailable to Russian citizens
 
-Demo  /  Frame check  /  Studio  /  Early access  /  Notify me
+Demo  /  Frame check  /  Studio  /  Early access  /  Get access · $11
 
 ### Which frame is worth animating?
 
@@ -513,7 +491,7 @@ We’re planning bonus prompt packs and storyboard templates for selected contri
 
 **What can I share?**
 
-You’ll choose each item and give permission separately. Only share original material you have the right to license. Leave out personal data, client work and third-party outputs. We won’t train models on synced generations. Participation is optional and you can withdraw consent without losing access or earned bonuses. The notification form collects no creative work.
+You’ll choose each item and give permission separately. Only share original material you have the right to license. Leave out personal data, client work and third-party outputs. We won’t train models on synced generations. Participation is optional and you can withdraw consent without losing access or earned bonuses. The preorder form collects no creative work.
 
 **What happens after three months?**
 
@@ -523,28 +501,30 @@ The subscription price hasn’t been set. You can decide when you see the price.
 
 Yes. If Sorbium isn’t useful to you, request a full refund of the early access payment within 14 days of getting usable access.
 
-#### Get notified when preorders open
+#### Preorder early access
 
-Sorbium is in development. Leave your email or Telegram handle and we’ll let you know when you can prepay.
+Use the same email here and at WayForPay so we can match your payment and send access.
 
 - Name — Your name
-- Email or Telegram — Email or @username
+- Email — name@example.com
 
-Notify me · Sending…
+I accept the public offer and refund terms
 
-No charge today. Prepayment reserves your spot.
+Continue to WayForPay · $11 · Preparing checkout…
 
-#### Request received
+WayForPay shows the total in UAH before payment.
 
-We’ll contact you when preorders open.
+#### Continue with WayForPay
 
-WayForPay payments are not open yet
+Check your WayForPay receipt before trying again. If you’ve already paid, there’s nothing more to do.
 
-Send another request
+Open WayForPay
+
+Edit details
 
 #### How we use your data
 
-Ukrainian sole proprietor Yurii Sachenko and Hughlings OÜ use your name, contact, language and submission time to tell you when prepayments open for Sorbium. Email us to update or delete your details.
+Ukrainian sole proprietor Yurii Sachenko and Hughlings OÜ process your request together. Cloudflare sends your name, email, language and time of submission to our private Telegram work chat. The seller matches your email with the payment and sends access. Enter card details only on WayForPay. Email us to correct or delete your details.
 
 #### Contact Yura
 
@@ -562,7 +542,8 @@ Sorbium documents · Public Offer · Payments & Refunds · Privacy Policy · Rea
 #### Сообщения об ошибках
 
 - Enter your name, up to 80 characters.
-- Enter an email or a Telegram handle like @username.
+- Enter the email you’ll use at WayForPay.
+- Please accept the offer and refund terms to continue.
 - We couldn’t save your request. Try again or email us.
 - This local file can’t save requests. Open the hosted page or email us.
 - The video couldn’t load.
@@ -570,25 +551,11 @@ Sorbium documents · Public Offer · Payments & Refunds · Privacy Policy · Rea
 
 #### Telegram
 
-Ukrainian sole proprietor Yurii Sachenko and Hughlings OÜ handle requests together. Cloudflare forwards your name, contact, language and request time to our Telegram work chat so we can tell you when prepayments open. Email us to correct or delete your data or withdraw consent.
+Ukrainian sole proprietor Yurii Sachenko and Hughlings OÜ process your request together. Cloudflare sends your name, email, language and time of submission to our private Telegram work chat. The seller matches your email with the payment and sends access. Enter card details only on WayForPay. Email us to correct or delete your details.
 
-We couldn’t confirm delivery. Your details are still in the form. Check your connection and try again, or email us.
+Couldn’t save your details. Checkout hasn’t started. Try again or email us.
 
 Too many attempts. Please wait a minute or email us.
-
-#### Форма без подключения Telegram
-
-Send us an email to hear when prepayment opens.
-
-Open email app
-
-Early access to Sorbium
-
-Hi! Please let me know when prepayment opens for Sorbium.
-
-No email app? Contact us directly
-
-If you send an email, Ukrainian sole proprietor Yurii Sachenko and Hughlings OÜ will use your name and contact to tell you when prepayments open for Sorbium. Email us to update or delete your details.
 
 #### Подписи элементов и описание изображений
 

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#09080f">
   <title>Sorbium — Plan your shots for AI video</title>
   <meta name="description" content="See how Sorbium turns a client brief into prompts for each shot. Compare the results and check the crop before you spend credits on video.">
@@ -71,7 +72,7 @@
             <button lang="ru" data-lang="ru">Русский</button>
           </div>
         </div>
-        <a class="button" href="#access" data-t="join">Notify me</a>
+        <a class="button" href="#access" data-t="join">Get access · $11</a>
         <button class="menu" data-label="menu" aria-expanded="false" aria-controls="nav"><svg><use href="#bars"/></svg></button>
       </div>
     </div>
@@ -188,17 +189,22 @@
               <input id="name" name="name" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="name-error" data-hint="nameHint">
               <span class="error" id="name-error" hidden></span>
               <label for="contact" data-t="contact"></label>
-              <input id="contact" name="contact" type="text" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="contact-error" data-hint="contactHint">
+              <input id="contact" name="contact" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="contact-error" data-hint="contactHint">
               <span class="error" id="contact-error" hidden></span>
+              <div class="agreement">
+                <input type="checkbox" id="terms" required aria-labelledby="terms-label" aria-describedby="terms-error">
+                <div id="terms-label"><label for="terms" data-t="accept"></label> <a href="en/offer.html" data-doc="offer" aria-haspopup="dialog" data-t="agreeOffer"></a> <span data-t="and"></span> <a href="en/payments.html#refunds" data-doc="payments" data-section="refunds" aria-haspopup="dialog" data-t="agreeRefund"></a></div>
+              </div>
+              <span class="error" id="terms-error" hidden></span>
               <div class="error" id="failure" role="alert" hidden><span></span> <a data-email></a></div>
               <button class="button" type="submit" data-t="send"></button>
               <p class="fine" data-t="noCharge"></p>
             </form>
             <div class="success" hidden tabindex="-1" role="status">
-              <div class="stamp"><svg><use href="#tick"/></svg></div>
+              <div class="stamp"><svg><use href="#lock"/></svg></div>
               <h3 data-t="done"></h3>
               <p data-t="confirm"></p>
-              <div class="locked"><svg><use href="#lock"/></svg><span data-t="payment"></span></div>
+              <a class="button" id="payment-link" rel="noreferrer" data-t="payment"></a>
               <button class="again" data-t="again"></button>
             </div>
             <button id="privacy" data-t="privacy" aria-haspopup="dialog"></button>

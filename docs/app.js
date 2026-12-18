@@ -19,7 +19,8 @@
   const reader = one("#reader");
   const pane = one(".doc-scroll");
   const form = one("#request");
-  const telegram = form.dataset.delivery === "telegram";
+  const terms = one("#terms");
+  const payment = one("#payment-link");
   const send = one("button[type=submit]");
   const failure = one("#failure");
   const success = one(".success");
@@ -339,62 +340,64 @@
     }
   }
   form.addEventListener("input", event => {
-    if (!["name","contact"].includes(event.target.id)) return;
+    if (!["name","contact","terms"].includes(event.target.id)) return;
     invalid(event.target.id, null);
     failure.hidden = true;
   });
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (send.disabled) return;
+    if (send.disabled || form.hidden) return;
     const name = one("#name").value.trim();
     const contact = one("#contact").value.trim();
-    const fields = window.checkRequest({name,contact});
-    invalid("name", fields.name);
-    invalid("contact", fields.contact);
-    if (fields.name || fields.contact) {
-      one(fields.name ? "#name" : "#contact").focus();
-      return;
+    const fields = window.checkRequest({name, contact});
+    // The lead relay also accepts Telegram usernames. A paid preorder needs a receipt email.
+    if (contact.startsWith("@")) fields.contact = "invalidContact";
+    if (!terms.checked) fields.terms = "required";
+    for (const id of ["name","contact","terms"]) invalid(id, fields[id]);
+    const first = Object.keys(fields)[0];
+    if (first) return one("#" + first).focus();
+    const url = form.dataset.payment;
+    if (root.dataset.pages !== "true" || form.dataset.delivery !== "telegram" ||
+        !/^https?:$/.test(location.protocol) || !/^https:\/\/secure\.wayforpay\.com\/button\/[a-zA-Z0-9_-]+$/.test(url || "")) {
+      return message("offline");
     }
-    if (root.dataset.pages === "true" && !telegram) {
-      // On Pages the visitor sends the draft. Opening a mail app is not a receipt.
-      const body = [words.mailRequest, "", words.name + " — " + name, words.contact + " — " + contact].join("\r\n");
-      one("#mail-help").hidden = false;
-      const query = "subject=" + encodeURIComponent(words.mailSubject) + "&body=" + encodeURIComponent(body);
-      location.href = "mailto:" + words.email + "?" + query;
-      return;
-    }
-    if (root.dataset.standalone || !/^https?:$/.test(location.protocol)) return message("offline");
-    const body = JSON.stringify({name, contact, lang:root.lang, website:telegram ? one("#website").value : undefined});
+    const lang = root.lang;
+    const body = JSON.stringify({name, contact, lang, website:one("#website").value});
     failure.hidden = true;
-    send.disabled = true;
+    send.disabled = terms.disabled = true;
     send.textContent = words.sending;
-    for (const field of form.querySelectorAll("input")) field.readOnly = true;
+    for (const field of form.querySelectorAll("input:not([type=checkbox])")) field.readOnly = true;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12000);
     try {
-      const result = await fetch(telegram ? form.action : "./api/requests", {
+      const result = await fetch(form.action, {
         method:"POST", headers:{"Content-Type":"application/json"}, body, signal:controller.signal,
         credentials:"omit", redirect:"error", referrerPolicy:"no-referrer", cache:"no-store"
       });
       if (result.status === 429) return message("rateLimited");
-      const receipt = result.ok && await result.json();
-      if (receipt?.[telegram ? "delivered" : "saved"] !== true) throw new Error("Unavailable");
-      form.reset();
-      form.hidden = true;
-      success.hidden = false;
-      success.focus({preventScroll:true});
+      if (!result.ok || (await result.json())?.delivered !== true) throw new Error("Unavailable");
     } catch {
-      message(telegram ? "telegramError" : "error");
+      return message("telegramError");
     } finally {
       clearTimeout(timeout);
-      send.disabled = false;
+      send.disabled = terms.disabled = false;
       send.textContent = words.send;
-      for (const field of form.querySelectorAll("input")) field.readOnly = false;
+      for (const field of form.querySelectorAll("input:not([type=checkbox])")) field.readOnly = false;
     }
+    // Only the lead reached Telegram. Payment is confirmed independently in WayForPay.
+    try { sessionStorage.setItem("sorbium.checkout.lang", lang); } catch {}
+    terms.checked = false;
+    form.hidden = true;
+    success.hidden = false;
+    payment.href = url;
+    success.focus({preventScroll:true});
+    // A fixed hosted URL, without personal data or any redirect target from the query string.
+    location.assign(url);
   });
   one(".again").addEventListener("click", () => {
     form.hidden = false;
     success.hidden = true;
+    payment.removeAttribute("href");
     one("#name").focus({preventScroll:true});
   });
   translate(locale());

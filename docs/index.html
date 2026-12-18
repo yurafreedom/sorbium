@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#09080f">
   <link rel="canonical" href="https://sachenkolabs.tech/sorbium/">
   <title>Sorbium — Plan your shots for AI video</title>
@@ -850,11 +851,11 @@ footer .doc-links a:hover { color: #fff }
   #request > p:not(.fine) { line-height: 1.4 }
 }
 /* Keep labels beside their fields on short laptop screens. Errors span both columns. */
-@media (min-width: 961px) and (max-height: 680px) {
+@media (min-width: 961px) and (max-height: 730px) {
   #request { display: grid; grid-template-columns: max-content minmax(0,1fr); column-gap: 12px; row-gap: 6px; align-items: center }
   #request > * { grid-column: 1 / -1 }
-  #request label { grid-column: 1; margin: 0 }
-  #request input:not([hidden]) { grid-column: 2; min-width: 0; padding-inline: 10px; font-size: 14px }
+  #request > label { grid-column: 1; margin: 0 }
+  #request > input:not([hidden]) { grid-column: 2; min-width: 0; padding-inline: 10px; font-size: 14px }
   #request > p:not(.fine) { margin: 0 0 4px }
   #request .button { margin-top: 4px }
   #request .fine, #request .error { margin-top: 0 }
@@ -866,6 +867,8 @@ footer .doc-links a:hover { color: #fff }
   .offer .price { font-size: 14px }
   .offer .faq-link { padding-block: 2px }
   .glass { padding-block: 11px }
+  #request { row-gap: 4px }
+  #request > p:not(.fine) { line-height: 1.3; margin: 0 }
 }
 @media (min-width: 961px) and (max-width: 1100px) and (max-height: 650px) {
   .offer { gap: 26px }
@@ -897,6 +900,31 @@ footer .doc-links a:hover { color: #fff }
 }
 @media (scripting: none) { .roadmap, .faq-link { display: none } }
 
+/* Hosted checkout. The terms checkbox must not inherit text-field sizing. */
+#request .agreement { margin-top: 12px; display: flex; align-items: flex-start; gap: 9px; font-size: 14px; line-height: 1.5; color: #e4ddec }
+#request .agreement label { display: inline; margin: 0; font: inherit; cursor: pointer }
+.agreement a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+#request .agreement #terms { flex: none; margin: 2px 0 0; padding: 0; width: 17px; height: 17px; accent-color: #bd9aff; cursor: pointer }
+#terms[aria-invalid="true"] { outline: 1px solid #ffadbd }
+#request .button { white-space: normal; line-height: 1.25; padding: 8px 14px; gap: 10px }
+#request .button::after { content: "→"; font-size: 1.1em }
+#request .button:disabled::after { display: none }
+#payment-link { margin-bottom: 14px }
+#request > .fine { font-size: 13px; line-height: 1.35 }
+@media (min-width: 961px) and (max-height: 900px) {
+  #request .agreement { margin-top: 8px }
+  #request .button { margin-top: 10px }
+  #request > .fine { margin-top: 6px }
+}
+@media (min-width: 961px) and (max-height: 730px) {
+  #request .agreement, #request .button { margin-top: 2px }
+  #request > .fine { margin-top: 0 }
+}
+@media (max-width: 460px) {
+  #request .button { font-size: 15px; padding-inline: 9px }
+  #request .button::after { display: none }
+  .bar .button { font-size: 13px; padding-inline: 11px }
+}
 @media print {
   .reading { color-scheme: light }
   .reading body, .doc-page, .document, .doc-contact { color: #111; background: white; border: 0; padding: 0; box-shadow: none }
@@ -915,10 +943,10 @@ footer .doc-links a:hover { color: #fff }
     .tour,.offer { grid-template-columns:minmax(0,1fr) }
     .slide { position:relative }
   </style></noscript>
-  <script defer src="content.js?v=2b7bade235d9"></script>
+  <script defer src="content.js?v=e1da6eb3f21b"></script>
   <script defer src="player.js?v=c73fc25c4957"></script>
   <script defer src="validation.js?v=f85803081456"></script>
-  <script defer src="app.js?v=40bb31cf32f5"></script>
+  <script defer src="app.js?v=5bac173a4b81"></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -969,7 +997,7 @@ footer .doc-links a:hover { color: #fff }
             <button lang="ru" data-lang="ru">Русский</button>
           </div>
         </div>
-        <a class="button" href="#access" data-t="join">Notify me</a>
+        <a class="button" href="#access" data-t="join">Get access · $11</a>
         <button class="menu" data-label="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#bars"/></svg></button>
       </div>
     </div>
@@ -1079,26 +1107,31 @@ footer .doc-links a:hover { color: #fff }
             <button type="button" class="faq-link" data-faq="keys" aria-haspopup="dialog" data-t="faqLink">API keys, costs &amp; FAQ</button>
           </div>
           <div class="glass">
-            <form id="request" method="post" action="https://sorbium-leads-yurafreedom.sachenkolabs-site.workers.dev/api/requests" data-delivery="telegram" novalidate>
-              <h3 data-t="formTitle">Get notified when preorders open</h3>
-              <p data-t="formBody">Sorbium is in development. Leave your email or Telegram handle and we’ll let you know when you can prepay.</p>
+            <form id="request" method="post" action="https://sorbium-leads-yurafreedom.sachenkolabs-site.workers.dev/api/requests" data-delivery="telegram" data-payment="https://secure.wayforpay.com/button/b944ac20ce62e" novalidate>
+              <h3 data-t="formTitle">Preorder early access</h3>
+              <p data-t="formBody">Use the same email here and at WayForPay so we can match your payment and send access.</p>
               <input type="text" id="website" name="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
               <label for="name" data-t="name">Name</label>
               <input id="name" name="name" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="name-error" data-hint="nameHint" placeholder="Your name">
               <span class="error" id="name-error" hidden></span>
-              <label for="contact" data-t="contact">Email or Telegram</label>
-              <input id="contact" name="contact" type="text" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="contact-error" data-hint="contactHint" placeholder="Email or @username">
+              <label for="contact" data-t="contact">Email</label>
+              <input id="contact" name="contact" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="contact-error" data-hint="contactHint" placeholder="name@example.com">
               <span class="error" id="contact-error" hidden></span>
+              <div class="agreement">
+                <input type="checkbox" id="terms" required aria-labelledby="terms-label" aria-describedby="terms-error">
+                <div id="terms-label"><label for="terms" data-t="accept">I accept the</label> <a href="en/offer.html" data-doc="offer" aria-haspopup="dialog" data-t="agreeOffer">public offer</a> <span data-t="and">and</span> <a href="en/payments.html#refunds" data-doc="payments" data-section="refunds" aria-haspopup="dialog" data-t="agreeRefund">refund terms</a></div>
+              </div>
+              <span class="error" id="terms-error" hidden></span>
               <div class="error" id="failure" role="alert" hidden><span></span> <a data-email href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a></div>
-              <button class="button" type="submit" data-t="send">Notify me</button>
-              <p class="fine" data-t="noCharge">No charge today. Prepayment reserves your spot.</p>
+              <button class="button" type="submit" data-t="send">Continue to WayForPay · $11</button>
+              <p class="fine" data-t="noCharge">WayForPay shows the total in UAH before payment.</p>
             </form>
             <div class="success" hidden tabindex="-1" role="status">
-              <div class="stamp"><svg><use href="#tick"/></svg></div>
-              <h3 data-t="done">Request received</h3>
-              <p data-t="confirm">We’ll contact you when preorders open.</p>
-              <div class="locked"><svg><use href="#lock"/></svg><span data-t="payment">WayForPay payments are not open yet</span></div>
-              <button class="again" data-t="again">Send another request</button>
+              <div class="stamp"><svg><use href="#lock"/></svg></div>
+              <h3 data-t="done">Continue with WayForPay</h3>
+              <p data-t="confirm">Check your WayForPay receipt before trying again. If you’ve already paid, there’s nothing more to do.</p>
+              <a class="button" id="payment-link" rel="noreferrer" data-t="payment">Open WayForPay</a>
+              <button class="again" data-t="again">Edit details</button>
             </div>
             <button id="privacy" data-t="privacy" aria-haspopup="dialog">How we use your data</button>
           </div>
@@ -1160,7 +1193,7 @@ footer .doc-links a:hover { color: #fff }
       <details id="faq-keys"><summary data-t="faq.keys.0">What do I need to connect?</summary><p data-t="faq.keys.1">For Claude, use your own Anthropic API key. API use is billed separately from Claude chat plans. Connect your Higgsfield account via MCP by signing in and authorising access. This uses plan credits, even for models with unlimited use on the website. Only the direct Higgsfield API requires its own API key and separate prepaid balance. Third-party charges apply during the three free months too. Never put keys in this form.</p></details>
       <details id="faq-sync"><summary data-t="faq.sync.0">What will the MCP connectors do?</summary><p data-t="faq.sync.1">We’re developing a Sorbium connector for Claude. Separately, once you connect Higgsfield via MCP, your private Sorbium profile will show the generation history available from your account, including prompts, settings and results where available. Connecting an account won’t enrol you in the feedback programme.</p></details>
       <details id="faq-bonus"><summary data-t="faq.bonus.0">How can I earn creator bonuses?</summary><p data-t="faq.bonus.1">We’re planning bonus prompt packs and storyboard templates for selected contributions. You’ll be able to share feedback about a generation or submit your own original prompt and notes for review. We’ll use these to improve our guides and prompt templates. Each pack can be earned once per account. The programme hasn’t opened yet.</p></details>
-      <details id="faq-consent"><summary data-t="faq.consent.0">What can I share?</summary><p data-t="faq.consent.1">You’ll choose each item and give permission separately. Only share original material you have the right to license. Leave out personal data, client work and third-party outputs. We won’t train models on synced generations. Participation is optional and you can withdraw consent without losing access or earned bonuses. The notification form collects no creative work.</p></details>
+      <details id="faq-consent"><summary data-t="faq.consent.0">What can I share?</summary><p data-t="faq.consent.1">You’ll choose each item and give permission separately. Only share original material you have the right to license. Leave out personal data, client work and third-party outputs. We won’t train models on synced generations. Participation is optional and you can withdraw consent without losing access or earned bonuses. The preorder form collects no creative work.</p></details>
       <details id="faq-subscription"><summary data-t="faq.subscription.0">What happens after three months?</summary><p data-t="faq.subscription.1">The subscription price hasn’t been set. You can decide when you see the price. The $11 prepayment covers early access and won’t be credited towards a subscription.</p></details>
       <details id="faq-refunds"><summary data-t="faq.refunds.0">Can I get a refund after trying it?</summary><p data-t="faq.refunds.1">Yes. If Sorbium isn’t useful to you, request a full refund of the early access payment within 14 days of getting usable access.</p></details>
       <a href="en/payments.html#refunds" data-doc="payments" data-section="refunds" aria-haspopup="dialog" data-t="paymentsLink">Payments &amp; Refunds</a>
@@ -1170,7 +1203,7 @@ footer .doc-links a:hover { color: #fff }
   <dialog id="policy" aria-labelledby="policy-title">
     <button class="close" data-label="close" aria-label="Close" autofocus><svg><use href="#x"/></svg></button>
     <h3 id="policy-title" data-t="privacy">How we use your data</h3>
-    <p data-t="telegramPrivacy">Ukrainian sole proprietor Yurii Sachenko and Hughlings OÜ handle requests together. Cloudflare forwards your name, contact, language and request time to our Telegram work chat so we can tell you when prepayments open. Email us to correct or delete your data or withdraw consent.</p>
+    <p data-t="telegramPrivacy">Ukrainian sole proprietor Yurii Sachenko and Hughlings OÜ process your request together. Cloudflare sends your name, email, language and time of submission to our private Telegram work chat. The seller matches your email with the payment and sends access. Enter card details only on WayForPay. Email us to correct or delete your details.</p>
     <a class="read-policy" href="en/privacy.html" aria-haspopup="dialog" data-doc="privacy" data-t="fullPrivacy">Read the full Privacy Policy</a>
     <a data-email href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>
   </dialog>
@@ -1189,18 +1222,18 @@ footer .doc-links a:hover { color: #fff }
   <template id="text-en-offer"><article lang="en" class="document">
 <p class="doc-date"><time datetime="2026-12-18">Updated 18 December 2026</time></p>
 <h1>Public Offer for Early Access to Sorbium</h1>
-<p class="doc-intro">Sorbium is in development. You can currently request a free notification when sales open. This is a preview of the terms for early access. You cannot accept the offer or place a paid order yet.</p>
+<p class="doc-intro">Sorbium is in development. You can preorder early access for a one-time payment of US$11 via WayForPay. Access is due by the end of 31 January 2027, Kyiv time. The order includes three months without a subscription fee starting when you can use Sorbium.</p>
 <h2><span>01</span>Parties and scope</h2>
 <p>Yurii Valeriiovych Sachenko, a sole proprietor registered in Ukraine as ФОП Саченко Юрій Валерійович (the Seller), offers early access to Sorbium through <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>. These terms and the details of your order form the agreement. The buyer is a person who has the legal capacity to enter into the agreement and accepts it as described below.</p>
-<p>The Seller and Hughlings OÜ handle notification requests together. The Seller is responsible for fulfilling orders, resolving complaints and issuing refunds under this agreement. Sorbium is unavailable to citizens of the Russian Federation.</p>
+<p>The Seller and Hughlings OÜ handle early access requests together. The Seller is responsible for fulfilling orders, resolving complaints and issuing refunds under this agreement. Sorbium is unavailable to citizens of the Russian Federation.</p>
 <h2><span>02</span>What early access includes</h2>
-<p>Sorbium is a tool for planning and producing AI images and video. Early access covers the first working version (MVP). Before payment, the Seller will list the included features, compatible systems and required integrations. The order confirmation will record that scope. The demo illustrates the workflow. Features marked as in development are included only if expressly listed in the order.</p>
-<p>Once prepayment is confirmed, the Seller reserves your place and undertakes to provide full access to the working MVP by the end of 31 January 2027, Kyiv time. This deadline is essential and cannot be extended unilaterally. Access requires both delivery of working sign-in instructions to your chosen contact and the availability of every function in the order on a compatible system with the specified integrations. A waitlist place, demo or unusable invitation is insufficient. The three months with no subscription fee begin when both conditions are met.</p>
+<p>The preorder covers the first working version of Sorbium (MVP) for planning AI videos on a computer, preparing shot prompts from a brief and comparing frames. Section 4 describes the third-party services required. The demo shows a prototype. Features marked as in development, including the Claude connector and creator rewards, are outside this preorder.</p>
+<p>Once prepayment is confirmed, the Seller reserves your place and undertakes to provide full access to the working MVP by the end of 31 January 2027, Kyiv time. This deadline is essential and cannot be extended unilaterally. Access requires both delivery of working sign-in instructions to the email address on your order and the availability of every function in the order on a compatible system with the specified integrations. A waitlist place, demo or unusable invitation is insufficient. The three months with no subscription fee begin when both conditions are met.</p>
 <h2><span>03</span>How the agreement is made</h2>
-<p>Requesting a notification does not reserve a place, commit you to paying or constitute acceptance. When orders open, you will be able to check and correct your contact details and review the total price, what the prepayment covers, how and when access will be provided, and the refund terms.</p>
-<p>To accept the offer, you must expressly agree to the terms and make the prepayment at checkout. The agreement takes effect when the Seller receives electronic confirmation of both your acceptance and the successful payment. You will receive confirmation of the order number, amount, agreed terms and support contacts. Please keep it with your payment receipt.</p>
+<p>Review the scope, price, delivery deadline and refund terms. Enter your name and the email for access. You can correct them before continuing. Tick the box accepting the offer and refund terms and proceed to WayForPay. Use the same email there so the Seller can match your payment. You can leave checkout before paying. Submitting the form alone neither charges you nor reserves a place.</p>
+<p>You accept this offer by agreeing to its terms and making the one-time prepayment. The agreement takes effect when WayForPay confirms successful payment to the Seller. Keep your receipt and a copy of these terms. The Seller matches the transaction to your request and sends order confirmation to the email provided. Joining the Telegram chat is optional.</p>
 <h2><span>04</span>Price and third-party services</h2>
-<p>Early access requires a one-time prepayment equivalent to US$11. The conversion method and total in Ukrainian hryvnias (UAH), including mandatory charges, will be shown before payment. The prepayment does not count towards a future subscription. The monthly price has yet to be set. After the three complimentary months, you can choose to buy a subscription separately at the price offered then. There is no automatic renewal or charge.</p>
+<p>Early access requires a one-time prepayment equivalent to US$11. WayForPay displays the amount in Ukrainian hryvnias (UAH) before you pay. Your bank may apply its own conversion rate or fees for a non-UAH card. The prepayment does not count towards a future subscription. The monthly price has yet to be set. After the three complimentary months, you can choose to buy a subscription separately at the price offered then. There is no automatic renewal or charge.</p>
 <p>The desktop beta requires your own Anthropic API key for Claude and your own Higgsfield account. MCP connects to Higgsfield through account authorisation and uses plan credits. The separate direct Higgsfield API requires its own key and balance if used. Claude API usage and Higgsfield charges are payable directly to those providers, including during the three complimentary months. Never send us your keys.</p>
 <h2><span>05</span>Using the software and your materials</h2>
 <p>For the agreed period, you have a non-exclusive right to use the available Sorbium features for their intended purpose. This does not include reselling access, distributing copies of the software or bypassing technical restrictions. Keep your credentials and API keys confidential.</p>
@@ -1218,15 +1251,15 @@ footer .doc-links a:hover { color: #fff }
 <template id="text-en-payments"><article lang="en" class="document">
 <p class="doc-date"><time datetime="2026-12-18">Updated 18 December 2026</time></p>
 <h1>Payments, Access and Refunds</h1>
-<p class="doc-intro">Payments for Sorbium are not open yet. You only need your name and a contact method to request a notification. Please do not transfer funds to the bank account in the footer to reserve a place.</p>
+<p class="doc-intro">Pay for early access on the WayForPay checkout page linked from the Sorbium order form. Please do not transfer money to the bank account in the footer to reserve a place.</p>
 <h2><span>01</span>What the US$11 covers</h2>
-<p>The one-time prepayment, equivalent to US$11, reserves a place on the early access waitlist once confirmed. Before you pay, you will see the conversion method, total amount in Ukrainian hryvnias, the features included in the first working version (MVP) and the access deadline of 31 January 2027 inclusive, Kyiv time.</p>
+<p>The one-time prepayment is equivalent to US$11. WayForPay shows the UAH amount before you pay. Check it before confirming. Your bank may apply its own exchange rate and fees. A confirmed payment reserves your place for the MVP described in section 2 of the offer, with access by the end of 31 January 2027, Kyiv time.</p>
 <p>You receive three complimentary months from the time you can use Sorbium. Higgsfield and Anthropic API costs are separate. The monthly subscription price has not been set. The prepayment is not a subscription credit. After three months, you decide whether to purchase a subscription at the price offered. There is no automatic charge.</p>
 <h2><span>02</span>Checking your payment</h2>
-<p>We plan to use WayForPay. Once sales open, follow the payment link from your order and check the recipient, amount and currency. Enter card details only on the payment provider’s page. The Seller will never ask for a PIN, card security code or bank verification code in correspondence.</p>
+<p>Use the same email in both forms. Check the payee, amount and currency. Enter card details only on secure.wayforpay.com. The Seller will never ask for a PIN, card security code or bank verification code in correspondence. A Telegram message, a chat invitation or a visit to the thank-you page is not proof of payment.</p>
 <p>The payment provider confirms a successful transaction. If you were charged but have not received an order confirmation, please do not pay again. Send the transaction date, amount and reference to <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p>
 <h2><span>03</span>Receiving access</h2>
-<p>The Seller must provide full access to the working MVP by the end of 31 January 2027, Kyiv time. We will send working sign-in instructions to your chosen contact. Access begins only once those instructions reach you and all features listed at checkout are available on a compatible system with the specified integrations. A demo, a waitlist spot or a broken link does not start the clock. Your three complimentary months begin at that point, regardless of when you first sign in.</p>
+<p>The Seller must provide full access to the working MVP by the end of 31 January 2027, Kyiv time. We will send working sign-in instructions to the email address on your order. Access begins only once those instructions reach you and all features listed at checkout are available on a compatible system with the specified integrations. A demo, a waitlist spot or a broken link does not start the clock. Your three complimentary months begin at that point, regardless of when you first sign in.</p>
 <h2 id="refunds"><span>04</span>Our 100% refund guarantee</h2>
 <p>1. Missed deadline. If you lack full access at the end of 31 January 2027, Kyiv time, the Seller must refund the entire prepayment without waiting for a request. This obligation arises on 1 February 2027 regardless of progress on the product. Later delivery does not cancel it.</p>
 <p>2. Not satisfied. You can request a full refund as soon as you receive usable access and through the end of the 14th calendar day after the access date, Kyiv time. The date of access is day zero. You can try the app and still receive 100% back, without giving a reason or proving a fault. The time you send the request determines whether it is on time.</p>
@@ -1247,25 +1280,25 @@ footer .doc-links a:hover { color: #fff }
 <template id="text-en-privacy"><article lang="en" class="document">
 <p class="doc-date"><time datetime="2026-12-18">Updated 18 December 2026</time></p>
 <h1>Privacy Policy</h1>
-<p class="doc-intro">This policy explains how we use your information when you visit <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>, request an early access notification or contact support. It also sets out what will change when paid orders open.</p>
+<p class="doc-intro">This policy explains how we use your information when you visit <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>, preorder early access, pay through WayForPay or contact support.</p>
 <h2><span>01</span>Who is responsible for your data</h2>
 <p>Ukrainian sole proprietor ФОП Саченко Юрій Валерійович and Hughlings OÜ (registry code 17603435, Padriku tee 12/3-4, 11912 Tallinn, Estonia) are joint controllers for early access requests. They decide together why and how to process requests. Both can access the requests and respond to you. The sole proprietor, as Seller, is separately responsible for order fulfilment, payments and refunds. You can reach either party at <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p>
 <h2><span>02</span>What the form collects</h2>
-<p>You supply your name and one contact method, either an email address or a Telegram username. The request includes the selected site language and submission time in UTC. We use these details to process your request, reply in your language and let you know when prepayments open. We need a contact method to send the notification.</p>
-<p>Requesting a notification is optional. By submitting the form, you ask to receive that notification and consent to the use of your data for this purpose. You can withdraw consent at any time by email. This does not affect the lawfulness of earlier processing. The form does not sign you up for unrelated advertising.</p>
+<p>The form requests your name and email. The page language and submission time in UTC accompany the request. We need these details to prepare the order, match the transaction, contact you about your preorder and deliver access. A valid email is required for online orders.</p>
+<p>We process these data at your request to take steps before a contract and to perform it. Placing an order does not subscribe you to marketing. If you previously asked for a launch notification, you may withdraw that consent at any time by email.</p>
 <h2><span>03</span>How your request reaches us</h2>
 <p>The website is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security. A Cloudflare Worker checks form submissions and uses the IP address to limit repeated requests. We rely on our legitimate interest in preventing spam and keeping the website available for this security processing.</p>
-<p>A bot sends your name, contact, language and submission time to a Telegram work chat. The message is stored in a cloud chat and is visible to the members handling requests. This happens even when you give an email address. If you prefer to avoid Telegram, you can email us directly.</p>
+<p>A bot delivers your name, email, language and submission time to our private Telegram work chat for order processing. The optional community chat for development updates is separate. Anyone with the invitation link can request to join or join according to the chat settings. Other members may see your profile and posts. Do not post payment or order details there.</p>
 <h2><span>04</span>Orders and support</h2>
-<p>Once sales open, the Seller will process your contact details, order number, amount, currency, payment status and reference, access and refund details to perform the agreement and meet accounting obligations. The provider identified at checkout, currently planned to be WayForPay, will handle card details. The current request form does not collect them.</p>
-<p>We use your correspondence to respond to you. Never send API keys, passwords, client files or payment card details through this form. The notification form collects no prompts or media and does not enrol you in any creator programme.</p>
+<p>WayForPay processes payment details on its own site. Sorbium does not collect card numbers or security codes. The Seller uses your email, payment reference, amount, currency, transaction status and details of access and refunds for order fulfilment and statutory accounting obligations.</p>
+<p>We use your correspondence to respond to you. Never send API keys, passwords, client files or payment card details through this form. The preorder form collects no prompts or media and does not enrol you in any creator programme.</p>
 <p>Planned profile sync. If you authorise Higgsfield via MCP, Sorbium will display your available generation history in your private profile. This may include prompts, settings and results. The Sorbium connector for Claude is in development. Profile sync and contributions are separate. Synced generations will not be used to train models.</p>
 <p>Optional feedback and creator bonuses are not yet available. We plan to review feedback and original prompts you select to improve instructions and templates. Before submission we will identify who processes the information, what is shared, how long it is kept, who receives it, how to delete it and the scope of any licence. We will ask separately for permission for each contribution. Do not include personal data, customer files or third-party outputs. You may decline or withdraw consent as easily as you give it, including by emailing <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>. Withdrawal does not affect access, earned bonuses or the lawfulness of prior processing.</p>
 <h2><span>05</span>Website technology and international transfers</h2>
-<p>The landing page does not set advertising cookies or use automated profiling to make decisions about access. External sites you choose to visit have their own privacy policies.</p>
+<p>The site uses session storage in the checkout tab to remember only the language for your return from WayForPay. It does not set advertising cookies or use automated profiling to make decisions about access. External sites you choose to visit have their own privacy policies.</p>
 <p>Hosting, security, email and messaging providers may process data outside Ukraine and the European Economic Area, where protections may differ. You can contact the relevant controller for information about recipients, the grounds for a particular transfer and the safeguards that apply.</p>
 <h2><span>06</span>How long we keep data</h2>
-<p>We need your request until we send the notification, you withdraw consent or we close the waitlist, whichever comes first. We then delete the request from the work chat unless there is a separate lawful reason to keep it. Providers apply their own retention periods to technical logs.</p>
+<p>We keep the request for as long as necessary to match the payment, deliver access and handle enquiries. Unmatched requests are deleted from the work chat once no longer needed for that purpose. We delete earlier notification requests once sent, withdrawn or closed unless another lawful basis applies. Providers have their own technical log retention periods.</p>
 <p>We retain correspondence until the issue is resolved and, where necessary, for the period needed to handle legal claims. Payment records are kept for the period required by accounting law.</p>
 <h2><span>07</span>Your rights and how to contact us</h2>
 <p>You can request access, correction, deletion, restriction or portability where applicable and object to processing based on legitimate interests. Email <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a> with the contact you used and what you would like us to do. We may need to verify that the contact belongs to you.</p>
@@ -1277,18 +1310,18 @@ footer .doc-links a:hover { color: #fff }
 <template id="text-uk-offer"><article lang="uk" class="document">
 <p class="doc-date"><time datetime="2026-12-18">Редакція від 18 грудня 2026 р.</time></p>
 <h1>Публічна оферта про ранній доступ до Sorbium</h1>
-<p class="doc-intro">Sorbium перебуває в розробці. Наразі на сайті можна безоплатно замовити сповіщення про початок продажів. Нижче наведено попередню редакцію умов. До відкриття замовлень оферту неможливо акцептувати.</p>
+<p class="doc-intro">Sorbium у розробці. Відкрито передзамовлення раннього доступу за $11 з разовою оплатою через WayForPay. Строк надання доступу — до кінця 31 січня 2027 року за київським часом. Три місяці без абонентської плати починаються, коли ви можете користуватися Sorbium.</p>
 <h2><span>01</span>Сторони та сфера дії</h2>
 <p>Фізична особа — підприємець Саченко Юрій Валерійович (далі — Продавець) пропонує ранній доступ до Sorbium на умовах цієї оферти та конкретного замовлення на сайті <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>. Покупцем є особа, яка має право укласти договір і прийняла ці умови в порядку, описаному нижче.</p>
-<p>Продавець і Hughlings OÜ спільно опрацьовують заявки на сповіщення. За виконання замовлення, розгляд претензій та повернення коштів за цим договором відповідає Продавець. Продукт недоступний громадянам Російської Федерації.</p>
+<p>Продавець і Hughlings OÜ спільно опрацьовують заявки на ранній доступ. За виконання замовлення, розгляд претензій та повернення коштів за цим договором відповідає Продавець. Продукт недоступний громадянам Російської Федерації.</p>
 <h2><span>02</span>Що отримує покупець</h2>
-<p>Sorbium допомагає планувати та створювати зображення й відео зі ШІ. Ранній доступ надається до першої робочої версії застосунку (MVP). До оплати Продавець зазначить перелік функцій, сумісні системи й необхідні підключення та зафіксує їх у підтвердженні замовлення. Демо ілюструє процес роботи. Функції з позначкою «У розробці» входять до замовлення, лише якщо їх прямо в ньому передбачено.</p>
-<p>Після підтвердження передоплати Продавець резервує місце в списку очікування та зобов’язується надати повний доступ до робочого MVP до кінця 31 січня 2027 року включно за київським часом. Цей строк має істотне значення. Продавець не може змінити його в односторонньому порядку. Доступ надано, коли покупець отримав обраним каналом чинні інструкції для входу й може користуватися всіма функціями замовлення на сумісній системі за наявності вказаних підключень. Місця в черзі, демо чи неробочого посилання недостатньо. З моменту виконання обох умов починаються три місяці користування Sorbium без абонентської плати.</p>
+<p>Передзамовлення охоплює першу робочу версію Sorbium (MVP) для планування ШІ-відео на комп’ютері, підготовки промптів для окремих планів за брифом і порівняння кадрів. Необхідні сторонні сервіси зазначено в розділі 4. Демо показує прототип. Можливості з позначкою «У розробці», зокрема конектор для Claude та бонуси для авторів, не входять до передзамовлення.</p>
+<p>Після підтвердження передоплати Продавець резервує місце в списку очікування та зобов’язується надати повний доступ до робочого MVP до кінця 31 січня 2027 року включно за київським часом. Цей строк має істотне значення. Продавець не може змінити його в односторонньому порядку. Доступ надано, коли покупець отримав електронною поштою чинні інструкції для входу й може користуватися всіма функціями замовлення на сумісній системі за наявності вказаних підключень. Місця в черзі, демо чи неробочого посилання недостатньо. З моменту виконання обох умов починаються три місяці користування Sorbium без абонентської плати.</p>
 <h2><span>03</span>Як укладається договір</h2>
-<p>Запит на сповіщення не резервує місце, не створює обов’язку платити та не є акцептом. Після відкриття продажів перед оформленням замовлення покупець зможе перевірити й виправити контактні дані, переглянути кінцеву ціну, призначення передоплати, строк і спосіб надання доступу та умови повернення.</p>
-<p>Для акцепту покупець окремо підтверджує згоду з умовами та здійснює передоплату через сторінку замовлення. Договір укладено, коли Продавець отримав електронне підтвердження згоди й успішної оплати. Покупцеві надсилається підтвердження з номером замовлення, сумою, погодженими умовами й контактами для звернень. Збережіть його разом із платіжним документом.</p>
+<p>Перевірте склад замовлення, ціну, строк надання доступу й умови повернення. Вкажіть ім’я та електронну адресу для доступу. До відправлення форми їх можна виправити. Позначте згоду з офертою й умовами повернення та перейдіть у WayForPay. Для звірки платежу вкажіть там ту саму адресу. До оплати можна відмовитися від замовлення. Надсилання форми саме по собі не спричиняє списання коштів і не резервує місця.</p>
+<p>Покупець приймає оферту, підтверджуючи згоду з її умовами та вносячи разову передоплату. Договір укладено, коли WayForPay підтверджує Продавцю успішну оплату. Збережіть квитанцію й копію умов. Продавець звіряє платіж із заявкою та надсилає підтвердження замовлення на вказану електронну адресу. Участь у чаті Telegram добровільна.</p>
 <h2><span>04</span>Ціна та сторонні сервіси</h2>
-<p>За ранній доступ передбачено разову передоплату в розмірі, еквівалентному 11 доларам США. Перед оплатою буде зазначено порядок розрахунку та кінцеву суму у гривнях з усіма обов’язковими платежами. Ця сума не зараховується в оплату майбутньої підписки. Місячний тариф ще не визначено. Після трьох подарункових місяців підписку можна буде придбати окремо за ціною, з якою покупець погодиться. Автоматичних списань немає.</p>
+<p>За ранній доступ передбачено разову передоплату в розмірі, еквівалентному 11 доларам США. WayForPay показує суму списання у гривнях до оплати. Для карток в іншій валюті банк може застосувати власний курс і комісію. Передоплата не зараховується в оплату майбутньої підписки. Місячний тариф ще не визначено. Після трьох подарункових місяців підписку можна буде придбати окремо за запропонованою на той час ціною. Автоматичних списань немає.</p>
 <p>Для бета-версії на комп’ютері потрібні власний ключ Anthropic API для Claude та обліковий запис Higgsfield. Підключення до Higgsfield через MCP потребує авторизації в обліковому записі та використовує кредити тарифу. Для прямої роботи з окремим Higgsfield API потрібні його ключ і баланс. Запити до Claude API та генерації в Higgsfield покупець оплачує відповідним постачальникам окремо, зокрема протягом трьох подарункових місяців. Не передавайте нам ключі.</p>
 <h2><span>05</span>Використання програми та матеріалів</h2>
 <p>На погоджений строк покупець отримує невиключне право користуватися доступними функціями Sorbium за призначенням. Це право не передбачає перепродажу доступу, поширення копій програми чи обходу технічних обмежень. Зберігайте свої ключі й облікові дані в таємниці.</p>
@@ -1306,15 +1339,15 @@ footer .doc-links a:hover { color: #fff }
 <template id="text-uk-payments"><article lang="uk" class="document">
 <p class="doc-date"><time datetime="2026-12-18">Редакція від 18 грудня 2026 р.</time></p>
 <h1>Оплата, надання доступу та повернення коштів</h1>
-<p class="doc-intro">Прийом платежів за Sorbium ще не відкрито. Щоб отримати сповіщення, достатньо залишити ім’я та контакт. Не переказуйте кошти за реквізитами з підвала сайту для бронювання місця.</p>
+<p class="doc-intro">Оплата раннього доступу відбувається на сторінці WayForPay, яка відкривається з форми передзамовлення Sorbium. Не переказуйте кошти за банківськими реквізитами внизу сайту для резервування місця.</p>
 <h2><span>01</span>Вартість раннього доступу</h2>
-<p>Разова передоплата в еквіваленті 11 доларів США закріплює місце в списку очікування після підтвердження платежу. До оплати покупець побачить спосіб перерахунку, підсумкову суму в гривнях, перелік функцій першої робочої версії (MVP) і строк надання доступу — 31 січня 2027 року включно за київським часом.</p>
+<p>Разова передоплата еквівалентна 11 доларам США. WayForPay показує суму у гривнях до оплати. Перевірте її перед підтвердженням. Банк може застосувати власний курс і комісію за конвертацію. Підтверджений платіж резервує місце для доступу до MVP, описаного в розділі 2 оферти. Продавець надасть доступ до кінця 31 січня 2027 року за київським часом.</p>
 <p>У подарунок ви отримуєте три місяці без абонентської плати з моменту, коли сервіс стає доступним для вас. Витрати на Higgsfield і Anthropic API оплачуються окремо. Місячний тариф Sorbium ще не визначено. Передоплата не зараховується в рахунок підписки. Після трьох місяців ви самі вирішуєте, чи купувати її за запропонованою ціною.</p>
 <h2><span>02</span>Як перевірити платіж</h2>
-<p>Для оплати планується використовувати WayForPay. Після відкриття продажів перейдіть на платіжну сторінку зі свого замовлення. Звірте одержувача, суму та валюту. Вводьте дані картки лише на сторінці платіжного сервісу. Продавець не запитує PIN, CVV або банківські коди в листуванні.</p>
+<p>Вкажіть ту саму електронну адресу в обох формах. Перевірте отримувача, суму та валюту. Дані картки вводьте лише на secure.wayforpay.com. Продавець не просить у листуванні ПІН-код, захисний код картки або код від банку. Повідомлення в Telegram, запрошення до чату та відкриття сторінки подяки не підтверджують оплату.</p>
 <p>Успішну оплату засвідчує підтвердження платіжного сервісу. Якщо кошти списано, але підтвердження замовлення не надійшло, утримайтеся від повторної оплати. Напишіть на <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>, указавши дату, суму та ідентифікатор операції.</p>
 <h2><span>03</span>Коли доступ вважається наданим</h2>
-<p>Продавець зобов’язується надати повний доступ до робочого MVP до кінця 31 січня 2027 року включно за київським часом. Доступ надано, коли ви отримали обраним каналом чинні інструкції для входу й можете користуватися всіма функціями замовлення на сумісній системі з указаними під час купівлі підключеннями. Демо, місце в черзі чи неробоче посилання не розпочинають відліку. Три подарункові місяці починаються після виконання обох умов незалежно від дати першого входу.</p>
+<p>Продавець зобов’язується надати повний доступ до робочого MVP до кінця 31 січня 2027 року включно за київським часом. Доступ надано, коли ви отримали електронною поштою чинні інструкції для входу й можете користуватися всіма функціями замовлення на сумісній системі з указаними під час купівлі підключеннями. Демо, місце в черзі чи неробоче посилання не розпочинають відліку. Три подарункові місяці починаються після виконання обох умов незалежно від дати першого входу.</p>
 <h2 id="refunds"><span>04</span>Гарантія повернення 100% передоплати</h2>
 <p>1. Пропущено строк. Якщо до кінця 31 січня 2027 року за київським часом ви не отримали повного доступу, з 1 лютого 2027 року Продавець зобов’язаний повернути всю передоплату без окремої заяви. Ступінь готовності застосунку та надання доступу після спливу строку не скасовують повернення коштів.</p>
 <p>2. Застосунок не підійшов. Запит на повне повернення можна надіслати з моменту отримання робочого доступу до кінця 14-го календарного дня після дати надання доступу за київським часом. День надання доступу до цих 14 днів не входить. Повернення можливе й після використання застосунку. Пояснювати причини чи доводити наявність недоліків не потрібно. Для дотримання строку враховується час надсилання звернення.</p>
@@ -1335,25 +1368,25 @@ footer .doc-links a:hover { color: #fff }
 <template id="text-uk-privacy"><article lang="uk" class="document">
 <p class="doc-date"><time datetime="2026-12-18">Редакція від 18 грудня 2026 р.</time></p>
 <h1>Політика конфіденційності</h1>
-<p class="doc-intro">Ця політика пояснює, що відбувається з вашими даними під час відвідування <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>, подання заявки на ранній доступ і звернення по підтримку. Окремо описано обробку даних після відкриття продажів.</p>
+<p class="doc-intro">Ця політика пояснює, як ми використовуємо ваші дані під час відвідування <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>, передзамовлення раннього доступу, оплати через WayForPay та звернення до підтримки.</p>
 <h2><span>01</span>Хто відповідає за ваші дані</h2>
 <p>ФОП Саченко Юрій Валерійович (Україна) і Hughlings OÜ (реєстраційний код 17603435, Padriku tee 12/3-4, 11912 Tallinn, Естонія) спільно визначають, як і для чого обробляти заявки на ранній доступ. Обидві сторони мають доступ до заявок і можуть відповісти на ваш запит. За дані для виконання замовлень, розрахунків та повернень окремо відповідає ФОП як Продавець. Ви можете звернутися до будь-якої зі сторін за спільною адресою <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p>
 <h2><span>02</span>Дані у формі</h2>
-<p>Ви надаєте ім’я та один спосіб зв’язку — електронну адресу або ім’я користувача в Telegram. До заявки додаються вибрана мова сайту та час подання за UTC. Ці відомості потрібні, щоб опрацювати запит, відповісти вашою мовою і сповістити про початок прийому передоплат. Без контакту надіслати сповіщення неможливо.</p>
-<p>Заявка добровільна. Натискаючи кнопку сповіщення, ви просите надіслати вам це повідомлення і погоджуєтеся на обробку даних із цією метою. Відкликати згоду можна будь-коли електронною поштою. Це не впливає на законність попередньої обробки. Заявка не підписує вас на сторонню рекламу.</p>
+<p>У формі ви вказуєте ім’я та електронну адресу. До заявки додаються мова сторінки й час надсилання за UTC. Ці дані потрібні для оформлення замовлення, звірки платежу, зв’язку з вами щодо замовлення та надання доступу. Для замовлення на сайті потрібна чинна електронна адреса.</p>
+<p>Ми опрацьовуємо ці дані для підготовки договору на ваш запит і його виконання. Передзамовлення не підписує вас на рекламу. Якщо ви раніше окремо просили сповістити про початок продажів, згоду на таке сповіщення можна відкликати електронною поштою в будь-який час.</p>
 <h2><span>03</span>Як заявка потрапляє до команди</h2>
 <p>Сайт розміщено на GitHub Pages. GitHub реєструє IP-адреси відвідувачів у цілях безпеки. Запит із форми проходить через Cloudflare Workers, де дані перевіряються, а IP-адреса використовується для обмеження частоти запитів. Підстава такої обробки — законний інтерес у запобіганні спаму та захисті доступності сайту.</p>
-<p>Бот передає ім’я, контакт, мову і час заявки до робочого чату в Telegram. Повідомлення зберігається у хмарному чаті та доступне його учасникам, які працюють із заявками. Навіть якщо ви вказали електронну адресу, заявка проходить через Telegram. Якщо вам це не підходить, напишіть нам напряму електронною поштою.</p>
+<p>Бот передає ім’я, електронну адресу, мову та час надсилання до нашого закритого робочого чату Telegram для опрацювання замовлення. До окремого чату з новинами розробки можна приєднатися за бажанням. Посиланням може скористатися кожен, хто його має, з урахуванням налаштувань чату. Інші учасники можуть бачити ваш профіль і повідомлення. Не публікуйте там дані замовлення та платежу.</p>
 <h2><span>04</span>Дані про замовлення й підтримку</h2>
-<p>Після відкриття продажів Продавець оброблятиме контакт, номер замовлення, суму, валюту, статус та ідентифікатор платежу, відомості про доступ і повернення для виконання договору та обов’язків з обліку. Карткові дані оброблятиме платіжний сервіс, зазначений перед оплатою (планується WayForPay). Наразі форма таких даних не збирає.</p>
-<p>Ми використовуємо листування для відповіді на ваші запитання. Не передавайте через форму ключі API, паролі, матеріали клієнтів і дані платіжних карток. Форма сповіщень не збирає промптів чи медіафайлів і не підключає до програми для авторів.</p>
+<p>WayForPay опрацьовує платіжні дані на власній сторінці. Sorbium не збирає номерів карток і захисних кодів. Продавець використовує електронну адресу, ідентифікатор платежу, суму, валюту, статус операції, відомості про доступ і повернення для виконання договору та дотримання вимог бухгалтерського й податкового обліку.</p>
+<p>Ми використовуємо листування для відповіді на ваші запитання. Не передавайте через форму ключі API, паролі, матеріали клієнтів і дані платіжних карток. Форма передзамовлення не збирає промптів чи медіафайлів і не підключає до програми для авторів.</p>
 <p>Запланована синхронізація профілю. Якщо ви дозволите підключення до Higgsfield через MCP, в особистому профілі Sorbium відобразиться доступна історія ваших генерацій. Вона може містити промпти, налаштування й результати. Конектор Sorbium для Claude перебуває в розробці. Для передавання прикладів команді знадобиться окрема дія. Синхронізовані генерації не використовуються для навчання моделей.</p>
 <p>Добровільна програма відгуків і бонусів ще не діє. Ми плануємо вивчати обрані вами відгуки й авторські промпти для поліпшення підказок і шаблонів. До надсилання ми вкажемо, хто обробляє матеріали, які дані передаються й кому, строк зберігання, спосіб видалення й обсяг ліцензії. На кожен приклад попросимо окремий дозвіл. Не додавайте персональних даних, файлів клієнтів чи результатів сторонніх генераторів. Згоду можна буде відкликати так само легко, як і надати, зокрема за адресою <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>. Відмова чи відкликання не позбавляє доступу й отриманих бонусів та не впливає на законність попередньої обробки.</p>
 <h2><span>05</span>Технічні засоби та передача за кордон</h2>
-<p>Сайт не встановлює рекламних cookie та не використовує автоматизоване профілювання для прийняття рішень про доступ. Зовнішні сайти, які ви відкриваєте за посиланнями, мають власні правила обробки даних.</p>
+<p>Щоб після оплати відкрити сторінку вибраною мовою, сайт зберігає у сховищі сеансу вкладки лише код мови. Сайт не встановлює рекламних cookie та не використовує автоматизоване профілювання для прийняття рішень про доступ. Зовнішні сайти мають власні правила обробки даних.</p>
 <p>Постачальники хостингу, захисту, пошти й обміну повідомленнями можуть обробляти дані за межами України та Європейської економічної зони. Вимоги до захисту там можуть відрізнятися. Щоб дізнатися про конкретних одержувачів, підстави передачі та застосовні гарантії, зверніться до відповідального за обробку.</p>
 <h2><span>06</span>Строки зберігання</h2>
-<p>Заявка потрібна до надсилання запитаного сповіщення, відкликання згоди або закриття списку очікування — залежно від того, що станеться раніше. Після цього дані заявки видаляються з робочого чату, якщо немає окремої законної підстави для зберігання. Технічні журнали постачальників мають власні строки зберігання.</p>
+<p>Ми зберігаємо заявку протягом часу, необхідного для звірки платежу, надання доступу й вирішення питань щодо замовлення. Неоплачені заявки видаляємо з робочого чату, коли зникає потреба у звірці. Попередні запити на сповіщення видаляємо після сповіщення, відкликання згоди або закриття списку за відсутності іншої законної підстави. Постачальники мають власні строки зберігання технічних журналів.</p>
 <p>Листування зберігається до вирішення питання та, за необхідності, на час захисту прав у спорі. Документи про платежі зберігаються протягом установленого для обліку строку.</p>
 <h2><span>07</span>Ваші права та звернення</h2>
 <p>Ви можете попросити доступ до даних, їх виправлення, видалення, обмеження обробки або перенесення, коли це передбачено законом, а також заперечити проти обробки на підставі законного інтересу. Напишіть на <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>, зазначивши контакт із заявки та бажану дію. Може знадобитися підтвердження, що контакт належить вам.</p>
@@ -1365,18 +1398,18 @@ footer .doc-links a:hover { color: #fff }
 <template id="text-ru-offer"><article lang="ru" class="document">
 <p class="doc-date"><time datetime="2026-12-18">Редакция от 18 декабря 2026 г.</time></p>
 <h1>Публичная оферта о раннем доступе к Sorbium</h1>
-<p class="doc-intro">Sorbium находится в разработке. Сейчас на сайте можно бесплатно запросить уведомление о начале продаж. Ниже приведена предварительная редакция условий. До открытия заказов принять оферту и внести оплату нельзя.</p>
+<p class="doc-intro">Sorbium находится в разработке. Открыт предзаказ раннего доступа за $11 с разовой оплатой через WayForPay. Срок предоставления доступа — до конца 31 января 2027 года по Киеву. Три месяца без абонентской платы начинаются, когда вы можете пользоваться Sorbium.</p>
 <h2><span>01</span>Стороны и область применения</h2>
 <p>Физическое лицо — предприниматель, зарегистрированный в Украине как ФОП Саченко Юрій Валерійович (далее — Продавец), предлагает ранний доступ к Sorbium на условиях этой оферты и конкретного заказа на сайте <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>. Покупатель — лицо, которое вправе заключить договор и приняло условия в описанном ниже порядке.</p>
-<p>Продавец и Hughlings OÜ совместно обрабатывают заявки на уведомление. За исполнение заказа, рассмотрение претензий и возврат денег по этому договору отвечает Продавец. Продукт недоступен гражданам Российской Федерации.</p>
+<p>Продавец и Hughlings OÜ совместно обрабатывают заявки на ранний доступ. За исполнение заказа, рассмотрение претензий и возврат денег по этому договору отвечает Продавец. Продукт недоступен гражданам Российской Федерации.</p>
 <h2><span>02</span>Что получает покупатель</h2>
-<p>Sorbium помогает планировать и создавать изображения и видео с ИИ. Ранний доступ предоставляется к первой рабочей версии приложения (MVP). До оплаты Продавец укажет состав функций, совместимые системы и необходимые подключения, а затем зафиксирует их в подтверждении заказа. Демо иллюстрирует процесс работы. Функции с пометкой «В разработке» входят в заказ, только если прямо в нём перечислены.</p>
-<p>После подтверждения предоплаты Продавец резервирует место в списке ожидания и обязуется предоставить полный доступ к рабочему MVP до конца 31 января 2027 года включительно по киевскому времени. Срок имеет существенное значение. Продавец не вправе перенести его в одностороннем порядке. Доступ предоставлен, когда покупатель получил по выбранному каналу действующие инструкции для входа и ему доступны все функции заказа на совместимой системе при наличии указанных подключений. Места в очереди, демо или неработающей ссылки недостаточно. С момента выполнения обоих условий начинаются три месяца пользования Sorbium без абонентской платы.</p>
+<p>Предзаказ включает первую рабочую версию Sorbium (MVP) для планирования ИИ-видео на компьютере, подготовки промптов для отдельных планов по брифу и сравнения кадров. Необходимые сторонние сервисы указаны в разделе 4. Демо показывает прототип. Возможности с пометкой «В разработке», в том числе коннектор для Claude и бонусы для авторов, в предзаказ не входят.</p>
+<p>После подтверждения предоплаты Продавец резервирует место в списке ожидания и обязуется предоставить полный доступ к рабочему MVP до конца 31 января 2027 года включительно по киевскому времени. Срок имеет существенное значение. Продавец не вправе перенести его в одностороннем порядке. Доступ предоставлен, когда покупатель получил по электронной почте действующие инструкции для входа и ему доступны все функции заказа на совместимой системе при наличии указанных подключений. Места в очереди, демо или неработающей ссылки недостаточно. С момента выполнения обоих условий начинаются три месяца пользования Sorbium без абонентской платы.</p>
 <h2><span>03</span>Как заключается договор</h2>
-<p>Запрос уведомления не резервирует место, не создаёт обязанности платить и не является акцептом. Когда продажи откроются, до оформления заказа покупатель сможет проверить и исправить контактные данные, ознакомиться с итоговой ценой, назначением предоплаты, сроком и способом предоставления доступа и условиями возврата.</p>
-<p>Для принятия оферты покупатель отдельно подтверждает согласие с условиями и вносит предоплату на странице заказа. Договор заключён, когда Продавец получил электронное подтверждение согласия и успешной оплаты. Покупателю направляется подтверждение с номером заказа, суммой, согласованными условиями и контактами для обращений. Сохраните его вместе с платёжным документом.</p>
+<p>Проверьте состав заказа, цену, срок доступа и условия возврата. Укажите имя и email для получения доступа. До отправки формы их можно исправить. Отметьте согласие с офертой и условиями возврата и перейдите в WayForPay. Для сверки платежа укажите там тот же email. До оплаты вы можете отказаться от заказа. Отправка формы сама по себе не влечёт списания и не резервирует место.</p>
+<p>Покупатель принимает оферту, подтверждая согласие с её условиями и внося разовую предоплату. Договор заключён в момент подтверждения успешной оплаты сервисом WayForPay для Продавца. Сохраните квитанцию и копию условий. Продавец сверяет платёж с заявкой и направляет подтверждение заказа на указанный email. Вступление в чат Telegram добровольное.</p>
 <h2><span>04</span>Цена и сторонние сервисы</h2>
-<p>За ранний доступ предусмотрена разовая предоплата в размере, эквивалентном 11 долларам США. Порядок расчёта и итоговая сумма в гривнах с учётом всех обязательных платежей будут указаны до оплаты. Предоплата не засчитывается в счёт будущей подписки. Месячный тариф ещё не определён. После трёх подарочных месяцев подписку можно будет купить отдельно по цене, с которой покупатель согласится. Автоматических списаний нет.</p>
+<p>За ранний доступ предусмотрена разовая предоплата в размере, эквивалентном 11 долларам США. WayForPay показывает сумму списания в гривнах до оплаты. Для карт в другой валюте банк может применить свой курс и комиссию. Предоплата не засчитывается в счёт будущей подписки. Месячный тариф ещё не определён. После трёх подарочных месяцев подписку можно будет купить отдельно по предложенной тогда цене. Автоматических списаний нет.</p>
 <p>Для бета-версии на компьютере нужны собственный ключ Anthropic API для Claude и аккаунт Higgsfield. Подключение к Higgsfield через MCP требует авторизации в аккаунте и расходует кредиты тарифа. Для прямой работы с отдельным Higgsfield API нужны его ключ и баланс. Запросы к Claude API и генерации в Higgsfield покупатель оплачивает соответствующим поставщикам отдельно, в том числе в течение трёх подарочных месяцев. Не передавайте нам ключи.</p>
 <h2><span>05</span>Использование программы и материалов</h2>
 <p>На согласованный срок покупатель получает неисключительное право пользоваться доступными функциями Sorbium по назначению. Это право не предусматривает перепродажу доступа, распространение копий программы или обход технических ограничений. Храните ключи и учётные данные в тайне.</p>
@@ -1394,15 +1427,15 @@ footer .doc-links a:hover { color: #fff }
 <template id="text-ru-payments"><article lang="ru" class="document">
 <p class="doc-date"><time datetime="2026-12-18">Редакция от 18 декабря 2026 г.</time></p>
 <h1>Оплата, предоставление доступа и возврат средств</h1>
-<p class="doc-intro">Приём платежей за Sorbium ещё не открыт. Чтобы получить уведомление, достаточно оставить имя и контакт. Не переводите деньги по реквизитам из подвала сайта для бронирования места.</p>
+<p class="doc-intro">Оплата раннего доступа проходит на странице WayForPay, которая открывается из формы предзаказа Sorbium. Не переводите средства по банковским реквизитам в подвале сайта для резервирования места.</p>
 <h2><span>01</span>Стоимость раннего доступа</h2>
-<p>Разовая предоплата в эквиваленте 11 долларов США закрепляет место в списке ожидания после подтверждения платежа. До оплаты покупатель увидит способ пересчёта, итоговую сумму в гривнах, состав функций первой рабочей версии (MVP) и срок предоставления доступа — 31 января 2027 года включительно по киевскому времени.</p>
+<p>Разовая предоплата эквивалентна 11 долларам США. WayForPay показывает сумму в гривнах до оплаты. Проверьте её перед подтверждением. Банк может применить свой курс и комиссию за конвертацию. Подтверждённый платёж резервирует место для доступа к MVP, описанному в разделе 2 оферты, до конца 31 января 2027 года по Киеву.</p>
 <p>В подарок вы получите три месяца без абонентской платы с момента, когда сервис станет вам доступен. Расходы на Higgsfield и Anthropic API оплачиваются отдельно. Месячный тариф Sorbium ещё не определён. Предоплата не засчитывается в счёт подписки. Через три месяца вы сами решите, покупать ли её по предложенной цене. Автоматического списания не будет.</p>
 <h2><span>02</span>Как проверить платёж</h2>
-<p>Для оплаты планируется использовать WayForPay. После открытия продаж перейдите на платёжную страницу из своего заказа. Сверьте получателя, сумму и валюту. Вводите данные карты только на странице платёжного сервиса. Продавец не запрашивает PIN, CVV или банковские коды в переписке.</p>
+<p>Укажите одинаковый email в обеих формах. Проверьте получателя, сумму и валюту. Вводите данные карты только на secure.wayforpay.com. Продавец не запрашивает в переписке ПИН-код, защитный код карты или код из банка. Сообщение в Telegram, приглашение в чат и открытие страницы благодарности не подтверждают оплату.</p>
 <p>Успешную оплату подтверждает платёжный сервис. Если деньги списаны, но подтверждение заказа не пришло, не оплачивайте заказ повторно. Напишите на <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>, указав дату, сумму и идентификатор операции.</p>
 <h2><span>03</span>Когда доступ считается предоставленным</h2>
-<p>Продавец обязуется предоставить полный доступ к рабочему MVP до конца 31 января 2027 года включительно по киевскому времени. Доступ предоставлен, когда вы получили по выбранному каналу действующие инструкции для входа и можете использовать все функции заказа на совместимой системе с указанными при покупке подключениями. Демо, место в очереди или неработающая ссылка не запускают отсчёт. Три подарочных месяца начинаются при выполнении обоих условий независимо от даты первого входа.</p>
+<p>Продавец обязуется предоставить полный доступ к рабочему MVP до конца 31 января 2027 года включительно по киевскому времени. Доступ предоставлен, когда вы получили по электронной почте действующие инструкции для входа и можете использовать все функции заказа на совместимой системе с указанными при покупке подключениями. Демо, место в очереди или неработающая ссылка не запускают отсчёт. Три подарочных месяца начинаются при выполнении обоих условий независимо от даты первого входа.</p>
 <h2 id="refunds"><span>04</span>Гарантия возврата 100% предоплаты</h2>
 <p>1. Срок пропущен. Если до конца 31 января 2027 года по киевскому времени вы не получили полный доступ, с 1 февраля 2027 года Продавец обязан вернуть всю предоплату без отдельного заявления. Степень готовности приложения и предоставление доступа после истечения срока не отменяют возврат.</p>
 <p>2. Приложение не подошло. Полный возврат можно запросить с момента получения рабочего доступа до конца 14-го календарного дня, следующего за датой предоставления доступа, по киевскому времени. День предоставления доступа в эти 14 дней не входит. Возврат доступен и после использования приложения. Объяснять причины и доказывать наличие недостатков не требуется. Для соблюдения срока учитывается время отправки обращения.</p>
@@ -1423,25 +1456,25 @@ footer .doc-links a:hover { color: #fff }
 <template id="text-ru-privacy"><article lang="ru" class="document">
 <p class="doc-date"><time datetime="2026-12-18">Редакция от 18 декабря 2026 г.</time></p>
 <h1>Политика конфиденциальности</h1>
-<p class="doc-intro">Эта политика объясняет, что происходит с вашими данными при посещении <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>, подаче заявки на ранний доступ и обращении в поддержку. Отдельно описана обработка данных после открытия продаж.</p>
+<p class="doc-intro">Эта политика объясняет, как используются ваши данные при посещении <a href="https://sachenkolabs.tech/sorbium/">https://sachenkolabs.tech/sorbium/</a>, предзаказе раннего доступа, оплате через WayForPay и обращении в поддержку.</p>
 <h2><span>01</span>Кто отвечает за ваши данные</h2>
 <p>ФОП Саченко Юрій Валерійович (Украина) и Hughlings OÜ (регистрационный код 17603435, Padriku tee 12/3-4, 11912 Tallinn, Эстония) совместно определяют цели и способы обработки заявок на ранний доступ. Обе стороны имеют доступ к заявкам и могут ответить на ваш запрос. За данные для исполнения заказов, расчётов и возвратов отдельно отвечает ФОП как Продавец. Вы можете обратиться к любой из сторон по общему адресу <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>.</p>
 <h2><span>02</span>Данные в форме</h2>
-<p>Вы указываете имя и один способ связи — электронную почту или имя пользователя в Telegram. К заявке добавляются выбранный язык сайта и время отправки по UTC. Эти сведения нужны, чтобы обработать запрос, ответить на вашем языке и сообщить об открытии предоплаты. Без контакта отправить уведомление невозможно.</p>
-<p>Заявка добровольна. Отправляя форму, вы просите прислать это уведомление и соглашаетесь на обработку данных с этой целью. Отозвать согласие можно в любой момент по электронной почте. Это не влияет на законность предыдущей обработки. Заявка не подписывает вас на постороннюю рекламу.</p>
+<p>В форме вы указываете имя и email. К заявке добавляются язык страницы и время отправки по UTC. Данные нужны, чтобы оформить заказ, сверить платёж, связаться с вами по поводу заказа и направить доступ. Для заказа на сайте требуется действующий email.</p>
+<p>Обработка нужна для подготовки договора по вашему запросу и его исполнения. Предзаказ не подписывает вас на рекламу. Если ранее вы отдельно просили уведомить о начале продаж, согласие на такое уведомление можно отозвать по электронной почте в любое время.</p>
 <h2><span>03</span>Как заявка попадает к команде</h2>
 <p>Сайт размещён на GitHub Pages. GitHub регистрирует IP-адреса посетителей в целях безопасности. Запрос из формы проходит через Cloudflare Workers, где данные проверяются, а IP-адрес используется для ограничения частоты запросов. Основание такой обработки — законный интерес в предотвращении спама и обеспечении доступности сайта.</p>
-<p>Бот передаёт имя, контакт, язык и время заявки в рабочий чат Telegram. Сообщение хранится в облачном чате и доступно его участникам, которые работают с заявками. Даже если вы указали электронную почту, заявка проходит через Telegram. Если вам это не подходит, напишите нам напрямую по электронной почте.</p>
+<p>Бот передаёт имя, email, язык и время отправки в наш закрытый рабочий чат Telegram для обработки заказа. В отдельный чат с новостями разработки можно вступить по желанию. Ссылкой может воспользоваться любой, у кого она есть, с учётом настроек чата. Другие участники могут видеть ваш профиль и сообщения. Не публикуйте там данные заказа и платежа.</p>
 <h2><span>04</span>Данные о заказах и поддержке</h2>
-<p>После открытия продаж Продавец будет обрабатывать контакт, номер заказа, сумму, валюту, статус и идентификатор платежа, сведения о доступе и возвратах для исполнения договора и обязанностей по учёту. Данные карты будет обрабатывать платёжный сервис, указанный до оплаты (планируется WayForPay). Сейчас форма таких данных не собирает.</p>
-<p>Мы используем переписку для ответа на ваши вопросы. Не передавайте через форму ключи API, пароли, материалы клиентов и данные банковских карт. Форма уведомлений не собирает промпты или медиафайлы и не подключает к программе для авторов.</p>
+<p>WayForPay обрабатывает платёжные данные на своей странице. Sorbium не собирает номера карт и защитные коды. Продавец использует email, идентификатор платежа, сумму, валюту, статус операции, сведения о доступе и возвратах для исполнения договора и соблюдения требований бухгалтерского и налогового учёта.</p>
+<p>Мы используем переписку для ответа на ваши вопросы. Не передавайте через форму ключи API, пароли, материалы клиентов и данные банковских карт. Форма предзаказа не собирает промпты или медиафайлы и не подключает к программе для авторов.</p>
 <p>Планируемая синхронизация профиля. Если вы разрешите подключение к Higgsfield через MCP, в вашем личном профиле Sorbium отобразится доступная история ваших генераций. Она может содержать промпты, настройки и результаты. Коннектор Sorbium для Claude находится в разработке. Для передачи примеров команде потребуется отдельное действие. Синхронизированные генерации не используются для обучения моделей.</p>
 <p>Добровольная программа отзывов и бонусов ещё не запущена. Мы планируем изучать выбранные вами отзывы и авторские промпты для улучшения подсказок и шаблонов. До отправки мы укажем, кто обрабатывает материалы, какие данные передаются и кому, срок хранения, способ удаления и объём лицензии. На каждый пример запросим отдельное разрешение. Не добавляйте персональные данные, файлы клиентов или результаты сторонних генераторов. Согласие можно будет отозвать так же просто, как дать, в том числе по адресу <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>. Отказ или отзыв не лишает доступа и заработанных бонусов и не влияет на законность предшествующей обработки.</p>
 <h2><span>05</span>Технические средства и передача за границу</h2>
-<p>Сайт не устанавливает рекламные cookie и не использует автоматизированное профилирование для принятия решений о доступе. Внешние сайты, на которые вы переходите по ссылкам, имеют собственные правила обработки данных.</p>
+<p>Чтобы после оплаты открыть страницу на выбранном языке, сайт сохраняет в хранилище сеанса вкладки только код языка. Сайт не устанавливает рекламные cookie и не использует автоматизированное профилирование для принятия решений о доступе. У внешних сайтов свои правила обработки данных.</p>
 <p>Поставщики хостинга, защиты, почты и обмена сообщениями могут обрабатывать данные за пределами Украины и Европейской экономической зоны. Требования к защите там могут отличаться. Чтобы узнать о конкретных получателях, основаниях передачи и применимых гарантиях, обратитесь к ответственной за обработку стороне.</p>
 <h2><span>06</span>Сроки хранения</h2>
-<p>Заявка нужна до отправки запрошенного уведомления, отзыва согласия или закрытия списка ожидания в зависимости от того, что произойдёт раньше. После этого данные заявки удаляются из рабочего чата, если нет отдельного законного основания для хранения. Сроки хранения технических журналов определяют поставщики сервисов.</p>
+<p>Заявка хранится на время, необходимое для сверки платежа, предоставления доступа и решения вопросов по заказу. Неоплаченные заявки удаляются из рабочего чата, когда необходимость в сверке отпадает. Прежние заявки на уведомление удаляются после уведомления, отзыва согласия или закрытия списка, если нет другого законного основания для хранения. У поставщиков свои сроки хранения технических журналов.</p>
 <p>Переписка хранится до решения вопроса и при необходимости в течение срока для защиты прав в споре. Платёжные документы хранятся в течение установленного для учёта срока.</p>
 <h2><span>07</span>Ваши права и обращения</h2>
 <p>Вы можете запросить доступ к данным, их исправление, удаление, ограничение обработки или перенос, когда это предусмотрено законом, а также возразить против обработки на основании законного интереса. Напишите на <a href="mailto:yura@sachenkolabs.tech">yura@sachenkolabs.tech</a>, указав контакт из заявки и желаемое действие. Может потребоваться подтверждение, что контакт принадлежит вам.</p>

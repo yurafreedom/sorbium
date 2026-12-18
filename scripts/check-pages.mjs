@@ -11,14 +11,23 @@ assert.doesNotMatch(read('app.js'),/sorbium-language/);
 assert.ok(read('style.css').includes('.anchor:not(#access) { scroll-snap-align: start }'));
 assert.ok(html.includes('<style>\n' + read('style.css')));
 const {endpoint} = JSON.parse(readFileSync('src/lead-endpoint.json','utf8'));
-if (endpoint) {
-  assert.ok(html.includes('action="' + endpoint + '" data-delivery="telegram"'));
-  assert.ok(html.includes('id="website"') && html.includes('data-t="telegramPrivacy"'));
-  assert.ok(!html.includes('id="mail-help"'));
-} else {
-  assert.ok(html.includes('action="mailto:') && html.includes('id="mail-help"'));
+const {payment, community} = JSON.parse(readFileSync('src/checkout.json','utf8'));
+assert.ok(endpoint && html.includes('action="' + endpoint + '" data-delivery="telegram"'));
+assert.ok(html.includes('id="website"') && html.includes('data-t="telegramPrivacy"'));
+assert.ok(html.includes('data-payment="' + payment + '"'));
+assert.equal(payment, 'https://secure.wayforpay.com/button/b944ac20ce62e');
+assert.match(html, /type="checkbox" id="terms" required/);
+assert.doesNotMatch(html, /action="mailto:|id="mail-help"|id="terms"[^>]* checked/);
+for (const state of ["thanks","declined","cancelled"]) {
+  const page = read(state + ".html");
+  assert.equal((page.match(/data-version="/g)||[]).length, 3);
+  for (const lang of ["en","uk","ru"]) assert.ok(page.includes('data-version="' + lang + '"'));
+  assert.equal(page.includes(community), state === "thanks");
+  assert.ok(page.includes("noindex,nofollow") && page.includes('src="return.js?v='));
+  assert.ok(!page.includes(payment));
 }
-assert.doesNotMatch(html + read('app.js') + read('content.js'),/BOT_TOKEN|ID_CHAT|api\.telegram\.org/);
+new vm.Script(read("return.js"));
+assert.doesNotMatch(html + read('app.js') + read('content.js'),/BOT_TOKEN|ID_CHAT|WFP_SECRET|api\.telegram\.org/);
 assert.ok(html.includes('href="' + base.href + '"'));
 assert.ok(!existsSync('docs/CNAME') && existsSync('docs/.nojekyll'));
 assert.equal((html.match(/<section class="slide /g) || []).length, 4);
@@ -49,7 +58,7 @@ for (const copy of Object.values(ctx.window.AICopy)) {
   assert.equal(copy.tabs.length,6);
   for (const [,id] of html.matchAll(/data-faq="([a-z]+)"/g))
     assert.ok(html.includes('id="faq-' + id + '"') && copy.faq[id]?.length === 2);
-  assert.ok(copy.mailSubject.includes('Sorbium') && copy.mailRequest && copy.mailPrivacy);
+  assert.ok(copy.send.includes("$11") && copy.required && copy.agreeOffer && copy.agreeRefund);
   assert.ok(copy.telegramPrivacy && copy.telegramError && copy.rateLimited);
   for (const [,key] of html.matchAll(/data-(?:t|label|hint|link)="([^"]+)"/g))
     assert.ok(key.split('.').reduce((obj,step)=>obj[step],copy),key);
@@ -58,7 +67,7 @@ assert.equal(ctx.window.AICopy.en.hero.join(""), "Which frame is worth animating
 assert.equal(ctx.window.AICopy.en.play,"Watch the 46-second demo");
 assert.ok(html.includes('href="en/payments.html#refunds"'));
 assert.doesNotMatch(html + read('content.js'),/AI Creator|mark\.svg|action="api\//i);
-console.log('OK – Sorbium, EN default, 3 languages, ' + (endpoint ? 'Telegram' : 'email fallback') + ', transparent logo and ' + files.size + ' relative assets');
+console.log('OK – Sorbium, EN default, 3 languages, Telegram + WayForPay, transparent logo and ' + files.size + ' relative assets');
 // Direct legal pages must have the same body as their localized reader.
 const docKeys = ["offer", "payments", "privacy"];
 const languages = Object.keys(ctx.window.AICopy);
@@ -73,6 +82,7 @@ for (const lang of languages) {
     assert.ok(body && html.includes('<template id="text-' + lang + '-' + key + '">' + body + '</template>'), pathname);
     assert.equal((body.match(/<h2(?: id="refunds")?>/g) || []).length, 7, pathname);
     assert.ok(body.includes('datetime="2026-12-18"'), pathname);
+    assert.ok(body.includes("WayForPay") && body.includes(lang === "uk" ? "електронн" : "email"), pathname);
     if (key === "payments") {
       assert.ok(body.includes('<h2 id="refunds"><span>04</span>'), pathname);
       assert.match(body, /14 (February|февраля|лютого) 2027/);
