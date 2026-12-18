@@ -10,9 +10,9 @@ The Seller and Hughlings OÜ handle notification requests together. The Seller i
 
 ## What early access includes
 
-Sorbium is a creative tool for making images and videos. It helps you turn a brief into prompts, compare frames and turn a storyboard into a video. The demo illustrates the workflow. The features, compatible systems and technical requirements of the beta you are ordering will be listed before payment.
+Sorbium is a tool for planning and producing AI images and video. Early access covers the first working version (MVP). Before payment, the Seller will list the included features, compatible systems and required integrations. The order confirmation will record that scope. The demo illustrates the workflow. Features marked as in development are included only if expressly listed in the order.
 
-Once your prepayment is confirmed, the Seller reserves your place on the waitlist and will provide early access by the deadline in your order. A confirmed place does not mean immediate access. You receive three months of Sorbium with no subscription fee, regardless of the eventual monthly price. The three months begin when you can actually use the service.
+Once prepayment is confirmed, the Seller reserves your place and undertakes to provide full access to the working MVP by the end of 31 January 2027, Kyiv time. This deadline is essential and cannot be extended unilaterally. Access requires both delivery of working sign-in instructions to your chosen contact and the availability of every function in the order on a compatible system with the specified integrations. A waitlist place, demo or unusable invitation is insufficient. The three months with no subscription fee begin when both conditions are met.
 
 ## How the agreement is made
 
@@ -24,19 +24,19 @@ To accept the offer, you must expressly agree to the terms and make the prepayme
 
 Early access requires a one-time prepayment equivalent to US$11. The conversion method and total in Ukrainian hryvnias (UAH), including mandatory charges, will be shown before payment. The prepayment does not count towards a future subscription. The monthly price has yet to be set. After the three complimentary months, you can choose to buy a subscription separately at the price offered then. There is no automatic renewal or charge.
 
-The desktop beta requires your own Higgsfield account and Anthropic API key. Generation credits and API usage are billed separately by the respective providers, including during the three complimentary months.
+The desktop beta requires your own Anthropic API key for Claude and your own Higgsfield account. MCP connects to Higgsfield through account authorisation and uses plan credits. The separate direct Higgsfield API requires its own key and balance if used. Claude API usage and Higgsfield charges are payable directly to those providers, including during the three complimentary months. Never send us your keys.
 
 ## Using the software and your materials
 
 For the agreed period, you have a non-exclusive right to use the available Sorbium features for their intended purpose. This does not include reselling access, distributing copies of the software or bypassing technical restrictions. Keep your credentials and API keys confidential.
 
-Rights in source materials remain with their owners. Use only materials for which you have the necessary permissions, including permission to use a person’s likeness where required. The same prompt can produce different results. Before publishing, check the output for accuracy, third-party rights and compliance with the relevant model’s terms.
+Rights in source materials remain with their owners. Use only materials you are entitled to use, with permission for any likeness where required. Check results for accuracy, third-party rights and provider restrictions before publication. Connecting your account grants no permission to use your materials for training. The planned creator programme is voluntary, subject to separate terms and independent of your purchase and refund rights.
 
 ## Quality, support and responsibility
 
 The Seller is responsible for timely access and for providing the product as described in the order. If you cannot access Sorbium or a feature fails, email yura@sachenkolabs.tech with your order number and a description of the issue. Leave out passwords and API keys.
 
-The Seller guarantees a full refund of the prepayment if Sorbium is never developed, access is not provided or you have not used the service. If you try it and decide it is not right for you, you may request a full refund within 14 days of receiving usable access. The Payments & Refunds policy explains how. This guarantee is in addition to your statutory rights.
+The Seller will refund 100% of your prepayment without a request if full access as defined in section 2 is missing at the deadline, even if the MVP is delivered later. If you receive access and decide Sorbium is not for you, you may request a 100% refund within 14 calendar days of receiving usable access, even after use, without giving a reason. Sections 3, 4 and 7 of Payments, Access and Refunds set out the procedure. This guarantee supplements all mandatory rights.
 
 ## Applicable terms and disputes
 
@@ -52,7 +52,7 @@ Payments for Sorbium are not open yet. You only need your name and a contact met
 
 ## What the US$11 covers
 
-The one-time prepayment is for early access to Sorbium. It is equivalent to US$11 and secures your place on the waitlist once confirmed. The conversion method, total in Ukrainian hryvnias and deadline for providing access will appear before payment.
+The one-time prepayment, equivalent to US$11, reserves a place on the early access waitlist once confirmed. Before you pay, you will see the conversion method, total amount in Ukrainian hryvnias, the features included in the first working version (MVP) and the access deadline of 31 January 2027 inclusive, Kyiv time.
 
 You receive three complimentary months from the time you can use Sorbium. Higgsfield and Anthropic API costs are separate. The monthly subscription price has not been set. The prepayment is not a subscription credit. After three months, you decide whether to purchase a subscription at the price offered. There is no automatic charge.
 
@@ -64,15 +64,15 @@ The payment provider confirms a successful transaction. If you were charged but 
 
 ## Receiving access
 
-The Seller will send activation instructions using the contact method and deadline agreed in your order. If the deadline passes or the link does not work, please contact support. The complimentary months and the period for trying the service start only when you can use it.
+The Seller must provide full access to the working MVP by the end of 31 January 2027, Kyiv time. We will send working sign-in instructions to your chosen contact. Access begins only once those instructions reach you and all features listed at checkout are available on a compatible system with the specified integrations. A demo, a waitlist spot or a broken link does not start the clock. Your three complimentary months begin at that point, regardless of when you first sign in.
 
 ## Our 100% refund guarantee
 
-You can request the entire early access prepayment back if Sorbium is never developed, you do not receive access by the agreed deadline or you have not used the service.
+1. Missed deadline. If you lack full access at the end of 31 January 2027, Kyiv time, the Seller must refund the entire prepayment without waiting for a request. This obligation arises on 1 February 2027 regardless of progress on the product. Later delivery does not cancel it.
 
-If you try Sorbium and decide it is not useful to you, send your request within 14 days of receiving usable access. The Seller will refund 100% of your prepayment. You do not have to demonstrate a defect. The date you send your request determines whether it is on time.
+2. Not satisfied. You can request a full refund as soon as you receive usable access and through the end of the 14th calendar day after the access date, Kyiv time. The date of access is day zero. You can try the app and still receive 100% back, without giving a reason or proving a fault. The time you send the request determines whether it is on time.
 
-This guarantee covers everything paid to the Seller for early access. For charges made separately by other providers, contact the relevant provider. Your statutory rights remain unaffected.
+The guarantee covers the entire amount paid to the Seller for early access, with no deduction for use. Charges paid separately to Anthropic, Higgsfield or other providers are excluded. Your statutory remedies remain available independently of this guarantee.
 
 ## Withdrawal from a distance contract
 
@@ -88,9 +88,9 @@ For a digital service supplied over time, a statutory proportionate refund takes
 
 ## Requesting a refund
 
-Email yura@sachenkolabs.tech with the subject “Sorbium refund”. Include your order contact, order number or transaction reference, date, amount and what you are requesting. For a technical problem, add a brief description. Please do not send a full card number.
+No application is needed for a missed deadline. To use the 14-day guarantee, email yura@sachenkolabs.tech. State that you want a refund and provide your order contact and order number or payment reference so we can locate the transaction. “Sorbium refund” is a suggested subject. Never send your full card number, security code or API keys.
 
-For refunds covered by Article 16 of Ukraine’s Law on Digital Content and Digital Services, the Seller will refund you without a fee within a reasonable time and no later than 14 days after receiving the relevant request or notice of withdrawal. The original payment method is used unless you agree otherwise. Other statutory time limits apply where required by law.
+The Seller will refund the full prepayment without fees to the original payment method, unless you expressly agree to another method. For a missed deadline the Seller will issue the refund by 14 February 2027 inclusive. For a trial request the Seller will do so without undue delay and within 14 calendar days of receipt. Any shorter mandatory period prevails. Bank posting times may vary.
 
 ---
 
@@ -118,7 +118,11 @@ A bot sends your name, contact, language and submission time to a Telegram work 
 
 Once sales open, the Seller will process your contact details, order number, amount, currency, payment status and reference, access and refund details to perform the agreement and meet accounting obligations. The provider identified at checkout, currently planned to be WayForPay, will handle card details. The current request form does not collect them.
 
-We use your correspondence and any attachments to answer your questions. Do not submit passwords, API keys or confidential files through the form. It does not upload your projects, videos or prompts. Information about processing your creative materials within the application will be provided separately before you use it.
+We use your correspondence to respond to you. Never send API keys, passwords, client files or payment card details through this form. The notification form collects no prompts or media and does not enrol you in any creator programme.
+
+Planned profile sync. If you authorise Higgsfield via MCP, Sorbium will display your available generation history in your private profile. This may include prompts, settings and results. The Sorbium connector for Claude is in development. Profile sync and contributions are separate. Synced generations will not be used to train models.
+
+Optional feedback and creator bonuses are not yet available. We plan to review feedback and original prompts you select to improve instructions and templates. Before submission we will identify who processes the information, what is shared, how long it is kept, who receives it, how to delete it and the scope of any licence. We will ask separately for permission for each contribution. Do not include personal data, customer files or third-party outputs. You may decline or withdraw consent as easily as you give it, including by emailing yura@sachenkolabs.tech. Withdrawal does not affect access, earned bonuses or the lawfulness of prior processing.
 
 ## Website technology and international transfers
 

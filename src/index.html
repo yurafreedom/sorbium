@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#09080f">
-  <title>Sorbium — a studio for AI images and video</title>
-  <meta name="description" content="Sorbium writes prompts from your brief, helps you pick the right frames and turns your storyboard into a video.">
+  <title>Sorbium — Plan your shots for AI video</title>
+  <meta name="description" content="See how Sorbium turns a client brief into prompts for each shot. Compare the results and check the crop before you spend credits on video.">
   <link rel="icon" type="image/png" sizes="144x144" href="sorbium.png">
   <link rel="preload" href="fonts/inter-tight.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/literata.ttf" as="font" type="font/ttf" crossorigin>
@@ -71,7 +71,7 @@
             <button lang="ru" data-lang="ru">Русский</button>
           </div>
         </div>
-        <a class="button" href="#access" data-t="join">Get early access</a>
+        <a class="button" href="#access" data-t="join">Notify me</a>
         <button class="menu" data-label="menu" aria-expanded="false" aria-controls="nav"><svg><use href="#bars"/></svg></button>
       </div>
     </div>
@@ -86,13 +86,13 @@
     <div class="anchor" id="demo"></div>
     <section class="slide hero" aria-labelledby="hero-title">
       <div class="wrap stage">
-        <h1 id="hero-title"><span data-t="hero.0">From brief to </span><span class="ink" data-t="hero.1">final cut</span></h1>
-        <p class="sub" data-t="sub">Sorbium writes prompts from your brief, helps you pick the right frames and turns your storyboard into a video.</p>
+        <h1 id="hero-title"><span data-t="hero.0">Which frame </span><span class="ink" data-t="hero.1">is worth animating?</span></h1>
+        <p class="sub" data-t="sub">See how Sorbium turns a client brief into prompts for each shot. Compare the results and check the crop before you spend credits on video.</p>
         <div class="bezel">
           <div id="player" class="player cover" role="group" data-label="demo">
             <video id="movie" poster="media/demo-start.webp" controls muted playsinline preload="none" data-label="demo" src="media/demo.mp4"></video>
             <img class="poster" src="media/demo-start.webp" fetchpriority="high" width="1600" height="1000" alt="">
-            <div class="film-label"><svg><use href="#film"/></svg><span data-t="demo">Product demo</span></div>
+            <div class="film-label"><svg><use href="#film"/></svg><span data-t="demo"></span><span data-t="prototype"></span></div>
             <button class="big-play" data-label="play"><svg><use href="#play"/></svg><span data-t="play"></span></button>
             <div class="captions" hidden><span></span></div>
             <div class="controls">
@@ -119,6 +119,10 @@
           <p class="eyebrow"><svg><use href="#crop"/></svg><span data-t="compare"></span></p>
           <h2 id="check-title"><span data-t="check.0"></span> <span data-t="check.1" class="ink"></span></h2>
           <p data-t="checkBody" class="body-copy"></p>
+          <div class="cost-example">
+            <p><span data-t="costLead"></span> <strong class="ink" data-t="costAmount"></strong> <span data-t="costTip"></span></p>
+            <a href="https://higgsfield.ai/blog/ai-video-prompts" data-label="costSource" target="_blank" rel="noopener noreferrer">Higgsfield Cinema Studio 4.0 · 1080p ↗</a>
+          </div>
           <p data-t="choice" class="muted"></p>
         </div>
         <div class="lab">
@@ -153,6 +157,11 @@
           </figure>
           <p class="mobile-note" aria-live="polite"></p>
         </div>
+        <div class="roadmap">
+          <span class="kicker" data-t="roadmap"></span>
+          <button type="button" data-faq="sync" aria-haspopup="dialog" data-t="syncLink"></button>
+          <button type="button" data-faq="bonus" aria-haspopup="dialog" data-t="bonusLink"></button>
+        </div>
       </div>
     </section>
 
@@ -161,11 +170,15 @@
       <div class="wrap stage">
         <div class="offer">
           <div class="intro">
-            <p class="eyebrow"><svg><use href="#mail"/></svg><span data-t="access"></span></p>
             <h2 id="offer-title"><span data-t="offer.0"></span> <span data-t="offer.1" class="ink"></span></h2>
-            <p class="price"><b data-t="price"></b> <span data-t="prepay"></span></p>
+            <p class="price" data-t="prepay"></p>
             <p class="body-copy" data-t="offerBody"></p>
+            <div class="guarantee">
+              <a href="en/payments.html#refunds" data-doc="payments" data-section="refunds" aria-haspopup="dialog" data-t="refundTitle"></a>
+              <ol><li data-t="late"></li><li data-t="trial"></li></ol>
+            </div>
             <p class="muted" data-t="extra"></p>
+            <button type="button" class="faq-link" data-faq="keys" aria-haspopup="dialog" data-t="faqLink"></button>
           </div>
           <div class="glass">
             <form id="request" method="post" action="api/requests" novalidate>
@@ -238,6 +251,23 @@
       </div>
     </section>
   </main>
+  <dialog id="faq" aria-labelledby="faq-title">
+    <div class="faq-head">
+      <h3 id="faq-title" data-t="faqTitle"></h3>
+      <button type="button" class="close" data-label="close" autofocus><svg><use href="#x"/></svg></button>
+    </div>
+    <div class="faq-body">
+      <details id="faq-why"><summary data-t="faq.why.0"></summary><p data-t="faq.why.1"></p></details>
+      <details id="faq-keys"><summary data-t="faq.keys.0"></summary><p data-t="faq.keys.1"></p></details>
+      <details id="faq-sync"><summary data-t="faq.sync.0"></summary><p data-t="faq.sync.1"></p></details>
+      <details id="faq-bonus"><summary data-t="faq.bonus.0"></summary><p data-t="faq.bonus.1"></p></details>
+      <details id="faq-consent"><summary data-t="faq.consent.0"></summary><p data-t="faq.consent.1"></p></details>
+      <details id="faq-subscription"><summary data-t="faq.subscription.0"></summary><p data-t="faq.subscription.1"></p></details>
+      <details id="faq-refunds"><summary data-t="faq.refunds.0"></summary><p data-t="faq.refunds.1"></p></details>
+      <a href="en/payments.html#refunds" data-doc="payments" data-section="refunds" aria-haspopup="dialog" data-t="paymentsLink"></a>
+      <a href="en/privacy.html" data-doc="privacy" aria-haspopup="dialog" data-t="privacyLink"></a>
+    </div>
+  </dialog>
   <dialog id="policy" aria-labelledby="policy-title">
     <button class="close" data-label="close" autofocus><svg><use href="#x"/></svg></button>
     <h3 id="policy-title" data-t="privacy"></h3>

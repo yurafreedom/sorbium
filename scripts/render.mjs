@@ -73,10 +73,12 @@ for (const w of Object.values(copy)) {
     w.captions.map(([second,text]) => "- " + second.toFixed(1) + " — " + text).join("\n"),
     "### " + w.compare, "**" + w.check.join(" ") + "**", w.checkBody,
     w.modes.map((mode,i) => "- **" + mode + "** — " + w.notes[i]).join("\n"),
-    w.example + " · " + w.mockCaption, w.choice, "### " + w.studio, "**" + w.workflow.join(" ") + "**");
+    w.example + " · " + w.mockCaption, w.choice, w.costLead + " " + w.costAmount + " " + w.costTip, "### " + w.studio, "**" + w.workflow.join(" ") + "**");
   for (const [title,body] of w.tabs) rows.push("#### " + title,body);
-  rows.push("### " + w.access, "**" + w.offer.join(" ") + "**", w.price + " · " + w.prepay,
-    w.offerBody,w.extra,"#### " + w.formTitle,w.formBody,
+  rows.push(w.roadmap + " · " + w.syncLink + " · " + w.bonusLink, "### " + w.access, "**" + w.offer.join(" ") + "**", w.prepay,
+    w.offerBody, "#### " + w.refundTitle, w.late, w.trial, w.extra, "#### " + w.faqTitle,
+    ...Object.values(w.faq).map(([question,answer]) => "**" + question + "**\n\n" + answer),
+    "#### " + w.formTitle,w.formBody,
     "- " + w.name + " — " + w.nameHint + "\n- " + w.contact + " — " + w.contactHint,
     w.send + " · " + w.sending, w.noCharge, "#### " + w.done, w.confirm, w.payment, w.again,
     "#### " + w.privacy, w.privacyBody, "#### " + w.contacts,

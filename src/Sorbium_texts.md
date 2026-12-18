@@ -8,105 +8,145 @@
 
 ## Русский
 
-Sorbium — студия для создания фото и видео с ИИ
+Sorbium — подготовка кадров для ИИ-видео
 
 Поддерживаем Украину · Продукт недоступен гражданам РФ
 
-Демо  /  Проверка кадра  /  Студия  /  Ранний доступ  /  Записаться
+Демо  /  Проверка кадра  /  Студия  /  Ранний доступ  /  Уведомить меня
 
-### От брифа до готового ролика
+### Какой кадр стоит оживить?
 
-Sorbium собирает промпты, помогает выбрать кадры и превратить раскадровку в видео.
+Посмотри, как Sorbium превращает бриф клиента в промпты для каждого плана. Сравни варианты и проверь, что останется в кадре, прежде чем тратить кредиты на видео.
 
-Демо приложения · Прототип · Смотреть демо
+ИИ-видео для клиентов · Прототип · Смотреть демо · 46 секунд
 
 #### Субтитры
 
-- 0.0 — В Sorbium всё начинается с идеи или задания клиента.
-- 3.1 — Выбери проект или создай новый. Здесь мы снимаем рекламу льняной рубашки.
-- 7.3 — Добавь бриф и фото изделия. Студия выделит, что важно сохранить в кадре.
-- 11.9 — Свет, ракурс и детали изделия уже в промпте.
-- 15.1 — Проверь модель и параметры перед запуском генерации.
-- 18.8 — Сравни варианты с оригиналом, пока не потратил кредиты на видео.
-- 22.8 — Сохрани выбранный кадр вместе с промптом и настройками.
-- 26.0 — Теперь из той же идеи соберём короткий ролик.
-- 29.9 — Укажи длительность, формат и что нужно показать зрителю.
-- 33.1 — На раскадровке видно, в каком порядке идут планы и сколько длится каждый.
-- 37.0 — Для каждого плана задай движение камеры и выбери ключевой кадр.
-- 41.8 — Запусти дубль. Его цена видна ещё до нажатия кнопки.
+- 0.0 — Какой кадр стоит оживить?
+- 3.1 — Сделаем короткую рекламу льняной рубашки.
+- 7.3 — Добавь бриф и фото рубашки. Что важно сохранить?
+- 11.9 — В промпте уже есть ткань, свет и ракурс.
+- 15.1 — Проверь модель и настройки перед запуском.
+- 18.8 — Четыре кадра. Где воротник как на фото?
+- 22.8 — Сохрани кадр с промптом и настройками.
+- 26.0 — Теперь покажем рубашку в движении.
+- 29.9 — Выбери формат и длительность ролика.
+- 33.1 — Проверь порядок и длительность планов.
+- 37.0 — Для каждого плана выбери ключевой кадр и движение камеры.
+- 41.8 — Проверь цену. Ты решаешь, когда запускать дубль.
 
 ### Проверка кадра
 
-**Что попадёт в готовый ролик?**
+**Куда пропал закат?**
 
-Клиент просит показать закат и льняную рубашку в Reels. Посмотри, что произойдёт с этой сценой после обрезки и наезда камеры.
+Клиент попросил показать в Reels льняную рубашку и заходящее солнце. Переключись на вертикальный формат, а затем приблизь камеру.
 
-- **Оригинал** — В широком кадре видны и солнце, и героиня. Оба элемента важны для брифа.
-- **Кроп 9:16** — В вертикальном кадре осталось лицо, а солнце исчезло. Для Reels стоит сразу поставить героиню ближе к закату.
-- **Наезд** — При наезде камера срезает макушку. Чтобы сохранить весь силуэт, нужен запас сверху.
+- **Оригинал** — В кадре и рубашка, и солнце. Пока всё по брифу.
+- **Кроп 9:16** — Рубашка осталась, солнце исчезло. Попробуй расположить солнце чуть выше плеча героини.
+- **Наезд камеры** — Верхняя граница кадра срезает макушку. Оставь в исходном кадре больше места над головой.
 
 Пример для Reels · Коллекция из льна
 
-Sorbium поможет заметить риск до платной генерации видео. Решение остаётся за тобой.
+Решение за тобой. Можно поправить композицию сейчас или выбрать для видео другой кадр.
 
-### Внутри Sorbium
+Пять секунд видео могут стоить 80 кредитов. Проверь кадрирование, прежде чем их потратить.
 
-**Один проект от идеи до сдачи**
+### Внутри Sorbium · Прототип
+
+**Из чего складывается кадр**
 
 #### Бриф и промпт
 
-Опиши задумку своими словами или вставь задание клиента. Студия уточнит, что должно быть в кадре, и соберёт промпт со светом, ракурсом и движением камеры.
+Посмотри, что попросил клиент и что предлагает ИИ. Рубашку и закат оставляем. Свет и ракурс выбираешь ты.
 
 #### Сравнение кадров
 
-Сравни варианты с брифом и референсом. Отметь лучшие кадры, чтобы вернуться к ним вместе с промптами и настройками модели.
+Сверь воротник, цвет и фактуру с фотографией рубашки. Сохрани выбранный кадр вместе с промптом и настройками.
 
-#### Видео
+#### Раскадровка и видео
 
-Разложи ролик на планы, выбери ключевые кадры и запусти дубли через свой аккаунт Higgsfield. Выбранные дубли собери в порядке раскадровки.
+Сначала общий план, затем фактура ткани и крупный план манжеты. Выбери для каждого плана ключевой кадр, длительность и движение камеры.
 
 #### Персонажи
 
-Сохрани черты лица, одежду и опорные ракурсы в карточке персонажа. Используй её в новых сценах, чтобы героя можно было узнать.
+Сохрани фотографии, черты лица и одежду героини. В следующей сцене они будут под рукой.
 
-#### Бюро и гайд
+#### Учебные брифы
 
-Начни с учебного брифа в Бюро или добавь заказ клиента. Встроенные уроки помогут пройти первый проект шаг за шагом.
+Попробуй себя на учебном заказе. Короткие уроки помогут составить первый промпт, выбрать кадр и сгенерировать видео.
 
 #### Расходы
 
-Перед запуском видна цена попытки. В журнале остаются расходы на каждый кадр и дубль, включая те, что не вошли в монтаж.
+Узнай цену дубля до запуска. Посмотри, сколько ушло на весь проект, включая неудачные попытки.
+
+В разработке · Claude MCP и история Higgsfield · Бонусы для авторов
 
 ### Ранний доступ
 
-**Первые три месяца бесплатно**
+**$11 за ранний доступ**
 
-$11 · разовая предоплата
+Разовая предоплата · Три месяца пользования Sorbium в подарок
 
-Sorbium ещё в разработке. Предоплата закрепит за тобой ранний доступ. С момента открытия доступа три месяца подписки в подарок. Дальше подписка по желанию, без автосписаний.
+Три месяца начнутся, когда ты сможешь пользоваться Sorbium. Дальше подписка по желанию, без автосписаний.
 
-В бете для компьютера понадобятся свой аккаунт Higgsfield и API-ключ Anthropic. Генерации и запросы к ИИ оплачиваются отдельно.
+#### Возврат 100% предоплаты
 
-#### Оставь заявку
+Если к концу 31 января 2027 года по Киеву нет полного доступа к MVP, вернём деньги без заявки.
 
-Сообщим, когда откроется предоплата.
+После пробы не подошло? Запроси возврат в течение 14 дней с момента получения доступа.
+
+Для беты нужны ключ Claude API и аккаунт Higgsfield. Для прямого доступа к API Higgsfield нужен свой ключ. Оба сервиса оплачиваются отдельно.
+
+#### Sorbium · Вопросы и ответы
+
+**У меня уже есть Higgsfield. Зачем мне Sorbium?**
+
+Higgsfield генерирует изображения и видео. Sorbium помогает превратить бриф в промпты для каждого плана, сверить результат с референсом и решить, какой кадр оживить.
+
+**Какие ключи нужны и за что я плачу отдельно?**
+
+Для Claude нужен свой ключ Anthropic API. Запросы к API оплачиваются отдельно от подписки на чат Claude. Для Higgsfield через MCP достаточно войти в аккаунт и разрешить подключение. Генерации расходуют кредиты даже при безлимите на сайте. Свой ключ Higgsfield API и отдельный баланс нужны только при прямой работе с этим API. Расходы сторонних сервисов оплачиваются и в подарочные три месяца. Не вводи ключи в форму заявки.
+
+**Как будут работать MCP-коннекторы?**
+
+Мы разрабатываем коннектор Sorbium для Claude. Отдельно подключишь свой аккаунт Higgsfield через MCP, и в личном профиле Sorbium появится доступная через коннектор история твоих генераций. Для каждой работы покажем промпт, параметры и результат, если Higgsfield их передаёт. Синхронизация не включает участие в программе отзывов.
+
+**Как получить бонусы за помощь?**
+
+Планируем дарить наборы промптов и шаблоны раскадровок за отобранные примеры. Можно будет поделиться отзывом о генерации или отдельно прислать свой авторский промпт и пояснить, что сработало. Команда изучит эти примеры и улучшит подсказки и шаблоны. Каждый набор можно получить один раз на аккаунт. Программа ещё не запущена.
+
+**Чем можно поделиться?**
+
+Ты сам выберешь каждый пример и отдельно разрешишь его использование. Подойдут только собственные материалы, на которые у тебя есть права. Исключи личные данные, заказы клиентов и результаты сторонних генераторов. Мы не будем обучать модели на синхронизированных генерациях. Согласие можно отозвать без потери доступа и полученных бонусов. Форма уведомлений не собирает творческие материалы.
+
+**Что будет через три месяца?**
+
+Цена подписки пока не определена. Решишь, когда увидишь цену. Предоплата $11 покрывает ранний доступ и в счёт подписки не засчитывается.
+
+**Если попробую и мне не подойдёт?**
+
+Можно запросить полный возврат платы за ранний доступ в течение 14 дней с момента, когда ты сможешь пользоваться Sorbium.
+
+#### Узнать о начале предзаказа
+
+Sorbium в разработке. Оставь контакт, и мы сообщим, когда откроется предоплата.
 
 - Имя — Как тебя зовут?
-- Email или Telegram — name@example.com или @username
+- Email или Telegram — Email или @username
 
-Оставить заявку · Отправляем…
+Уведомить меня · Отправляем…
 
-Сейчас ничего платить не нужно.
+Сейчас без оплаты. Место в очереди — после предоплаты.
 
-#### Заявка принята
+#### Заявка получена
 
-Сообщим, когда станет доступна предоплата $11. До оплаты место в листе ожидания не подтверждено.
+Напишем, когда откроется предзаказ.
 
 Оплата через WayForPay пока закрыта
 
 Оставить другую заявку
 
-#### Как мы используем данные
+#### Как мы используем твои данные
 
 ФОП Саченко Юрій Валерійович и Hughlings OÜ используют твоё имя, контакт, язык и время заявки, чтобы сообщить об открытии предоплаты за Sorbium. Чтобы изменить или удалить данные, напиши нам.
 
@@ -121,7 +161,7 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 Продавец в Украине · ІПН/ЄДРПОУ · МФО · ЕГРПОУ банка · Скопировать IBAN
 
-Документы Sorbium · Публичная оферта · Оплата и возврат · Политика конфиденциальности · Читать политику конфиденциальности · Открыть отдельно · Редакция от 17 декабря 2026 г. · Вернуться на сайт
+Документы Sorbium · Публичная оферта · Оплата и возврат · Политика конфиденциальности · Читать политику конфиденциальности · Открыть отдельно · Редакция от 18 декабря 2026 г. · Вернуться на сайт
 
 #### Сообщения об ошибках
 
@@ -136,7 +176,7 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 ФОП Саченко Юрій Валерійович и Hughlings OÜ вместе обрабатывают заявки. Через Cloudflare в наш рабочий чат Telegram поступят твоё имя, контакт, язык и время заявки. Они нужны, чтобы сообщить об открытии предоплаты. Чтобы изменить данные или отозвать согласие, напиши нам.
 
-Не удалось подтвердить доставку. Повтори попытку или напиши нам на почту.
+Не удалось подтвердить отправку. Данные остались в форме. Проверь соединение и попробуй ещё раз или напиши нам.
 
 Слишком много попыток. Подожди минуту или напиши нам на почту.
 
@@ -166,105 +206,145 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 ## Українська
 
-Sorbium — студія для створення фото й відео зі ШІ
+Sorbium — підготовка кадрів для відео зі ШІ
 
 Підтримуємо Україну · Продукт недоступний громадянам РФ
 
-Демо  /  Перевірка кадру  /  Студія  /  Ранній доступ  /  Записатися
+Демо  /  Перевірка кадру  /  Студія  /  Ранній доступ  /  Сповістити мене
 
-### Від брифу до готового ролика
+### Який кадр варто оживити?
 
-Sorbium складає промпти, допомагає вибрати кадри й перетворити розкадрування на відео.
+Подивись, як Sorbium перетворює бриф клієнта на промпти для кожного плану. Порівняй варіанти й перевір, що залишиться в кадрі, перш ніж витрачати кредити на відео.
 
-Демо застосунку · Прототип · Дивитися демо
+Відео зі ШІ для клієнтів · Прототип · Переглянути демо · 46 секунд
 
 #### Субтитри
 
-- 0.0 — У Sorbium усе починається з ідеї або завдання клієнта.
-- 3.1 — Вибери проєкт або створи новий. Тут ми знімаємо рекламу лляної сорочки.
-- 7.3 — Додай бриф і фото виробу. Студія визначить, що важливо зберегти в кадрі.
-- 11.9 — Світло, ракурс і деталі виробу вже в промпті.
-- 15.1 — Перевір модель і параметри перед запуском генерації.
-- 18.8 — Порівняй варіанти з оригіналом, перш ніж витрачати кредити на відео.
-- 22.8 — Збережи вибраний кадр разом із промптом і налаштуваннями.
-- 26.0 — Тепер із цієї ж ідеї створимо короткий ролик.
-- 29.9 — Вкажи тривалість, формат і що має побачити глядач.
-- 33.1 — Розкадрування показує послідовність планів і тривалість кожного.
-- 37.0 — Для кожного плану задай рух камери та вибери ключовий кадр.
-- 41.8 — Запусти дубль. Його ціну видно ще до натискання кнопки.
+- 0.0 — Який кадр варто оживити?
+- 3.1 — Створімо коротку рекламу лляної сорочки.
+- 7.3 — Додай бриф і фото сорочки. Що важливо зберегти?
+- 11.9 — У промпті вже є тканина, світло й ракурс.
+- 15.1 — Перевір модель і налаштування перед запуском.
+- 18.8 — Чотири кадри. Де комір такий, як на фото?
+- 22.8 — Збережи кадр із промптом і налаштуваннями.
+- 26.0 — Тепер покажемо сорочку в русі.
+- 29.9 — Вибери формат і тривалість ролика.
+- 33.1 — Перевір послідовність і тривалість планів.
+- 37.0 — Для кожного плану вибери ключовий кадр і рух камери.
+- 41.8 — Перевір ціну. Ти вирішуєш, коли запускати дубль.
 
 ### Перевірка кадру
 
-**Що потрапить у готовий ролик?**
+**Куди зникло сонце?**
 
-Клієнт просить показати захід сонця й лляну сорочку в Reels. Поглянь, як зміниться сцена після обрізання та наїзду камери.
+Клієнт попросив показати в Reels лляну сорочку й призахідне сонце. Перемкнися на вертикальний формат, а потім наблизь камеру.
 
-- **Оригінал** — У широкому кадрі видно і сонце, і героїню. Обидва елементи важливі за брифом.
-- **Кроп 9:16** — У вертикальному кадрі лишилося обличчя, а сонце зникло. Для Reels варто відразу поставити героїню ближче до сонця.
-- **Наїзд** — Під час наїзду камера зрізає маківку. Щоб зберегти силует, залиш більше простору згори.
+- **Оригінал** — У кадрі й сорочка, і сонце. Поки що все за брифом.
+- **Кадрування 9:16** — Сорочка залишилася, а сонце зникло. Спробуй розташувати сонце трохи вище плеча героїні.
+- **Наїзд камери** — Маківка виходить за межі кадру. Залиш у початковому кадрі більше місця над головою.
 
 Приклад для Reels · Колекція з льону
 
-Sorbium допоможе помітити ризик до платної генерації відео. Рішення за тобою.
+Вибір за тобою. Можеш змінити композицію зараз або вибрати для відео інший кадр.
 
-### У студії Sorbium
+П’ять секунд відео можуть коштувати 80 кредитів. Перевір кадрування, перш ніж їх витратити.
 
-**Один проєкт від ідеї до здачі**
+### Усередині Sorbium · Прототип
+
+**З чого складається кадр**
 
 #### Бриф і промпт
 
-Опиши задум своїми словами або встав завдання клієнта. Студія уточнить, що має бути в кадрі, і складе промпт з урахуванням світла, ракурсу й руху камери.
+Подивись, що попросив клієнт і що пропонує ШІ. Сорочку й захід сонця залишаємо. Світло та ракурс обираєш ти.
 
 #### Порівняння кадрів
 
-Зістав варіанти з брифом і референсом. Познач найкращі кадри, щоб повернутися до них разом із промптами й налаштуваннями моделі.
+Звір комір, колір і фактуру з фото сорочки. Збережи вибраний кадр разом із промптом і налаштуваннями.
 
-#### Відео
+#### Розкадрування й відео
 
-Розклади ролик на плани, вибери ключові кадри й запусти дублі через власний акаунт Higgsfield. Збери вибрані дублі за розкадруванням.
+Спершу загальний план, далі фактура тканини й великий план манжети. Для кожного плану вибери ключовий кадр, тривалість і рух камери.
 
 #### Персонажі
 
-Збережи риси обличчя, одяг і опорні ракурси в картці персонажа. Використовуй її в нових сценах, щоб героя можна було впізнати.
+Збережи фотографії, риси обличчя та одяг героїні. У наступній сцені вони будуть під рукою.
 
-#### Бюро й гайд
+#### Навчальні брифи
 
-Почни з навчального брифу в Бюро або додай замовлення клієнта. Вбудовані уроки допоможуть пройти перший проєкт крок за кроком.
+Спробуй виконати навчальне замовлення. Короткі уроки допоможуть скласти перший промпт, вибрати кадр і створити відеодубль.
 
 #### Витрати
 
-Ще до запуску видно ціну спроби. У журналі зберігаються витрати на кожен кадр і дубль, навіть на ті, що не ввійшли до монтажу.
+Перевір вартість дубля до запуску. Подивись, скільки коштував увесь проєкт разом із невдалими спробами.
+
+У розробці · Claude MCP та історія Higgsfield · Бонуси для авторів
 
 ### Ранній доступ
 
-**Перші три місяці безкоштовно**
+**$11 за ранній доступ**
 
-$11 · одноразова передоплата
+Разова передоплата · Три місяці в Sorbium у подарунок
 
-Sorbium ще в розробці. Передоплата закріпить за тобою ранній доступ. З моменту відкриття доступу три місяці підписки в подарунок. Далі підписка за бажанням, без автоматичних списань.
+Три місяці почнуться, коли ти отримаєш доступ. Далі підписка за бажанням, без автоматичних списань.
 
-Для бета-версії на комп’ютері знадобляться власний акаунт Higgsfield та API-ключ Anthropic. Генерації й запити до ШІ оплачуються окремо.
+#### Повернення 100% передоплати
 
-#### Залиш заявку
+Якщо до кінця 31 січня 2027 року за Києвом немає повного доступу до MVP, повернемо кошти без заяви.
 
-Сповістимо, коли можна буде внести передоплату.
+Sorbium не підійшов? Попроси повернути кошти протягом 14 днів з моменту надання доступу.
+
+Для бети потрібні ключ Claude API й акаунт Higgsfield. Для прямого доступу до API Higgsfield потрібен свій ключ. Обидва сервіси оплачуються окремо.
+
+#### Sorbium · Запитання й відповіді
+
+**У мене вже є Higgsfield. Навіщо мені Sorbium?**
+
+Higgsfield генерує зображення й відео. Sorbium допомагає перетворити бриф на промпти для кожного плану, звірити результат із референсом і вирішити, який кадр оживити.
+
+**Які ключі потрібні та що оплачується окремо?**
+
+Для Claude потрібен власний ключ Anthropic API. Запити до API оплачуються окремо від підписки на чат Claude. Щоб під’єднати Higgsfield через MCP, увійди в обліковий запис і надай дозвіл. Генерації витрачають кредити навіть за наявності безліміту на сайті. Власний ключ Higgsfield API та окремий баланс потрібні лише для прямої роботи з цим API. Сторонні послуги оплачуються й протягом трьох подарункових місяців. Не вводь ключі у форму заявки.
+
+**Як працюватимуть MCP-конектори?**
+
+Ми розробляємо конектор Sorbium для Claude. Окремо ти зможеш під’єднати Higgsfield через MCP, і в особистому профілі Sorbium з’явиться доступна через конектор історія твоїх генерацій. Для кожної роботи покажемо промпт, параметри й результат, якщо Higgsfield їх надає. Синхронізація не означає участі в програмі відгуків.
+
+**Як отримати бонуси за допомогу?**
+
+Плануємо дарувати набори промптів і шаблони розкадрувань за відібрані приклади. Ти зможеш поділитися відгуком про генерацію або окремо надіслати власний промпт і пояснити, що спрацювало. Команда вивчить ці приклади й поліпшить підказки та шаблони. Кожен набір можна отримати один раз на обліковий запис. Програма ще не запущена.
+
+**Чим можна поділитися?**
+
+Ти сам обереш кожен приклад і окремо дозволиш його використання. Підійдуть лише власні матеріали, на які маєш права. Не додавай персональних даних, замовлень клієнтів і результатів сторонніх генераторів. Ми не навчатимемо моделі на синхронізованих генераціях. Згоду можна відкликати без втрати доступу й отриманих бонусів. Форма сповіщень не збирає творчих матеріалів.
+
+**Що буде за три місяці?**
+
+Ціну підписки ще не визначено. Коли дізнаєшся ціну, вирішиш, чи купувати підписку. Передоплата $11 покриває ранній доступ і не зараховується в оплату підписки.
+
+**А якщо спробую і мені не підійде?**
+
+Можеш подати запит на повне повернення плати за ранній доступ протягом 14 днів із моменту, коли отримаєш змогу користуватися Sorbium.
+
+#### Дізнатися про старт передзамовлень
+
+Sorbium у розробці. Залиш контакт, і ми повідомимо, коли відкриється передоплата.
 
 - Ім’я — Як тебе звати?
-- Email або Telegram — name@example.com або @username
+- Email або Telegram — Email або @username
 
-Залишити заявку · Надсилаємо…
+Сповістити мене · Надсилаємо…
 
-Зараз нічого платити не потрібно.
+Зараз без оплати. Місце в черзі — після передоплати.
 
-#### Заявку прийнято
+#### Заявку отримано
 
-Сповістимо, коли можна буде внести передоплату $11. До оплати місце в списку очікування не підтверджено.
+Напишемо, коли відкриються передзамовлення.
 
 Оплата через WayForPay поки недоступна
 
 Залишити ще одну заявку
 
-#### Як ми використовуємо дані
+#### Як ми використовуємо твої дані
 
 ФОП Саченко Юрій Валерійович і Hughlings OÜ використовують твоє ім’я, контакт, мову й час заявки, щоб сповістити про початок прийому передоплат за Sorbium. Щоб змінити або видалити дані, напиши нам.
 
@@ -279,7 +359,7 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 Продавець в Україні · ІПН/ЄДРПОУ · МФО · ЄДРПОУ банку · Скопіювати IBAN
 
-Документи Sorbium · Публічна оферта · Оплата й повернення · Політика конфіденційності · Читати політику конфіденційності · Відкрити окремо · Редакція від 17 грудня 2026 р. · Повернутися на сайт
+Документи Sorbium · Публічна оферта · Оплата й повернення · Політика конфіденційності · Читати політику конфіденційності · Відкрити окремо · Редакція від 18 грудня 2026 р. · Повернутися на сайт
 
 #### Сообщения об ошибках
 
@@ -294,7 +374,7 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 ФОП Саченко Юрій Валерійович і Hughlings OÜ спільно обробляють заявки. Через Cloudflare до нашого робочого чату в Telegram надійдуть твоє ім’я, контакт, мова й час заявки. Ці дані потрібні, щоб повідомити про початок прийому передоплат. Щоб змінити дані або відкликати згоду, напиши нам.
 
-Не вдалося підтвердити доставку. Спробуй ще раз або напиши нам на пошту.
+Не вдалося підтвердити надсилання. Дані залишилися у формі. Перевір з’єднання та спробуй ще раз або напиши нам.
 
 Забагато спроб. Зачекай хвилину або напиши нам на пошту.
 
@@ -324,99 +404,139 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 ## English
 
-Sorbium — a studio for AI images and video
+Sorbium — Plan your shots for AI video
 
 We support Ukraine · This product is unavailable to Russian citizens
 
-Demo  /  Frame check  /  Studio  /  Early access  /  Get early access
+Demo  /  Frame check  /  Studio  /  Early access  /  Notify me
 
-### From brief to final cut
+### Which frame is worth animating?
 
-Sorbium writes prompts from your brief, helps you pick the right frames and turns your storyboard into a video.
+See how Sorbium turns a client brief into prompts for each shot. Compare the results and check the crop before you spend credits on video.
 
-Product demo · Prototype · Play demo
+AI video for client work · Prototype · Watch the 46-second demo
 
 #### Captions
 
-- 0.0 — Start with an idea or a client brief.
-- 3.1 — Choose a project or start one. We’re making an ad for a linen shirt.
-- 7.3 — Add your brief and product photo. The studio identifies details to keep.
-- 11.9 — Lighting, camera angle and product details go straight into the prompt.
-- 15.1 — Review the model and settings before you generate.
-- 18.8 — Compare the results to the reference before spending credits on video.
-- 22.8 — Keep the selected frame with its prompt and settings.
-- 26.0 — Now turn the same idea into a short video.
-- 29.9 — Set the duration, format and what the viewer needs to see.
-- 33.1 — The storyboard shows the order and length of the shots.
-- 37.0 — Choose the camera move and a keyframe for each shot.
-- 41.8 — Generate a take. You can see its cost before you click.
+- 0.0 — Which frame is worth animating?
+- 3.1 — Let’s make a short ad for a linen shirt.
+- 7.3 — Add the brief and a photo of the shirt. What needs to stay the same?
+- 11.9 — The prompt includes the fabric, light and angle.
+- 15.1 — Check the model and settings before you start.
+- 18.8 — Four frames. Which collar matches the original?
+- 22.8 — Save the frame with its prompt and settings.
+- 26.0 — Now plan how the shirt will look in motion.
+- 29.9 — Choose the format and length of the ad.
+- 33.1 — Check the shot order and timing.
+- 37.0 — Pick a keyframe and a camera move for each shot.
+- 41.8 — Check the cost. You decide when to generate the take.
 
 ### Frame check
 
-**What makes it into the final cut?**
+**Where did the sunset go?**
 
-Your client wants a Reel with a linen shirt and the setting sun. See what happens to this shot when you crop it and move the camera closer.
+The client asked for a Reel featuring a linen shirt and the setting sun. Try the vertical crop, then move the camera closer.
 
-- **Original** — The wide shot includes both the sun and the model. The brief calls for both.
-- **9:16 crop** — The vertical crop keeps her face but loses the sun. For Reels, frame the model closer to the sun from the start.
-- **Push-in** — The push-in cuts off the top of her head. Leave more headroom to keep her silhouette intact.
+- **Original** — The shirt and the sun are both in the shot. So far, it fits the brief.
+- **9:16 crop** — The shirt stays in view. The sun disappears. Try placing the sun just above the model’s shoulder.
+- **Push-in** — The top of her head slips out of frame. Leave more room above her head in the starting shot.
 
 Reels example · Linen collection
 
-Sorbium helps spot risks before you pay for video generation. You make the call.
+Your call. Adjust the composition now or choose a different frame for the video.
 
-### Inside Sorbium
+Five seconds of video can cost 80 credits. Check the crop before you spend them.
 
-**One project from idea to delivery**
+### Inside Sorbium · Prototype
+
+**What goes into a shot?**
 
 #### Brief and prompt
 
-Describe your idea or paste a client brief. The studio asks what needs to appear in the shot and drafts a prompt with lighting, angle and camera movement.
+See what the client asked for and what the AI suggests. Keep the linen shirt and sunset. Choose the camera angle and lighting.
 
 #### Frame comparison
 
-Check each option against the brief and reference. Save your best frames along with the prompts and model settings that produced them.
+Check the collar, fabric and colour against the product photo. Save your pick with its prompt and settings.
 
-#### Video
+#### Storyboard and video
 
-Break the story into shots, pick keyframes and generate takes with your own Higgsfield account. Assemble your picks in storyboard order.
+Start wide, move in on the fabric, end on the cuff. Choose the keyframe, timing and camera move for each shot.
 
 #### Characters
 
-Save facial features, wardrobe and reference angles in a character profile. Reuse it to keep your character recognizable from scene to scene.
+Save reference photos, facial features and wardrobe so you can use them again in the next scene.
 
-#### Bureau and guide
+#### Practice briefs
 
-Start with a practice brief in the Bureau or bring a client project. Short lessons walk you through your first production.
+Try a sample assignment. Short lessons guide you through your first prompt, frame selection and video take.
 
 #### Costs
 
-See the price before each run. The log tracks the cost of each frame and take, including those that never make the final cut.
+Check the price of the next take before you run it. See what the project has cost so far, including discarded takes.
+
+In development · Claude MCP & Higgsfield history · Creator bonuses
 
 ### Early access
 
-**Your first three months free**
+**$11 for early access**
 
-$11 · one-time prepayment
+One-time prepayment · Three complimentary months of Sorbium
 
-Sorbium is in development. Prepay for early access and get three months free from the day you can use it. After that, you choose whether to subscribe. No automatic charges.
+Your three months start when you can use Sorbium. After that, you choose whether to subscribe. No automatic charges.
 
-The desktop beta requires your own Higgsfield account and Anthropic API key. Generation credits and AI usage are billed separately.
+#### 100% refund of your prepayment
 
-#### Request early access
+No full access to the working MVP by 31 January 2027 (Kyiv time)? We’ll refund you without a request.
 
-We’ll let you know when prepayment opens.
+Tried it and changed your mind? Request a refund within 14 days of getting access.
+
+The desktop beta requires your own Claude API key and Higgsfield account. Direct use of the Higgsfield API requires its own key. Both services cost extra.
+
+#### Sorbium · Questions & answers
+
+**I already use Higgsfield. Why use Sorbium?**
+
+Higgsfield generates the images and video. Sorbium helps you turn a brief into shot prompts, compare the results with the reference and decide which frame to animate.
+
+**What do I need to connect?**
+
+For Claude, use your own Anthropic API key. API use is billed separately from Claude chat plans. Connect your Higgsfield account via MCP by signing in and authorising access. This uses plan credits, even for models with unlimited use on the website. Only the direct Higgsfield API requires its own API key and separate prepaid balance. Third-party charges apply during the three free months too. Never put keys in this form.
+
+**What will the MCP connectors do?**
+
+We’re developing a Sorbium connector for Claude. Separately, once you connect Higgsfield via MCP, your private Sorbium profile will show the generation history available from your account, including prompts, settings and results where available. Connecting an account won’t enrol you in the feedback programme.
+
+**How can I earn creator bonuses?**
+
+We’re planning bonus prompt packs and storyboard templates for selected contributions. You’ll be able to share feedback about a generation or submit your own original prompt and notes for review. We’ll use these to improve our guides and prompt templates. Each pack can be earned once per account. The programme hasn’t opened yet.
+
+**What can I share?**
+
+You’ll choose each item and give permission separately. Only share original material you have the right to license. Leave out personal data, client work and third-party outputs. We won’t train models on synced generations. Participation is optional and you can withdraw consent without losing access or earned bonuses. The notification form collects no creative work.
+
+**What happens after three months?**
+
+The subscription price hasn’t been set. You can decide when you see the price. The $11 prepayment covers early access and won’t be credited towards a subscription.
+
+**Can I get a refund after trying it?**
+
+Yes. If Sorbium isn’t useful to you, request a full refund of the early access payment within 14 days of getting usable access.
+
+#### Get notified when preorders open
+
+Sorbium is in development. Leave your email or Telegram handle and we’ll let you know when you can prepay.
 
 - Name — Your name
-- Email or Telegram — name@example.com or @username
+- Email or Telegram — Email or @username
 
 Notify me · Sending…
 
-No payment is due today.
+No charge today. Prepayment reserves your spot.
 
 #### Request received
 
-We’ll let you know when you can prepay $11. Your waitlist spot is confirmed only after payment.
+We’ll contact you when preorders open.
 
 WayForPay payments are not open yet
 
@@ -437,7 +557,7 @@ Padriku tee 12/3-4, 11912 Tallinn, Estonia
 
 Seller in Ukraine · Tax ID (ІПН/ЄДРПОУ) · MFO · Bank EDRPOU · Copy IBAN
 
-Sorbium documents · Public Offer · Payments & Refunds · Privacy Policy · Read the full Privacy Policy · Open as a page · Updated 17 December 2026 · Back to the website
+Sorbium documents · Public Offer · Payments & Refunds · Privacy Policy · Read the full Privacy Policy · Open as a page · Updated 18 December 2026 · Back to the website
 
 #### Сообщения об ошибках
 
@@ -452,7 +572,7 @@ Sorbium documents · Public Offer · Payments & Refunds · Privacy Policy · Rea
 
 Ukrainian sole proprietor Yurii Sachenko and Hughlings OÜ handle requests together. Cloudflare forwards your name, contact, language and request time to our Telegram work chat so we can tell you when prepayments open. Email us to correct or delete your data or withdraw consent.
 
-We couldn’t confirm delivery. Try again or email us.
+We couldn’t confirm delivery. Your details are still in the form. Check your connection and try again, or email us.
 
 Too many attempts. Please wait a minute or email us.
 

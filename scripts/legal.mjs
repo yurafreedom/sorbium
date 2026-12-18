@@ -22,7 +22,8 @@ function article(raw, key, lang, w, b) {
   const body = blocks.map(block => {
     if (block.startsWith("## ")) {
       section++;
-      return '<h2><span>' + String(section).padStart(2,"0") + '</span>' + escape(block.slice(3)) + '</h2>';
+      const anchor = key === "payments" && section === 4 ? ' id="refunds"' : '';
+      return '<h2' + anchor + '><span>' + String(section).padStart(2,"0") + '</span>' + escape(block.slice(3)) + '</h2>';
     }
     assert.ok(!block.startsWith("#") && !block.includes("\n"), "Each paragraph needs a blank line separator");
     return '<p>' + paragraph(block) + '</p>';
@@ -37,7 +38,7 @@ function article(raw, key, lang, w, b) {
   const related = ids.filter(id => id !== key).map(id =>
     '<a href="' + root + lang + '/' + id + '.html" data-related="' + id + '">' + escape(w[id+"Link"]) + '</a>').join("\n");
   return '<article lang="' + lang + '" class="document">\n' +
-    '<p class="doc-date"><time datetime="2026-12-17">' + escape(w.editionDate) + '</time></p>\n' +
+    '<p class="doc-date"><time datetime="2026-12-18">' + escape(w.editionDate) + '</time></p>\n' +
     '<h1>' + title + '</h1>\n<p class="doc-intro">' + intro + '</p>\n' + body + '\n' + details +
     '\n<div class="doc-links" role="navigation" aria-label="' + escape(w.documents) + '">' + related + '</div>\n</article>';
 }

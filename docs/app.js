@@ -15,6 +15,7 @@
   const viewer = one("#viewer");
   const preview = one(".viewport");
   const policy = one("#policy");
+  const faq = one("#faq");
   const reader = one("#reader");
   const pane = one(".doc-scroll");
   const form = one("#request");
@@ -56,7 +57,7 @@
     });
     all("[data-link]").forEach(el => { el.href = translateKey(el.dataset.link); });
     one("#portfolio").href = words.portfolio;
-    all("[data-doc]").forEach(link => { link.href = documentURL(lang, link.dataset.doc); });
+    all("[data-doc]").forEach(link => { link.href = documentURL(lang, link.dataset.doc, link.dataset.section); });
     one("#locale").textContent = lang === "uk" ? "UA" : lang.toUpperCase();
     all("[data-lang]").forEach(el => el.setAttribute("aria-pressed", String(lang === el.dataset.lang)));
     one("#example img").alt = words.previewAlt;
@@ -240,39 +241,52 @@
   for (const control of all(".magnify,.viewport img")) {
     control.addEventListener("click", () => setZoom(!preview.classList.contains("zoomed")));
   }
-  function documentURL(lang, key) {
-    const base = root.dataset.standalone ? "https://sachenkolabs.tech/sorbium/" : "";
-    return base + lang + "/" + key + ".html";
+  for (const button of all("[data-faq]")) {
+    button.addEventListener("click", () => {
+      const selected = one("#faq-" + button.dataset.faq);
+      all("#faq details").forEach(item => { item.open = item === selected; });
+      faq.showModal();
+      one(".faq-body").scrollTop = selected.offsetTop;
+      selected.querySelector("summary").focus({preventScroll:true});
+    });
   }
-  function showDocument(key, lang) {
+  function documentURL(lang, key, section) {
+    const base = root.dataset.standalone ? "https://sachenkolabs.tech/sorbium/" : "";
+    return base + lang + "/" + key + ".html" + (section ? "#" + section : "");
+  }
+  function showDocument(key, lang, section = "") {
     const copy = window.AICopy[lang];
     const template = one("#text-" + lang + "-" + key);
     pane.replaceChildren(template.content.cloneNode(true));
     reader.lang = lang;
     reader.dataset.current = key;
+    reader.dataset.section = section;
     reader.setAttribute("aria-label", pane.querySelector("h1").textContent);
     reader.querySelector(".doc-languages").setAttribute("aria-label", copy.language);
     const close = reader.querySelector(".close");
     close.setAttribute("aria-label", copy.close);
     close.title = copy.close;
     all("[data-edition]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.edition === lang)));
-    one("#open-doc").href = documentURL(lang, key);
+    one("#open-doc").href = documentURL(lang, key, section);
+    if (faq.open) faq.close();
     one("#open-doc span").textContent = copy.openDoc;
     if (policy.open) policy.close();
     if (!reader.open) reader.showModal();
     pane.scrollTop = 0;
+    const target = section && pane.querySelector("#" + section);
+    if (target) pane.scrollTop = target.getBoundingClientRect().top - pane.getBoundingClientRect().top - 16;
     pane.focus({preventScroll:true});
   }
   for (const link of all("[data-doc]")) {
     link.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      showDocument(link.dataset.doc, root.lang);
+      showDocument(link.dataset.doc, root.lang, link.dataset.section);
     });
   }
   for (const button of all("[data-edition]")) {
     button.addEventListener("click", () => {
-      if (reader.lang !== button.dataset.edition) showDocument(reader.dataset.current, button.dataset.edition);
+      if (reader.lang !== button.dataset.edition) showDocument(reader.dataset.current, button.dataset.edition, reader.dataset.section);
     });
   }
   pane.addEventListener("click", event => {
@@ -282,7 +296,7 @@
     showDocument(link.dataset.related, reader.lang);
   });
   one("#privacy").addEventListener("click", () => policy.showModal());
-  for (const dialog of [policy, reader, viewer]) {
+  for (const dialog of [policy, reader, viewer, faq]) {
     dialog.querySelector(".close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", event => {
       if (event.target !== dialog) return;

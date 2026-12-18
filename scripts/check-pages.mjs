@@ -26,7 +26,7 @@ const files = new Set(['prompt','compare','video','character','guide','costs'].m
 for (const [,path] of html.matchAll(/(?: (?:href|src|poster)="|url\(")([^"]+)"/g)) {
   if (/^(#|https?:|mailto:|tel:)/.test(path)) continue;
   assert.ok(new URL(path,base).href.startsWith(base.href),path);
-  files.add(path.split('?')[0]);
+  files.add(path.split(/[?#]/)[0]);
 }
 for (const path of files) assert.ok(statSync('docs/' + path).size > 0, path);
 assert.ok(files.has('sorbium.png') && files.has('media/demo.mp4'));
@@ -40,11 +40,23 @@ vm.runInNewContext(read('content.js'),ctx);
 assert.deepEqual(Object.keys(ctx.window.AICopy),['ru','uk','en']);
 for (const copy of Object.values(ctx.window.AICopy)) {
   assert.ok(copy.title.startsWith('Sorbium') && copy.sub.includes('Sorbium'));
+  assert.ok(copy.refundTitle.includes("100%") && copy.trial.includes("14"));
+  assert.match(copy.late, /31 (January|января|січня) 2027/);
+  assert.ok(copy.costAmount.includes("80") && copy.play.includes("46"));
+  assert.ok(copy.extra.includes("Claude API") && copy.extra.includes("Higgsfield"));
+  assert.equal(copy.captions.length,12);
+  assert.ok(copy.captions.every(([at, line], i) => line && at < 46.13 && (!i || at > copy.captions[i-1][0])));
+  assert.equal(copy.tabs.length,6);
+  for (const [,id] of html.matchAll(/data-faq="([a-z]+)"/g))
+    assert.ok(html.includes('id="faq-' + id + '"') && copy.faq[id]?.length === 2);
   assert.ok(copy.mailSubject.includes('Sorbium') && copy.mailRequest && copy.mailPrivacy);
   assert.ok(copy.telegramPrivacy && copy.telegramError && copy.rateLimited);
   for (const [,key] of html.matchAll(/data-(?:t|label|hint|link)="([^"]+)"/g))
     assert.ok(key.split('.').reduce((obj,step)=>obj[step],copy),key);
 }
+assert.equal(ctx.window.AICopy.en.hero.join(""), "Which frame is worth animating?");
+assert.equal(ctx.window.AICopy.en.play,"Watch the 46-second demo");
+assert.ok(html.includes('href="en/payments.html#refunds"'));
 assert.doesNotMatch(html + read('content.js'),/AI Creator|mark\.svg|action="api\//i);
 console.log('OK – Sorbium, EN default, 3 languages, ' + (endpoint ? 'Telegram' : 'email fallback') + ', transparent logo and ' + files.size + ' relative assets');
 // Direct legal pages must have the same body as their localized reader.
@@ -59,7 +71,18 @@ for (const lang of languages) {
     assert.ok(page.includes('rel="canonical" href="' + base.href + pathname + '"'), pathname);
     const body = page.match(/<article [^>]+>[\s\S]*?<\/article>/)?.[0];
     assert.ok(body && html.includes('<template id="text-' + lang + '-' + key + '">' + body + '</template>'), pathname);
-    assert.equal((body.match(/<h2>/g) || []).length, 7, pathname);
+    assert.equal((body.match(/<h2(?: id="refunds")?>/g) || []).length, 7, pathname);
+    assert.ok(body.includes('datetime="2026-12-18"'), pathname);
+    if (key === "payments") {
+      assert.ok(body.includes('<h2 id="refunds"><span>04</span>'), pathname);
+      assert.match(body, /14 (February|февраля|лютого) 2027/);
+    }
+    if (key !== "privacy") {
+      assert.match(body, /31 (January|января|січня) 2027/);
+      assert.ok(body.includes("100%") && body.includes("MVP"), pathname);
+    } else {
+      assert.ok(body.includes("Higgsfield") && body.includes("MCP"), pathname);
+    }
     assert.ok(body.includes('href="tel:+380751235750"') && body.includes('mailto:' + ctx.window.AICopy[lang].email));
     for (const other of languages) assert.ok(page.includes('href="../' + other + '/' + key + '.html"'));
     for (const related of docKeys.filter(k => k !== key))
