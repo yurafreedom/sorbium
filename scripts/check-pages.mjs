@@ -30,7 +30,19 @@ new vm.Script(read("return.js"));
 assert.doesNotMatch(html + read('app.js') + read('content.js'),/BOT_TOKEN|ID_CHAT|WFP_SECRET|api\.telegram\.org/);
 assert.ok(html.includes('href="' + base.href + '"'));
 assert.ok(!existsSync('docs/CNAME') && existsSync('docs/.nojekyll'));
-assert.equal((html.match(/<section class="slide /g) || []).length, 4);
+const anchors = ["demo", "check", "scene", "studio", "access"];
+assert.equal((html.match(/<section class="slide /g) || []).length, anchors.length);
+assert.deepEqual([...html.matchAll(/<div class="anchor" id="(\w+)"><\/div>\s*<section class="slide /g)].map(m => m[1]), anchors);
+for (const [selector,attr] of [['id="nav"','t'], ['class="positions"','label']]) {
+  const nav = html.split("<nav " + selector)[1].split("</nav>")[0];
+  assert.deepEqual([...nav.matchAll(/<a href="#(\w+)" data-(t|label)="nav\.(\d+)"/g)].map(m => m.slice(1)),
+    anchors.map((id,index) => [id,attr,String(index)]));
+}
+assert.equal((html.match(/src="media\/dusk\.webp"/g) || []).length, 3);
+assert.match(html, /aria-controls="scene-viewer"/);
+assert.equal((html.match(/<dialog id="scene-viewer"/g) || []).length, 1);
+assert.equal((html.match(/data-scene-test=/g) || []).length, 3);
+assert.equal((html.match(/data-scene-take=/g) || []).length, 2);
 const files = new Set(['prompt','compare','video','character','guide','costs'].map(n => 'media/' + n + '.webp'));
 for (const [,path] of html.matchAll(/(?: (?:href|src|poster)="|url\(")([^"]+)"/g)) {
   if (/^(#|https?:|mailto:|tel:)/.test(path)) continue;
@@ -49,6 +61,13 @@ vm.runInNewContext(read('content.js'),ctx);
 assert.deepEqual(Object.keys(ctx.window.AICopy),['ru','uk','en']);
 for (const copy of Object.values(ctx.window.AICopy)) {
   assert.ok(copy.title.startsWith('Sorbium') && copy.sub.includes('Sorbium'));
+  assert.equal(copy.nav.length, anchors.length);
+  const {scene} = copy;
+  assert.equal(scene.tests.length, 3);
+  assert.equal(scene.prompts.length, scene.tests.length);
+  assert.ok(scene.prompts.every(pair => pair.length === 2 && pair.every(Boolean)));
+  assert.ok(scene.alts.length === 4 && scene.alts.every(Boolean));
+  assert.ok(scene.cost.includes("80") && scene.saved.includes("80") && scene.sub.includes("80"));
   assert.ok(copy.refundTitle.includes("100%") && copy.trial.includes("14"));
   assert.match(copy.late, /31 (January|января|січня) 2027/);
   assert.ok(copy.costAmount.includes("80") && copy.play.includes("46"));

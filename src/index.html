@@ -13,7 +13,7 @@
   <link rel="preload" href="fonts/jetbrains-mono.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <noscript><style>
-    .player .poster,.player .big-play,.player .controls,.player .film-label,.scroll,.menu,.locale,.positions,#privacy,#copy,#copy-iban,.modes,#enlarge span,.glass { display:none }
+    .player .poster,.player .big-play,.player .controls,.player .film-label,.scroll,.menu,.locale,.positions,#privacy,#copy,#copy-iban,.modes,#enlarge span,.glass,.scene .scene-controls,.scene #scene-swap { display:none }
     #movie { object-fit:contain }
     .tour,.offer { grid-template-columns:minmax(0,1fr) }
     .slide { position:relative }
@@ -60,8 +60,9 @@
       <nav id="nav" data-label="move">
         <a href="#demo" data-t="nav.0" aria-current="location">Демо</a>
         <a href="#check" data-t="nav.1">Frame check</a>
-        <a href="#studio" data-t="nav.2">Studio</a>
-        <a href="#access" data-t="nav.3">Early access</a>
+        <a href="#scene" data-t="nav.2">Scene check</a>
+        <a href="#studio" data-t="nav.3">Studio</a>
+        <a href="#access" data-t="nav.4">Early access</a>
       </nav>
       <div class="actions">
         <div class="locale">
@@ -80,8 +81,9 @@
   <nav class="positions" data-label="move">
     <a href="#demo" data-label="nav.0" aria-current="location"></a>
     <a href="#check" data-label="nav.1"></a>
-    <a href="#studio" data-label="nav.2"></a>
-    <a href="#access" data-label="nav.3"></a>
+    <a href="#scene" data-label="nav.2"></a>
+    <a href="#studio" data-label="nav.3"></a>
+    <a href="#access" data-label="nav.4"></a>
   </nav>
   <main>
     <div class="anchor" id="demo"></div>
@@ -140,6 +142,86 @@
           <div class="observation" aria-live="polite"><svg><use href="#info"/></svg><p id="observation" data-t="notes.1"></p></div>
         </div>
       </div>
+    </section>
+
+    <div class="anchor" id="scene"></div>
+    <section class="slide scene" aria-labelledby="scene-title" data-check="direction" data-take="A">
+      <div class="wrap stage">
+        <p class="eyebrow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="8" height="14" rx="2"/><rect x="14" y="5" width="8" height="14" rx="2"/></svg>
+          <span data-t="nav.2"></span> · <span data-t="scene.status"></span>
+        </p>
+        <h2 id="scene-title"><span data-t="scene.heading.0"></span> <span class="ink" data-t="scene.heading.1"></span></h2>
+        <p class="scene-sub" data-t="scene.sub"></p>
+        <div class="scene-editor">
+          <div class="scene-controls">
+            <div class="scene-tests" role="group" data-label="scene.group">
+              <button type="button" data-scene-test="direction" aria-pressed="true" data-t="scene.tests.0"></button>
+              <button type="button" data-scene-test="color" aria-pressed="false" data-t="scene.tests.1"></button>
+              <button type="button" data-scene-test="exposure" aria-pressed="false" data-t="scene.tests.2"></button>
+            </div>
+            <button type="button" id="scene-play" class="scene-play" aria-haspopup="dialog" aria-controls="scene-viewer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg>
+              <span data-t="scene.play"></span>
+            </button>
+          </div>
+          <div class="scene-film">
+            <figure class="scene-shot">
+              <img src="media/dusk.webp" width="1672" height="941" alt="" draggable="false">
+              <figcaption><b>01</b> <span class="scene-kind" data-t="scene.shot1"></span></figcaption>
+            </figure>
+            <figure class="scene-shot scene-closeup">
+              <img src="media/dusk.webp" width="1672" height="941" alt="" draggable="false">
+              <figcaption><b>02</b> <span class="scene-kind"><span data-t="scene.shot2"></span> · <span data-t="scene.take"></span></span> <span class="scene-letter">A</span></figcaption>
+            </figure>
+          </div>
+          <div class="scene-tools">
+            <div class="scene-note" role="status" aria-atomic="true">
+              <span class="scene-indicator" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8v5m0 3v.2 M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg></span>
+              <div>
+                <h3 class="scene-stack"><span data-t="scene.review"></span><span data-t="scene.match" aria-hidden="true"></span></h3>
+                <p class="scene-stack"><span id="scene-feedback" data-t="scene.prompts.0.0"></span><span id="scene-reserve" class="scene-stack" aria-hidden="true"></span></p>
+              </div>
+            </div>
+            <button type="button" id="scene-swap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>
+              <span class="scene-stack"><span data-t="scene.choice.0"></span><span data-t="scene.choice.1" aria-hidden="true"></span></span>
+            </button>
+          </div>
+          <div class="scene-foot">
+            <span class="scene-cost" role="status" aria-atomic="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l5-6h10l5 6-10 12ZM2 9h20M7 3l5 18 5-18"/></svg>
+              <span class="scene-stack"><span data-t="scene.cost"></span><span data-t="scene.saved" aria-hidden="true"></span></span>
+            </span>
+            <span data-t="scene.fine"></span>
+          </div>
+        </div>
+      </div>
+      <dialog id="scene-viewer" aria-labelledby="scene-play" aria-describedby="scene-cue">
+        <div id="scene-screen" aria-live="polite" aria-atomic="true"></div>
+        <button type="button" class="close" data-label="scene.close" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+        <span id="scene-cue" data-t="scene.cue" hidden></span>
+        <div class="scene-toolbar">
+          <div class="scene-group" role="group" data-label="scene.chooseShot">
+            <span data-t="scene.shot"></span>
+            <div class="scene-pair">
+              <button type="button" data-shot="0" data-label="scene.wide" aria-keyshortcuts="1 ArrowLeft">01</button>
+              <button type="button" data-shot="1" data-label="scene.closeup" aria-keyshortcuts="2 ArrowRight">02</button>
+            </div>
+          </div>
+          <div class="scene-group" role="group" data-label="scene.choose">
+            <span data-t="scene.take"></span>
+            <div class="scene-pair">
+              <button type="button" data-scene-take="A" aria-keyshortcuts="A">A</button>
+              <button type="button" data-scene-take="B" aria-keyshortcuts="B">B</button>
+            </div>
+          </div>
+          <button type="button" class="scene-play" id="scene-replay" data-label="scene.run">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+            <span data-t="scene.again"></span>
+          </button>
+        </div>
+      </dialog>
     </section>
 
     <div class="anchor" id="studio"></div>

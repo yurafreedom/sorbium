@@ -7,6 +7,7 @@ window.AICopy = {
     "nav": [
       "Демо",
       "Проверка кадра",
+      "Проверка сцены",
       "Студия",
       "Ранний доступ"
     ],
@@ -53,6 +54,63 @@ window.AICopy = {
     ],
     "mockCaption": "Коллекция из льна",
     "choice": "Решение за тобой. Можно поправить композицию сейчас или выбрать для видео другой кадр.",
+    "scene": {
+      "status": "Прототип",
+      "heading": [
+        "Оба кадра хороши.",
+        "А вместе?"
+      ],
+      "sub": "В раскадровке 80 кадров. Sorbium поможет заметить изменения света, цвета и направления взгляда до того, как ты потратишь кредиты на видео.",
+      "tests": [
+        "Направление взгляда",
+        "Цвет",
+        "Экспозиция"
+      ],
+      "group": "Что сравнить",
+      "shot1": "Общий план",
+      "shot2": "Крупный план",
+      "take": "Дубль",
+      "alt1": "Девушка в льняной рубашке смотрит влево на закат у моря.",
+      "alts": [
+        "На крупном плане девушка смотрит вправо.",
+        "На крупном плане свет на лице стал холоднее.",
+        "На крупном плане лицо скрыто в тени.",
+        "На крупном плане девушка смотрит влево в тёплом свете заката."
+      ],
+      "prompts": [
+        [
+          "Она смотрит влево на закат, а на крупном плане уже вправо.",
+          "В обоих планах она смотрит влево, на закат."
+        ],
+        [
+          "На крупном плане свет стал заметно холоднее.",
+          "На крупном плане сохранился тёплый свет заката."
+        ],
+        [
+          "На крупном плане глаза теряются в тени.",
+          "Теперь глаза видны, а тени остались естественными."
+        ]
+      ],
+      "choice": [
+        "Попробовать дубль B",
+        "Вернуть дубль A"
+      ],
+      "play": "Посмотреть склейку",
+      "again": "Ещё раз",
+      "close": "Закрыть просмотр",
+      "review": "Проверь план 02",
+      "match": "Дубль B подходит",
+      "cost": "Пример · Один видеодубль стоит 80 кредитов",
+      "fine": "Демо на одном фото. Кредиты не списываются.",
+      "cue": "Сравни дубли A и B на крупном плане.",
+      "wide": "Показать общий план",
+      "closeup": "Показать крупный план",
+      "saved": "С дублем B можно сэкономить 80 кредитов.",
+      "shot": "План",
+      "choose": "Сравнить дубли крупного плана",
+      "chooseShot": "Выбрать план",
+      "run": "Посмотреть склейку ещё раз"
+    },
     "studio": "Внутри Sorbium · Прототип",
     "workflow": [
       "Из чего складывается",
@@ -252,6 +310,7 @@ window.AICopy = {
     "nav": [
       "Демо",
       "Перевірка кадру",
+      "Перевірка сцени",
       "Студія",
       "Ранній доступ"
     ],
@@ -298,6 +357,63 @@ window.AICopy = {
     ],
     "mockCaption": "Колекція з льону",
     "choice": "Вибір за тобою. Можеш змінити композицію зараз або вибрати для відео інший кадр.",
+    "scene": {
+      "status": "Прототип",
+      "heading": [
+        "Обидва кадри вдалі.",
+        "А разом?"
+      ],
+      "sub": "У розкадровці 80 кадрів. Sorbium допоможе помітити зміни світла, кольору й напрямку погляду, перш ніж ти витратиш кредити на відео.",
+      "tests": [
+        "Напрямок погляду",
+        "Колір",
+        "Експозиція"
+      ],
+      "group": "Що порівняти",
+      "shot1": "Загальний план",
+      "shot2": "Крупний план",
+      "take": "Дубль",
+      "alt1": "Дівчина в лляній сорочці дивиться ліворуч на сонце, що сідає над морем.",
+      "alts": [
+        "На крупному плані дівчина дивиться праворуч.",
+        "На крупному плані світло на обличчі стало холоднішим.",
+        "На крупному плані тінь приховує обличчя.",
+        "Дівчина дивиться ліворуч у теплому світлі заходу сонця."
+      ],
+      "prompts": [
+        [
+          "Вона дивиться ліворуч на сонце, а на крупному плані вже праворуч.",
+          "В обох планах вона дивиться ліворуч, на сонце."
+        ],
+        [
+          "На крупному плані світло стало помітно холоднішим.",
+          "На крупному плані збереглося тепле світло заходу."
+        ],
+        [
+          "На крупному плані очі губляться в тіні.",
+          "Тепер видно очі, а тіні залишилися природними."
+        ]
+      ],
+      "choice": [
+        "Спробувати дубль B",
+        "Повернути дубль A"
+      ],
+      "play": "Переглянути склейку",
+      "again": "Ще раз",
+      "close": "Закрити перегляд",
+      "review": "Перевір план 02",
+      "match": "Дубль B підходить",
+      "cost": "Приклад · 80 кредитів за відеодубль",
+      "fine": "Демо на одному фото. Кредити не списуються.",
+      "cue": "Порівняй дублі A і B на крупному плані.",
+      "wide": "Показати загальний план",
+      "closeup": "Показати крупний план",
+      "saved": "З дублем B можна заощадити 80 кредитів.",
+      "shot": "План",
+      "choose": "Порівняти дублі крупного плану",
+      "chooseShot": "Обрати план",
+      "run": "Переглянути склейку ще раз"
+    },
     "studio": "Усередині Sorbium · Прототип",
     "workflow": [
       "З чого складається",
@@ -497,6 +613,7 @@ window.AICopy = {
     "nav": [
       "Demo",
       "Frame check",
+      "Scene check",
       "Studio",
       "Early access"
     ],
@@ -543,6 +660,63 @@ window.AICopy = {
     ],
     "mockCaption": "Linen collection",
     "choice": "Your call. Adjust the composition now or choose a different frame for the video.",
+    "scene": {
+      "status": "Prototype",
+      "heading": [
+        "Two good shots.",
+        "Do they cut together?"
+      ],
+      "sub": "You have 80 shots on your storyboard. Sorbium helps you spot shifts in lighting, color and gaze before you spend credits on video.",
+      "tests": [
+        "Direction",
+        "Color",
+        "Exposure"
+      ],
+      "group": "Compare shots by",
+      "shot1": "Wide shot",
+      "shot2": "Close-up",
+      "take": "Take",
+      "alt1": "A woman in a linen shirt looks left at the setting sun across the water.",
+      "alts": [
+        "The same woman looks right in close-up.",
+        "The light on her face looks cooler in the close-up.",
+        "The shadows hide her face in the close-up.",
+        "In the close-up she looks left, lit by the sunset."
+      ],
+      "prompts": [
+        [
+          "She looks left at the sunset, then right in the close-up.",
+          "She keeps looking left at the sunset in both shots."
+        ],
+        [
+          "The close-up feels cooler than the sunset in the wide shot.",
+          "The warmth of the sunset carries into the close-up."
+        ],
+        [
+          "Her eyes disappear into shadow in the close-up.",
+          "You can see her eyes and the shadows still feel natural."
+        ]
+      ],
+      "choice": [
+        "Try take B",
+        "Show take A"
+      ],
+      "play": "Play the cut",
+      "again": "Replay",
+      "close": "Close preview",
+      "review": "Check shot 02",
+      "match": "Take B fits the scene",
+      "cost": "Example · One video take costs 80 credits",
+      "fine": "One photo, simulated takes. No credits spent.",
+      "cue": "Compare takes A and B in shot 02.",
+      "wide": "Show wide shot",
+      "closeup": "Show close-up",
+      "saved": "Take B could save you an 80-credit retake.",
+      "shot": "Shot",
+      "choose": "Compare takes for the close-up",
+      "chooseShot": "Select a shot",
+      "run": "Play the cut again"
+    },
     "studio": "Inside Sorbium · Prototype",
     "workflow": [
       "What goes",

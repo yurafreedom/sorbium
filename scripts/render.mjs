@@ -59,7 +59,7 @@ if (pages) console.log("Static Sorbium site generated in docs/");
 const rows = [
   "# Sorbium — тексты лендинга",
   "Русский · Українська · English",
-  "Каждая версия включает тексты четырёх экранов, подписи к демо и сообщения формы. Время указано в секундах от начала ролика."
+  "Каждая версия включает тексты пяти экранов, подписи к демо и сообщения формы. Время указано в секундах от начала ролика."
 ];
 for (const w of Object.values(copy)) {
   rows.push("---", "## " + w.lang, w.title, w.notice + " · " + w.limit, w.nav.join("  /  ") + "  /  " + w.join,
@@ -68,7 +68,13 @@ for (const w of Object.values(copy)) {
     w.captions.map(([second,text]) => "- " + second.toFixed(1) + " — " + text).join("\n"),
     "### " + w.compare, "**" + w.check.join(" ") + "**", w.checkBody,
     w.modes.map((mode,i) => "- **" + mode + "** — " + w.notes[i]).join("\n"),
-    w.example + " · " + w.mockCaption, w.choice, w.costLead + " " + w.costAmount + " " + w.costTip, "### " + w.studio, "**" + w.workflow.join(" ") + "**");
+    w.example + " · " + w.mockCaption, w.choice, w.costLead + " " + w.costAmount + " " + w.costTip);
+  const scene = w.scene;
+  rows.push("### " + w.nav[2] + " · " + scene.status, "**" + scene.heading.join(" ") + "**", scene.sub,
+    [scene.shot1, scene.shot2, scene.play, scene.again].join(" · "),
+    scene.tests.map((name,i) => "- **" + name + "** — A · " + scene.prompts[i][0] + " B · " + scene.prompts[i][1]).join("\n"),
+    [scene.review, scene.match, ...scene.choice].join(" · "), scene.cost, scene.saved, scene.fine,
+    "### " + w.studio, "**" + w.workflow.join(" ") + "**");
   for (const [title,body] of w.tabs) rows.push("#### " + title,body);
   rows.push(w.roadmap + " · " + w.syncLink + " · " + w.bonusLink, "### " + w.access, "**" + w.offer.join(" ") + "**", w.prepay,
     w.offerBody, "#### " + w.refundTitle, w.late, w.trial, w.extra, "#### " + w.faqTitle,
@@ -84,6 +90,8 @@ for (const w of Object.values(copy)) {
     [w.invalidName,w.invalidContact,w.required,w.error,w.offline,w.demoError,w.retry].map(s => "- " + s).join("\n"),
     "#### Telegram", w.telegramPrivacy, w.telegramError, w.rateLimited,
     "#### Подписи элементов и описание изображений", w.previewAlt, w.screenLabel,
+    [scene.group,scene.take,scene.shot,scene.chooseShot,scene.wide,scene.closeup,scene.choose,scene.cue,scene.run,scene.close].join(" · "),
+    [scene.alt1,...scene.alts].map(line => "- " + line).join("\n"),
     [w.menu,w.language,w.move,w.back,w.close,w.pause,w.replay,w.full,w.exit,w.seek,w.speed,w.zoom,w.next,w.prev,w.mailLabel,w.copy,w.copyButton,w.copied,w.brand].join(" · "));
 }
 const reviewDir = pages ? "src" : "docs";

@@ -12,6 +12,8 @@
   const stages = slides.map(slide => slide.querySelector(".stage"));
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const demo = window.installDemo();
+  const sceneViewer = one("#scene-viewer");
+  const scene = installScene();
   const viewer = one("#viewer");
   const preview = one(".viewport");
   const policy = one("#policy");
@@ -69,6 +71,7 @@
     if (menu.getAttribute("aria-expanded") === "true") setMenu(true);
     demo.translate(words);
     changeMode(mode);
+    scene.translate(words.scene);
     changeChapter(chapter, false);
     measure();
   }
@@ -154,6 +157,7 @@
       else link.removeAttribute("aria-current");
     }
     if (active !== 0) demo.leave();
+    if (anchors[active].id !== "scene" && sceneViewer.open) sceneViewer.close();
   }
   addEventListener("scroll", () => {
     if (!scheduled) { scheduled = true; requestAnimationFrame(updateLocation); }
@@ -183,6 +187,92 @@
     all("[data-mode]").forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
   }
   all("[data-mode]").forEach((button, i) => button.addEventListener("click", () => changeMode(i)));
+
+  // The preview uses the same prepared stills as the comparison, with no generation requests.
+  function installScene() {
+    const section = one(".scene");
+    const checks = all("[data-scene-test]");
+    const shots = all(".scene-film figure");
+    const shotButtons = all("#scene-viewer [data-shot]");
+    const takes = all("[data-scene-take]");
+    const screen = one("#scene-screen");
+    const playButton = one("#scene-play");
+    const labels = all(".scene-note h3, #scene-swap .scene-stack, .scene-cost .scene-stack");
+    let copy;
+    let check = 0;
+    let take = 0;
+    let timer;
+
+    function translate(text) {
+      copy = text;
+      shots[0].querySelector("img").alt = copy.alt1;
+      takes.forEach(button => button.setAttribute("aria-label", copy.take + " " + button.dataset.sceneTake));
+      // Reserve the tallest explanation in the current language to keep the shots still.
+      one("#scene-reserve").replaceChildren(...copy.prompts.flat().map(line => {
+        const el = document.createElement("span");
+        el.textContent = line;
+        return el;
+      }));
+      render();
+    }
+    function render() {
+      section.dataset.check = checks[check].dataset.sceneTest;
+      section.dataset.take = takes[take].dataset.sceneTake;
+      checks.forEach((button, i) => button.setAttribute("aria-pressed", String(i === check)));
+      takes.forEach((button, i) => button.setAttribute("aria-pressed", String(i === take)));
+      for (const pair of labels) {
+        pair.children[1-take].setAttribute("aria-hidden", "true");
+        pair.children[take].removeAttribute("aria-hidden");
+      }
+      shots[1].querySelector("img").alt = copy.alts[take ? 3 : check];
+      shots[1].querySelector(".scene-letter").textContent = section.dataset.take;
+      one("#scene-feedback").textContent = copy.prompts[check][take];
+      one(".scene-indicator path").setAttribute("d", take ? "m6 12 4 4 8-9" : "M12 8v5m0 3v.2 M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0");
+    }
+    function showShot(index) {
+      clearTimeout(timer);
+      screen.replaceChildren(shots[index].cloneNode(true));
+      shotButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    }
+    function chooseTake(index) {
+      take = index;
+      render();
+      if (sceneViewer.open) showShot(1);
+    }
+    function playCut() {
+      showShot(0);
+      if (!sceneViewer.open) sceneViewer.showModal();
+      timer = setTimeout(() => { if (sceneViewer.open) showShot(1); }, 1450);
+    }
+    checks.forEach((button, i) => button.addEventListener("click", () => {
+      if (check === i) return;
+      check = i;
+      chooseTake(0);
+    }));
+    one("#scene-swap").addEventListener("click", () => chooseTake(1-take));
+    playButton.addEventListener("click", playCut);
+    one("#scene-replay").addEventListener("click", playCut);
+    shotButtons.forEach((button, i) => button.addEventListener("click", () => showShot(i)));
+    takes.forEach((button, i) => button.addEventListener("click", () => chooseTake(i)));
+    sceneViewer.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+      const key = event.key.toLowerCase();
+      if (key === "1" || key === "arrowleft") showShot(0);
+      else if (key === "2" || key === "arrowright") showShot(1);
+      else if (event.code === "KeyA" || key === "a") chooseTake(0);
+      else if (event.code === "KeyB" || key === "b") chooseTake(1);
+      else return;
+      event.preventDefault();
+    });
+    sceneViewer.addEventListener("close", () => {
+      clearTimeout(timer);
+      screen.replaceChildren();
+      playButton.focus({preventScroll:true});
+    });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); });
+    addEventListener("pagehide", () => { if (sceneViewer.open) sceneViewer.close(); });
+    return {translate};
+  }
 
   // The same ordered set drives the compact gallery and the full-size dialog.
   const chapters = items.map(([, icon], index) => {
@@ -297,7 +387,7 @@
     showDocument(link.dataset.related, reader.lang);
   });
   one("#privacy").addEventListener("click", () => policy.showModal());
-  for (const dialog of [policy, reader, viewer, faq]) {
+  for (const dialog of [policy, reader, viewer, sceneViewer, faq]) {
     dialog.querySelector(".close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", event => {
       if (event.target !== dialog) return;

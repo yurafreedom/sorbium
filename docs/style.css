@@ -361,6 +361,226 @@ html:has(dialog[open]) { overflow: hidden }
 .viewport img { object-fit: contain; width: 100%; max-height: calc(96svh - 60px); margin: auto; cursor: zoom-in }
 .viewport.zoomed img { min-width: max(1440px, 145%); max-height: none; cursor: zoom-out }
 
+/* Scene check. Both stills use the same photo as Frame check. */
+.scene {
+  --scene-gap: clamp(16px, 2.3svh, 20px);
+  --scene-width: min(1090px, max(740px, 120svh));
+  --dim: #c3bece;
+  background-image: radial-gradient(ellipse at 83% 64%, #43185f36, transparent 46%),
+    radial-gradient(ellipse at 18% 48%, #30215d44, transparent 43%);
+}
+.scene .stage {
+  max-width: 1090px;
+  padding-block: calc(var(--head) + var(--section-gap)) var(--section-gap);
+}
+.scene .eyebrow { justify-content: center; margin-bottom: 12px; letter-spacing: .1em; color: #cfb9ff }
+.scene h2 { font-size: clamp(34px,3.3vw,46px); line-height: 1.1; letter-spacing: -.032em; text-align: center }
+.scene-sub {
+  margin: 14px auto var(--scene-gap);
+  max-width: 870px;
+  font: 400 clamp(15px,1.4vw,18px)/1.55 var(--font-text);
+  text-align: center;
+  text-wrap: balance;
+  color: #cfcbda;
+}
+.scene-editor { width: min(100%,var(--scene-width)); margin-inline: auto }
+.scene button { line-height: 1.25; transition: color .16s, background-color .16s, box-shadow .16s }
+.scene-controls, .scene-tests, .scene-note, .scene-cost, .scene-group, .scene-pair { display: flex; align-items: center }
+.scene-controls { justify-content: space-between; gap: 12px; margin-bottom: 16px }
+.scene-tests { padding: 4px; gap: 1px; border-radius: 14px; border: 1px solid var(--line); background: #16131e }
+.scene-tests button { font-size: 14px; padding: 9px 16px; border-radius: 10px; color: var(--dim); font-weight: 520; min-height: 38px }
+.scene-tests button:hover, .scene-pair button:hover { color: white; background-color: #ffffff0a }
+.scene-tests [aria-pressed=true], .scene-pair [aria-pressed=true] {
+  box-shadow: 0 1px 4px #0003, inset 0 0 0 1px #d5beff30;
+  background-color: #342946;
+  color: #ede5ff;
+}
+.scene-play, #scene-swap { display: inline-flex; align-items: center; justify-content: center; gap: 9px }
+.scene-play { color: #ded1fc; padding: 9px 4px; min-height: 40px; font-size: 15px; font-weight: 570 }
+.scene-play:hover { color: white }
+.scene-play svg, #scene-swap svg { width: 19px; height: 19px }
+.scene-film { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+.scene-shot {
+  width: 100%; min-width: 0; isolation: isolate; position: relative; overflow: hidden;
+  border-radius: 16px; background: #19171f; aspect-ratio: 16/9; box-shadow: 0 10px 28px #0003;
+}
+.scene-shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #eee2ff38; pointer-events: none }
+.scene-shot img { width: 100%; height: 100%; object-fit: cover; user-select: none }
+.scene-closeup img { transform: translate(-55%,19%) scale(2.1) }
+.scene[data-check=direction][data-take=A] .scene-closeup img { transform: translate(55%,19%) scale(-2.1,2.1) }
+.scene[data-check=color][data-take=A] .scene-closeup img { filter: saturate(.88) brightness(1.01) }
+.scene[data-check=color][data-take=A] .scene-closeup::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  mix-blend-mode: color; background: rgb(96 150 210 / .25);
+}
+.scene[data-check=exposure][data-take=A] .scene-closeup img { filter: brightness(.59) contrast(1.1) }
+.scene-shot figcaption {
+  position: absolute; z-index: 2; bottom: 14px; left: 14px; max-width: calc(100% - 28px);
+  border: 1px solid #ffffff24; border-radius: 8px; color: #f6f3ff; background: #0d0b15d6;
+  font: 500 12px/1.35 var(--font-mono); padding: 7px 11px;
+}
+.scene-shot b { font-weight: 500; color: #d2bbff; margin-right: .5em }
+.scene-tools { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) auto; gap: var(--scene-gap); margin-top: var(--scene-gap) }
+.scene-note { gap: 13px; line-height: 1.4; min-width: 0 }
+.scene-note > div { min-width: 0 }
+/* Stack labels in one grid cell so neither switching tests nor changing takes shifts the controls. */
+.scene-stack { display: grid; grid-template-columns: minmax(0,1fr) }
+.scene-stack > span { grid-area: 1 / 1; min-width: 0 }
+.scene-stack [aria-hidden=true] { visibility: hidden; user-select: none; pointer-events: none }
+.scene-indicator {
+  width: 38px; height: 38px; flex: none; display: grid; place-items: center;
+  border: 1px solid #ecb77d38; border-radius: 50%; color: #ffcf9b; background: #f9b06112;
+}
+.scene[data-take=B] .scene-indicator { color: #93e8ca; background: #89e9c312; border-color: #9de9c338 }
+.scene-note h3 { font-size: 17px; margin-bottom: 3px }
+.scene-note p { font-size: 16px; color: var(--dim); text-wrap: pretty }
+#scene-swap {
+  min-height: 48px; min-width: 198px; border-radius: 60px; background: var(--button);
+  padding: 11px 23px; color: #1d1128; font-size: 16px; font-weight: 640;
+  box-shadow: 0 4px 25px #b26fff21, inset 0 1px 1px #ffffff3f;
+}
+#scene-swap .scene-stack { grid-template-columns: auto; align-items: center }
+#scene-swap:hover { filter: brightness(1.08) }
+.scene[data-take=B] #scene-swap { background: #292234; color: #e7d9ff; box-shadow: inset 0 0 0 1px #c4afff55 }
+.scene-foot {
+  margin-top: var(--scene-gap); padding-top: 16px; display: grid;
+  grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 16px;
+  border-top: 1px solid var(--line); color: #b6b1c4; font-size: 13px; line-height: 1.45;
+}
+.scene-cost { gap: 8px; color: #d9cfee; font-size: 14px; font-weight: 520 }
+.scene-cost svg { color: #c5a5ff; width: 18px }
+.scene[data-take=B] .scene-cost, .scene[data-take=B] .scene-cost svg { color: #9be6ca }
+.scene-foot > span:last-child { text-align: right }
+
+#scene-viewer {
+  width: min(94vw,1050px,calc((100svh - 120px) * 1.7777)); max-width: none; max-height: 96svh;
+  background: var(--surface); border-color: #ffffff32;
+}
+#scene-viewer .scene-shot { border-radius: 0; box-shadow: none }
+#scene-viewer .scene-shot::after { display: none }
+#scene-viewer .close { position: absolute; top: 14px; right: 14px; z-index: 3; background: #09080fce; color: white }
+#scene-viewer .close:hover { background: #463857 }
+.scene-toolbar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; padding: 14px 20px }
+.scene-group { gap: 10px; color: #d2cbdf; font-size: 15px; font-weight: 530 }
+.scene-pair { border: 1px solid var(--line); border-radius: 13px; padding: 3px; gap: 2px; background: #0d0c14 }
+.scene-pair button { height: 38px; min-width: 45px; border-radius: 9px; font: 550 14px var(--font-mono); color: var(--dim) }
+.scene-pair [data-scene-take][aria-pressed=true] { color: #1d1128; background: var(--flow); font-weight: 750 }
+.scene-toolbar .scene-play { justify-self: end }
+
+@media (min-width: 961px) and (max-width: 1190px) {
+  #nav { padding-left: 0; gap: clamp(13px,calc(7vw - 54px),26px) }
+  .bar { gap: 13px }
+  .actions { gap: 15px }
+}
+@media (min-width: 721px) and (max-height: 820px) {
+  .scene .stage { padding-block: calc(var(--head) + 18px) 18px }
+  .scene .eyebrow { margin-bottom: 10px }
+  .scene h2 { font-size: clamp(33px,3.2vw,42px) }
+  .scene-sub { font-size: 16px; line-height: 1.48; max-width: 810px; margin-top: 11px }
+  .scene-foot { padding-top: 14px }
+}
+@media (min-width: 721px) and (max-height: 712px) {
+  .scene { --scene-width: max(680px,114svh); --scene-gap: 16px }
+  .scene .stage { padding-block: calc(var(--head) + 16px) 16px }
+  .scene .eyebrow { font-size: 11px; margin-bottom: 7px }
+  .scene .eyebrow svg { height: 18px }
+  .scene h2 { font-size: clamp(30px,2.85vw,36px) }
+  .scene-sub { font-size: 15px; line-height: 1.4; margin-top: 8px }
+  .scene-controls { margin-bottom: 14px }
+  .scene-tests { padding: 3px }
+  .scene-tests button { padding: 7px 14px; min-height: 34px }
+  .scene-note h3 { font-size: 16px; margin-bottom: 2px }
+  .scene-note p { font-size: 15px }
+  .scene-indicator { width: 32px; height: 32px }
+  #scene-swap { min-height: 44px; min-width: 180px; font-size: 15px; padding: 10px 16px }
+  .scene-foot { gap: 12px; padding-top: 10px; font-size: 12.5px }
+  .scene-cost { font-size: 13px }
+}
+@media (min-width: 721px) and (max-width: 950px) {
+  .scene-tests button { padding-inline: 11px }
+  .scene-tools { gap: 15px }
+  #scene-swap { min-width: 170px; padding-inline: 15px; font-size: 15px }
+  .scene-note p { font-size: 15px }
+  .scene-foot { grid-template-columns: 1.2fr 1fr; font-size: 12.5px }
+  .scene-cost { font-size: 13px }
+}
+@media (max-width: 950px), (max-height: 712px) {
+  .scene-shot figcaption { font-size: 11px; padding: 6px 9px; left: 10px; bottom: 10px }
+}
+@media (max-width: 720px) {
+  .scene .stage { width: min(92vw,550px); padding-block: calc(var(--head) + 28px) 25px }
+  .scene .eyebrow { font-size: 10.5px; letter-spacing: .06em }
+  .scene h2 { font-size: clamp(30px,7.6vw,38px) }
+  .scene h2 .ink { display: block }
+  .scene-sub { font-size: 15px; margin-top: 12px }
+  .scene-editor { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 10px }
+  .scene-controls, .scene-tools { display: contents }
+  .scene-tests, .scene-film, .scene-note, .scene-foot { grid-column: 1 / -1 }
+  .scene-tests { grid-row: 1; padding: 3px; border-radius: 12px }
+  .scene-tests button { font-size: clamp(12px,3.35vw,14px); padding: 6px 8px; flex: auto }
+  .scene-film { grid-row: 2; gap: 7px }
+  .scene-film .scene-shot { border-radius: 12px; aspect-ratio: 1.23 }
+  .scene-film .scene-closeup img { object-position: right center; transform: translate(-13%,9%) scale(1.48) }
+  .scene[data-check=direction][data-take=A] .scene-film .scene-closeup img { transform: translate(13%,9%) scale(-1.48,1.48) }
+  .scene-shot figcaption { bottom: 8px; left: 8px; padding: 5px 7px }
+  .scene-film .scene-kind { display: none }
+  .scene-film b { margin: 0 }
+  .scene-note { grid-row: 3; align-items: flex-start; gap: 11px }
+  .scene-note h3 { font-size: 16px }
+  .scene-note p { font-size: 15px }
+  #scene-play, #scene-swap {
+    grid-row: 4; font-size: 14px; min-width: 0; padding: 10px 8px; gap: 6px;
+    min-height: 48px; text-wrap: balance; border-radius: 25px;
+  }
+  #scene-play { grid-column: 1; border: 1px solid #c4afff50 }
+  #scene-swap { grid-column: 2 }
+  #scene-swap svg { display: none }
+  #scene-swap .scene-stack { grid-template-columns: minmax(0,1fr); min-width: 0 }
+  .scene-foot {
+    grid-row: 5; grid-template-columns: 1fr; gap: 5px; margin: 2px 0 0; padding-top: 14px;
+    text-align: center; text-wrap: balance; font-size: 12px;
+  }
+  .scene-foot > span:last-child { text-align: center }
+  .scene-cost { font-size: 13px; justify-content: center }
+}
+@media (max-width: 400px) {
+  .scene-tests button { font-size: 12px; padding: 7px 5px }
+  #scene-play, #scene-swap { font-size: 13px }
+  .scene-play svg { width: 16px }
+  .scene-indicator { width: 31px; height: 31px }
+}
+@media (max-width: 355px) {
+  .scene-tests button { font-size: 11px; padding: 6px 4px }
+  #scene-play, #scene-swap, .scene-cost { font-size: 12px }
+  #scene-play svg { display: none }
+  .scene-sub { font-size: 14px }
+}
+@media (max-width: 720px) and (max-height: 750px) {
+  .scene .stage { padding-block: calc(var(--head) + 18px) 18px }
+  .scene-editor { row-gap: 14px }
+  .scene-sub { line-height: 1.43; margin-top: 9px }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .scene .stage { padding-block: 20px }
+}
+@media (max-width: 650px), (max-height: 440px) {
+  #scene-viewer { border-radius: 15px; width: min(95vw,calc((100svh - 84px) * 1.7777)); min-width: min(95vw,285px) }
+  #scene-viewer .close { top: 8px; right: 8px; width: 34px; height: 34px }
+  .scene-toolbar { padding: 10px; gap: 7px; grid-template-columns: auto auto auto; justify-content: space-between }
+  .scene-toolbar .scene-play { gap: 6px; font-size: 14px }
+  .scene-group { gap: 7px; font-size: 13px }
+  .scene-pair button { min-width: 38px; height: 36px; font-size: 13px }
+}
+@media (max-width: 508px), (max-height: 345px) {
+  .scene-group > span { display: none }
+  .scene-toolbar { padding: 10px 9px; gap: 5px }
+}
+@media (max-width: 370px), (max-height: 305px) {
+  .scene-pair button { min-width: 34px }
+  .scene-toolbar .scene-play { font-size: 13px; gap: 4px }
+  .scene-toolbar .scene-play svg { width: 15px }
+}
+
 /* Early access */
 .signup {
   position: relative;
