@@ -45,6 +45,8 @@
   --flow: linear-gradient(107deg, #aa94ff 2%, #ce9bf8 48%, #fe8ec6 97%);
   --button: linear-gradient(106deg, #ab90ff, #d994eb 54%, #ff84c4);
   --head: 108px;
+  --block-gap: clamp(16px, 2.1svh, 20px);
+  --section-gap: clamp(16px, 5svh - 12px, 56px);
   --rim: max(4.8vw, 44px);
   --font-ui: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-text: "Literata", Georgia, "Times New Roman", serif;
@@ -206,15 +208,23 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3 }
     radial-gradient(ellipse 43% 49% at 72% 71%, #973f912b, transparent 84%);
   text-align: center;
 }
-.hero .stage { padding-block: calc(var(--head) + clamp(24px,4.45svh,62px)) clamp(8px,1.6svh,22px); width: min(1280px, 100% - 2 * var(--rim)) }
-.sub { color: #c6c1cc; text-wrap: balance; font-size: 18px; max-width: 68ch; margin: clamp(12px,1.8svh,22px) auto 0 }
+.hero .stage {
+  --hero-space: clamp(20px, 3.7svh, 60px);
+  --cue-height: clamp(32px, 4.8svh, 64px);
+  --hero-text: 110px;
+  padding-block: calc(var(--head) + var(--hero-space)) var(--block-gap);
+  width: min(1280px, 100% - 2 * var(--rim));
+}
+.sub { color: #c6c1cc; text-wrap: balance; font-size: 18px; max-width: 68ch; margin: var(--block-gap) auto 0 }
 .bezel {
   --edge: clamp(16px, 1.8vw, 27px);
   --frame: clamp(5px,.55vw,9px);
   position: relative;
-  margin: clamp(24px,4svh,52px) auto 0;
-  /* Leave space for the heading, two lines of copy, the controls and the scroll cue. */
-  width: min(100%, 1040px, max(620px, (81svh - var(--head) - 132px) * 1.6));
+  margin: var(--hero-space) auto 0;
+  /* Reserve room for two lines of copy, the scroll cue and their margins. */
+  --video-room: calc(100svh - var(--head) - var(--hero-text) - var(--cue-height)
+    - 2 * var(--hero-space) - 3 * var(--block-gap) - var(--frame));
+  width: min(100%, 1040px, max(390px, var(--video-room) * 1.6));
   border: 1px solid #e3cdf34d;
   border-radius: calc(var(--edge) + var(--frame));
   background: linear-gradient(135deg, #ffffff26, #beb5f613 50%, #f4d1ff26);
@@ -295,7 +305,7 @@ body:has(.theater) { overflow: hidden }
 body:has(.theater) :is(header,.positions,.scroll) { display: none }
 .hero:has(.theater) { z-index: 10 }
 .player:is(:fullscreen,.theater) .captions { font-size: clamp(1rem,2vw,2rem) }
-.scroll { width: 44px; height: clamp(32px, 5.3svh, 64px); display: grid; place-items: center; margin: 5px auto 0; color: #c0b6ce; border-radius: 10px; transition: transform .28s }
+.scroll { width: 44px; height: var(--cue-height); display: grid; place-items: center; margin: var(--block-gap) auto 0; color: #c0b6ce; border-radius: 10px; transition: transform .28s }
 .scroll svg { width: 25px; height: 25px; stroke-width: 1.6 }
 .scroll:hover { transform: translateY(4px); color: white }
 
@@ -333,7 +343,7 @@ body:has(.theater) :is(header,.positions,.scroll) { display: none }
 .workspace { background-image: radial-gradient(ellipse 52% 52% at 71% 78%, #41236475, transparent) }
 .workspace .stage { padding-block: calc(var(--head) + clamp(32px,4svh,70px)) clamp(32px,5svh,80px) }
 .workspace h2,.workspace .eyebrow { justify-content: center; text-align: center }
-.workspace .eyebrow { margin-bottom: 13px }
+.workspace .eyebrow { margin-bottom: var(--block-gap) }
 .tour { display: grid; grid-template-columns: minmax(300px, .82fr) minmax(0, 1.78fr); align-items: center; gap: clamp(28px, 4.2vw, 68px); margin: clamp(32px, 5.8svh, 80px) auto 0; max-width: clamp(1000px, 141svh, 1250px) }
 #chapters { display: grid; gap: 5px; min-width: 0 }
 .chapter { width: 100%; border-radius: 16px; text-align: left; border: 1px solid transparent; padding: clamp(10px,1.48svh,17px) 19px; display: grid; grid-template-columns: 22px 1fr; align-items: center; column-gap: 13px; color: #c5c1d3; transition: background .23s, color .23s, border-color .23s }
@@ -343,7 +353,7 @@ body:has(.theater) :is(header,.positions,.scroll) { display: none }
 .chapter small { display: block; overflow: hidden; font-size: 15.5px; color: #c6c1cc; line-height: 1.6 }
 .chapter[aria-pressed=true] { background: linear-gradient(120deg,#312646,#191721); border-color: #a686d346; color: #fff }
 .chapter[aria-pressed=true] svg { color: var(--accent) }
-.chapter[aria-pressed=true] span { grid-template-rows: 1fr; padding-top: 11px; opacity: 1 }
+.chapter[aria-pressed=true] span { grid-template-rows: 1fr; padding-top: var(--block-gap); opacity: 1 }
 .mobile-note { display: none }
 .prototype { min-width: 0 }
 #enlarge { width: 100%; display: block; aspect-ratio: 1.6; position: relative; border: 1px solid #d3b6ff50; background: #0c0b11; border-radius: 18px; overflow: hidden; box-shadow: 0 16px 40px #0007,0 0 0 6px #a587ff0d; cursor: zoom-in }
@@ -378,25 +388,24 @@ html:has(dialog[open]) { overflow: hidden }
 .glass, #policy { border-radius: 28px; border: 1px solid #d5c9ff29; background: linear-gradient(140deg,#292431f0,#14121ce8 68%,#1b1725f5); box-shadow: 0 14px 48px #0005, inset 0 1px 1px #fff1; padding: clamp(26px, 2.65vw, 44px) }
 .glass { padding: clamp(22px, 3.2svh, 32px) clamp(24px, 2.4vw, 36px); border-radius: 23px }
 .offer h2 { font-size: clamp(26px, 3.8svh, 32px); line-height: 1.16 }
-.offer .eyebrow { margin-bottom: 12px }
-.offer .body-copy { margin-top: 1em; font-size: 16px; line-height: 1.55 }
-.offer .muted { margin-top: .85em; font-size: 14px; line-height: 1.5 }
+.offer .body-copy { margin-top: var(--block-gap); font-size: 16px; line-height: 1.5 }
+.offer .muted { margin-top: 0; font-size: 14px; line-height: 1.5; color: #c6bfce }
 #request > p:not(.fine), .success > p { font-size: 15px; line-height: 1.48 }
 .price { display: flex; gap: 13px; align-items: center; margin-top: 25px; color: #c9c4d6; font-size: 1.1rem }
 .price b { font-weight: 500; font-size: 1.65rem; line-height: 1.18; color: white; letter-spacing: -.025em }
-.glass p, #policy p { color: var(--dim); margin-top: .55em }
-.glass label { display: block; margin-block: 14px 5px; font-size: .9rem; font-weight: 490; color: #e2ddea }
+.glass p, #policy p { color: var(--dim); margin-top: var(--block-gap) }
+.glass label { display: block; margin-block: var(--block-gap) 7px; font-size: .9rem; font-weight: 490; color: #e2ddea }
 .glass input { scroll-margin-top: calc(var(--head) + 18px); width: 100%; border-radius: 11px; padding: 0 14px; height: 45px; border: 1px solid #ffffff29; background: #15141c; transition: border-color .2s }
 .glass input:focus { border-color: var(--accent); outline: 3px solid #a788ed1e }
 .glass input[aria-invalid=true] { border-color: #ff9eb0 }
 .error { display: block; font-size: .9rem; margin-top: 6px; color: #ffadbd }
 .error a { text-decoration: underline }
-.glass .button { margin-top: 18px; width: 100%; min-height: 45px; font-size: 1rem }
+.glass .button { margin-top: var(--block-gap); width: 100%; min-height: 45px; font-size: 1rem }
 .fine, #privacy { font-size: .83rem; text-align: center }
-.glass .fine { margin: 10px 0 0 }
+.glass .fine { margin: var(--block-gap) 0 0 }
 #mail-help { font-size: .92rem; text-align: center; margin-top: 14px }
 #mail-help a { color: var(--accent); text-decoration: underline; text-underline-offset: .16em }
-#privacy { display: block; margin: 4px auto 0; padding-block: 3px; text-decoration: underline; text-decoration-color: #bcb3cc77; text-underline-offset: .2em; color: #cdc6d9 }
+#privacy { display: block; margin: 8px auto 0; padding-block: 3px; text-decoration: underline; text-decoration-color: #bcb3cc77; text-underline-offset: .2em; color: #cdc6d9 }
 #privacy:hover { color: white }
 .success { text-align: center; padding-block: 10px 20px }
 .success:focus { outline: 0 }
@@ -411,15 +420,15 @@ html:has(dialog[open]) { overflow: hidden }
 #policy .close { position: absolute; top: 13px; right: 13px }
 /* Contact cards use the labels, values and copy control from engineering.html. */
 footer { width: min(100%,1080px); margin: clamp(16px,3svh,36px) auto 0; padding-block: 15px max(16px,env(safe-area-inset-bottom)); border-top: 1px solid var(--line) }
-.contact, .legal { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px }
-.contact .card { position: relative; display: grid; gap: 5px; align-content: center; min-width: 0; padding: 12px 16px; border: 1px solid #37303a; border-radius: 10px; background: #111018; transition: border-color .2s }
+.contact, .legal { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--block-gap) }
+.contact .card { position: relative; display: grid; gap: 5px; align-content: center; min-width: 0; padding: 15px 18px; border: 1px solid #37303a; border-radius: 10px; background: #111018; transition: border-color .2s }
 .contact .card:hover, .contact .card:focus-visible { border-color: #7a6889 }
 .kicker { color: #b1aab9 }
 .contact .val { font: 400 15px/1.55 var(--font-mono); color: #f3f1fa; user-select: all; overflow-wrap: anywhere }
 #copy { position: absolute; top: 7px; right: 12px; font: 500 13px var(--font-ui); padding: 4px 10px; border: 1px solid #5a5060; border-radius: 6px; color: #c6c1cc }
 #feedback { position: absolute; right: 12px; top: 7px; font-size: 13px; color: var(--accent); background: #111018; line-height: 26px; text-align: right; pointer-events: none }
 #feedback:not(:empty) { min-width: 112px }
-.legal { margin-top: 14px; font-size: 13px; line-height: 1.45; color: #c2bbce; font-variant-numeric: tabular-nums }
+.legal { margin-top: var(--block-gap); font-size: 13px; line-height: 1.45; color: #c2bbce; font-variant-numeric: tabular-nums }
 .legal > div { display: grid; min-width: 0; grid-template-columns: minmax(0,1fr); align-content: start; gap: 2px }
 .legal strong { color: #eeeaf7; font-weight: 550 }
 .company, .bank-codes, .seller-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px }
@@ -442,9 +451,8 @@ address { font-style: normal }
 }
 @media (max-width: 845px) {
   .contact, .legal { grid-template-columns: 1fr }
-  .contact .card { padding-block: 12px }
-  .legal { gap: 14px; margin-top: 20px; font-size: 14px }
-  .legal > div + div { padding-top: 14px; border-top: 1px solid var(--line) }
+  .legal { gap: var(--block-gap); margin-top: 20px; font-size: 14px }
+  .legal > div + div { padding-top: 16px; border-top: 1px solid var(--line) }
   .iban { margin-top: 4px }
   #copy-iban { width: 36px; height: 36px; margin-block: -6px }
 }
@@ -453,92 +461,38 @@ address { font-style: normal }
   #iban { grid-column: 1 }
   #copy-iban { grid-area: 1 / 2 / 3 / 3 }
 }
-@media (min-width: 961px) and (max-height: 810px) {
-  .bar { min-height: 63px }
-  .bar .button { min-height: 39px }
-  .hero .stage { padding-block: calc(var(--head) + 3.05svh) 4px }
-  .bezel { margin-top: 3svh; width: min(100%,1040px,max(570px,(88svh - var(--head) - 145px) * 1.6)) }
-  .sub { margin-top: 11px; font-size: 1.125rem }
-  /* Budget the images against the measured header and the text around them.
-     Keep the stages intrinsically sized so zoom or extra lines can still scroll. */
-  .workspace .stage, .framing .stage {
-    --space: clamp(14px, 6svh - 20px, 30px);
-    --room: calc(100svh - var(--head) - 2 * var(--space) - 1px);
-    padding-block: calc(var(--head) + var(--space)) var(--space);
-  }
-  .modes { margin-bottom: 14px }
-  .modes button { padding-block: 7px }
-  .observation { margin-top: 14px; font-size: 1rem; min-height: 4.5em }
-  .observation p { line-height: 1.5 }
-  /* Mode controls, two gaps and up to three lines of commentary. */
-  .lab { width: min(100%, max(420px, (var(--room) - 152px) * 1672 / 941)); justify-self: center }
-  .workspace .eyebrow { margin-bottom: 9px }
-  .workspace .tour {
-    /* Eyebrow + title (70px), caption (34px) and the gap above the tour. */
-    --preview: max(420px, (var(--room) - 104px - var(--space)) * 1.6);
-    grid-template-columns: clamp(300px, 26vw, 346px) minmax(0, var(--preview));
-    justify-content: center;
-    margin-top: var(--space);
-  }
-  .prototype figcaption { margin-top: 11px }
-  #chapters { gap: 4px }
-  .chapter { padding-block: clamp(5px, 2svh - 6px, 9px); line-height: 1.32 }
-  .chapter small { font-size: 15px; line-height: 1.45 }
-  .chapter[aria-pressed=true] span { padding-top: 8px }
-}
 @media (min-width: 961px) and (max-height: 900px) {
-  .signup .stage { padding-top: calc(var(--head) + 12px) }
-  .glass { padding: clamp(15px, 2.7svh, 22px) 26px }
-  .offer .price { margin-top: 16px; font-size: 1rem }
   .offer .price b { font-size: 1.5rem }
-  .glass label { margin-block: 8px 4px }
-  .glass input { height: 41px }
-  .glass .button { margin-top: 14px; min-height: 42px }
-  .glass .fine { margin-top: 8px }
-  #privacy { margin-top: 1px }
-  footer { margin-top: 12px; padding-block: 10px max(9px,env(safe-area-inset-bottom)) }
-  .contact .card { padding-block: 10px }
+  .glass { padding: 20px clamp(18px, 2vw, 26px) }
+  .glass input { height: 42px }
+  .glass .button { min-height: 44px }
   .contact .val { font-size: 14px }
-  #copy, #feedback { top: 5px }
-  .legal { margin-top: 10px }
-  .legal > div { gap: 1px }
+  footer { margin-top: var(--block-gap) }
+}
+@media (min-width: 961px) and (max-height: 810px) {
+  .bar { min-height: 69px }
+  .bar .button { min-height: 39px }
+  .framing .stage {
+    --room: calc(100svh - var(--head) - 2 * var(--section-gap) - 1px);
+    padding-block: calc(var(--head) + var(--section-gap)) var(--section-gap);
+  }
+  .modes { margin-bottom: var(--block-gap) }
+  .observation { margin-top: var(--block-gap); font-size: 1rem; min-height: 4.5em }
+  .observation p { line-height: 1.5 }
+  /* Keep the switcher and three-line caption clear of the image. */
+  .lab { width: min(100%, max(400px, (var(--room) - 132px - 2 * var(--block-gap)) * 1672 / 941)); justify-self: center }
+  .chapter small { font-size: 15px; line-height: 1.45 }
+}
+@media (min-width: 961px) and (max-height: 620px) {
+  .framing h2 .ink { display: inline }
+  .modes button { padding-inline: 12px }
 }
 @media (min-width: 961px) and (max-height: 700px) {
   .notice { min-height: 28px; padding-block: 5px }
-  .bar { min-height: 55px }
   .hero h1 { font-size: clamp(32px, 5.7svh, 40px); max-width: 34ch }
-  .sub { font-size: clamp(16px, 2.68svh, 18px); line-height: 1.5; margin-top: 9px }
-  .bezel { width: min(100%, max(420px, (79svh - var(--head) - 61px) * 1.6)) }
-  .signup .stage { padding-top: calc(var(--head) + 8px) }
-  .offer .eyebrow { margin-bottom: 8px }
-  .offer .price { margin-top: 12px }
-  .offer .body-copy { font-size: 15px; margin-top: .8em }
-  .offer .muted { margin-top: .7em }
-  .glass { padding: 11px clamp(16px, 5vw - 36px, 26px) }
-  .glass label { margin-block: 5px 3px }
-  .glass .button { margin-top: 11px; min-height: 40px }
-  .glass .fine { margin-top: 6px }
-  .glass input { height: 39px }
-  .glass p { margin-top: .3em }
-  footer { margin-top: 9px; padding-block: 8px max(7px,env(safe-area-inset-bottom)) }
-  .contact .card { padding-block: 8px }
-  .legal { margin-top: 8px; line-height: 1.35 }
 }
 @media (min-width: 961px) and (max-width: 1160px) and (max-height: 700px) {
   #request > p:not(.fine) { font-size: 14px }
-}
-@media (min-width: 961px) and (max-height: 650px) {
-  .offer .muted { line-height: 1.4 }
-  .offer .body-copy { line-height: 1.48 }
-  .glass label { line-height: 1.25 }
-  .glass .fine { margin-top: 4px }
-  #privacy { padding-block: 1px; margin-top: 0 }
-  .stamp { margin-bottom: 12px }
-  .locked { padding-block: 14px }
-  footer { margin-top: 7px; padding-block: 6px max(5px,env(safe-area-inset-bottom)) }
-  .contact .card { gap: 1px; padding-block: 4px }
-  #copy, #feedback { top: 2px }
-  #copy { padding-block: 2px }
 }
 @media (max-width: 1090px) {
   #nav { padding: 0; gap: 20px }
@@ -576,8 +530,8 @@ address { font-style: normal }
   .modes { margin-bottom: 16px }
   .modes button { padding-inline: 19px }
   .tour { grid-template-columns: minmax(0,1fr); gap: 21px; margin-top: 25px; max-width: 745px }
-  #chapters { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px }
-  .chapter { display: flex; justify-content: center; gap: 9px; padding: 12px 5px; background: #17151f; border-radius: 12px }
+  #chapters { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px }
+  .chapter { display: flex; justify-content: center; gap: 9px; padding: 15px 8px; background: #17151f; border-radius: 12px }
   .chapter b { font-size: 1rem; font-weight: 600 }
   .chapter svg { width: 18px; height: 18px }
   .chapter span { display: none }
@@ -618,8 +572,8 @@ address { font-style: normal }
   .scroll { margin-top: 22px }
   .split, .offer { gap: 25px }
   .intro h2 .ink { display: block }
-  .muted { margin-top: .8em }
-  .modes { padding: 4px; gap: 2px; width: 100%; margin-bottom: 13px }
+  .muted { margin-top: var(--block-gap) }
+  .modes { padding: 4px; gap: 2px; width: 100%; margin-bottom: 16px }
   .modes button { flex: auto; justify-content: center; font-size: .875rem; padding: 9px 5px; gap: 6px }
   .modes svg { width: 16px }
   #example { border-radius: 14px }
@@ -627,13 +581,13 @@ address { font-style: normal }
   .observation { font-size: 1rem; min-height: 5.9em; gap: 10px }
   .workspace h2 .ink, h1 .ink { display: block }
   #chapters { grid-template-columns: repeat(2, minmax(0,1fr)) }
-  .chapter { justify-content: flex-start; padding: 10px 9px; gap: 7px; min-height: 45px; line-height: 1.19 }
-  .chapter b { font-size: .91rem }
+  .chapter { justify-content: flex-start; padding: 15px 9px; gap: 7px; min-height: 50px; overflow-wrap: anywhere; line-height: 1.19 }
+  .chapter b { font-size: .91rem; text-wrap: balance }
   .tour { gap: 18px }
   #enlarge { border-radius: 10px; box-shadow: 0 0 0 4px #bba7ff10 }
   #enlarge span { width: 32px; height: 32px; right: 7px; bottom: 6px }
   #enlarge svg { width: 17px }
-  .prototype figcaption { margin-top: 11px; font-size: .8rem }
+  .prototype figcaption { margin-top: 16px; font-size: .8rem }
   .mobile-note { min-height: 7.3em }
   .viewer-bar { padding-inline: 5px; gap: 0; font-size: .91rem }
   .viewer-bar button { width: 36px }
@@ -719,10 +673,10 @@ footer .doc-links a:hover { color: #fff }
 .doc-scroll:focus-visible { outline: none; box-shadow: inset 0 0 0 1px #d4bcff61 }
 .document { padding: clamp(25px,4svh,43px) var(--indent) clamp(28px,5svh,52px); color: #cdc7d8; font: 400 16px/1.72 var(--font-text); overflow-wrap: anywhere }
 .document h1, .document h2 { color: #f9f8ff; max-width: none; margin: 0; letter-spacing: -.018em; text-wrap: pretty }
-.document h1 { font: 640 clamp(26px,3.25vw,36px)/1.2 var(--font-ui); margin-top: 10px }
+.document h1 { font: 640 clamp(26px,3.25vw,36px)/1.2 var(--font-ui); margin-top: 15px }
 .document h2 { display: flex; gap: 12px; font: 590 20px/1.34 var(--font-ui); margin-top: 32px; align-items: baseline }
 .document h2 span { color: var(--accent); font: 450 13px/1.3 var(--font-mono); letter-spacing: .03em }
-.document p { margin-top: 12px; text-wrap: pretty }
+.document p { margin-top: 16px; text-wrap: pretty }
 .document .doc-date { margin: 0; font: 450 12px/1.5 var(--font-mono); color: #d2baff }
 .document .doc-intro { color: #ece5f9; margin-top: 17px; padding-bottom: 24px; border-bottom: 1px solid var(--line); font-size: 1.06em; line-height: 1.63 }
 .document a { color: #d3bdff; text-decoration: underline; text-underline-offset: 3px }
@@ -740,10 +694,7 @@ footer .doc-links a:hover { color: #fff }
 .doc-page .brand img { width: 26px; height: 26px }
 .doc-page .doc-back { display: inline-block; margin: 0 var(--indent) 32px; font-size: 15px }
 @media (min-width: 961px) and (max-height: 900px) {
-  footer .doc-links { margin-top: 8px; padding-top: 0; border: 0 }
-}
-@media (min-width: 961px) and (max-height: 700px) {
-  footer .doc-links { margin-top: 5px }
+  footer .doc-links { margin-top: var(--block-gap); padding-top: 0; border: 0 }
 }
 @media (max-width: 630px) {
   footer .doc-links { display: grid; gap: 0; justify-content: stretch; font-size: 14px }
@@ -774,10 +725,10 @@ footer .doc-links a:hover { color: #fff }
 .hero .sub { max-width: min(83ch, 850px) }
 .film-label span + span { padding-left: 9px; border-left: 1px solid #cbbfea66 }
 .cover .big-play { left: max(17%, 123px) }
-.cost-example { margin-top: 1.35em; padding: 3px 0 3px 16px; border-left: 2px solid #bc98ee; max-width: 42ch }
+.cost-example { margin-top: 1.35em; padding: 15px 0 15px 18px; border-left: 2px solid #bc98ee; max-width: 42ch }
 .cost-example p { font-size: clamp(17px,1.4vw,21px); line-height: 1.4; font-weight: 520; text-wrap: pretty }
 .cost-example strong { white-space: nowrap }
-.cost-example a { display: inline-block; color: var(--soft); margin-top: 7px; font-size: 13px }
+.cost-example a { display: inline-block; color: var(--soft); margin-top: 15px; font-size: 13px }
 .cost-example a:hover { color: #fff }
 .roadmap { display: flex; margin: clamp(12px,2.5svh,32px) auto 0; align-items: center; justify-content: center; gap: 6px 24px; flex-wrap: wrap }
 .roadmap button, .faq-link, .faq-body a, .guarantee a { color: var(--accent); font-size: 14px; line-height: 1.45; padding: 4px 0; text-decoration: underline; text-decoration-color: #b894fc65; text-underline-offset: .24em }
@@ -785,16 +736,14 @@ footer .doc-links a:hover { color: #fff }
 .roadmap button:hover, .faq-link:hover, .faq-body a:hover, .guarantee a:hover { color: white }
 .offer .intro { min-width: 0 }
 .offer h2 .ink { display: inline }
-.offer .price { display: block; margin-top: 7px; font-weight: 510; font-size: 16px; line-height: 1.36; color: #eadcff }
-.offer .body-copy { margin-top: 13px; line-height: 1.5 }
-.guarantee { margin: 16px 0; border-block: 1px solid #d0bfff28; padding-block: 12px; font-size: 15px; color: #e0dbe8; line-height: 1.42 }
+.offer .price { display: block; margin-top: var(--block-gap); font-weight: 510; font-size: 16px; line-height: 1.36; color: #eadcff }
+.guarantee { margin: var(--block-gap) 0; border-block: 1px solid #d0bfff28; padding-block: 16px; font-size: 15px; color: #e0dbe8; line-height: 1.42 }
 .guarantee a { font-size: 16px; font-weight: 600; color: #e1ccff }
-.guarantee ol { padding-inline-start: 1.38em; margin: 7px 0 0 }
-.guarantee li { padding-left: .24em }
+.guarantee ol { padding-inline-start: 1.38em; margin: 15px 0 0 }
+.guarantee li { padding-left: .24em; text-wrap: pretty }
 .guarantee li::marker { color: var(--accent); font-family: var(--font-mono); font-size: .9em }
-.guarantee li + li { margin-top: 5px }
-.offer .muted { margin-top: 0; color: #c6bfce }
-.faq-link { margin-top: 2px }
+.guarantee li + li { margin-top: 15px }
+.faq-link { margin-top: 15px }
 #faq { width: min(660px,93vw); max-width: none; max-height: 87vh; max-height: 87dvh; padding: 0; border-radius: 24px; background: linear-gradient(135deg,#282431,#14121d); overflow: hidden }
 #faq[open] { display: flex; flex-direction: column }
 .faq-head { display: flex; flex: none; align-items: center; justify-content: space-between; padding: 14px 15px 14px clamp(18px,4vw,32px); gap: 8px; border-bottom: 1px solid var(--line) }
@@ -811,69 +760,67 @@ footer .doc-links a:hover { color: #fff }
 #refunds { scroll-margin-top: 24px }
 @media (min-width: 961px) {
   .offer { grid-template-columns: 1.15fr 1fr; gap: clamp(30px,5vw,80px) }
-  .workspace .stage { --gap: clamp(12px, 4svh - 10px, 44px); padding-block: calc(var(--head) + var(--gap)) var(--gap) }
+  .signup .stage { padding-top: calc(var(--head) + var(--section-gap)) }
+  .workspace .stage { padding-block: calc(var(--head) + var(--section-gap)) var(--section-gap) }
   .workspace .tour {
-    --preview: max(400px, (100svh - var(--head) - 145px - 4 * var(--gap)) * 1.6);
+    /* Keep the title, caption, links and four margins outside the image. */
+    --preview: max(365px, (100svh - var(--head) - 150px - 4 * var(--section-gap)) * 1.6);
     grid-template-columns: clamp(322px,26vw,376px) minmax(0,var(--preview));
-    justify-content: center; margin-top: var(--gap); gap: clamp(22px,4vw,68px);
+    justify-content: center; margin-top: var(--section-gap); gap: clamp(24px,4vw,68px);
   }
-  .roadmap { margin-top: var(--gap) }
-  .prototype figcaption { margin-top: 10px }
-  .workspace .eyebrow { margin-bottom: 9px }
-  .chapter { padding-block: clamp(4px,2.5svh - 10px,14px) }
+  .roadmap { margin-top: var(--section-gap) }
+  .chapter { padding-block: clamp(8px, 4svh - 21px, 16px); line-height: 1.35 }
+  .chapter[aria-pressed=true] { padding-block: var(--block-gap) }
 }
 @media (min-width: 961px) and (max-height: 860px) {
-  .offer .body-copy { margin-top: 9px; font-size: 15px; line-height: 1.45 }
-  .guarantee { margin: 11px 0; padding-block: 9px; font-size: 14px }
-  .guarantee ol { margin-top: 5px }
+  .offer .body-copy { font-size: 15px; line-height: 1.45 }
+  .guarantee { font-size: 14px }
   .offer .muted { line-height: 1.4 }
+  .hero .stage { --hero-text: 104px }
   .hero .sub { line-height: 1.5 }
 }
+@media (min-width: 961px) and (max-width: 1120px) {
+  .offer { grid-template-columns: 1.22fr 1fr; gap: 26px }
+}
+@media (min-width: 1260px) and (max-height: 810px) {
+  /* Set contact labels beside their values to keep full padding on laptops. */
+  .offer, footer { width: min(100%, 1180px) }
+  .contact, .legal { grid-template-columns: minmax(392px, 1fr) repeat(2, minmax(0, 1fr)) }
+  .contact .card { display: flex; align-items: center; gap: 15px; padding: 15px 16px }
+  #copy { position: static; margin-left: auto; padding: 3px 9px }
+  #feedback:not(:empty) { top: 50%; right: 14px; transform: translateY(-50%); min-width: 0; padding-inline: 4px }
+}
+@media (min-width: 961px) and (max-height: 940px) {
+  /* Keep the spacing between fields even when labels move beside them. */
+  #request { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: var(--block-gap); align-items: center }
+  #request > * { grid-column: 1 / -1; margin: 0 }
+  #request > label { grid-column: 1 }
+  #request > input:not([hidden]) { grid-column: 2; min-width: 0 }
+  #request .error { margin-top: -8px }
+}
 @media (min-width: 961px) and (max-height: 740px) {
-  .hero .stage { padding-block: calc(var(--head) + 2.8svh) 0 }
+  .hero .stage { --hero-text: 96px }
   .hero .sub { font-size: 16px; line-height: 1.46 }
-  .hero .bezel { margin-top: 2.6svh; width: min(100%, max(410px, (84svh - var(--head) - 122px) * 1.6)) }
-  .framing .body-copy { margin-top: 14px; font-size: 16px }
-  .cost-example, .framing .muted { margin-top: 15px }
-  .workspace .stage { --gap: clamp(9px,4svh - 13px,17px) }
-  .chapter { padding: clamp(4px,2svh - 7px,8px) 14px; line-height: 1.28 }
-  .chapter b { font-size: 16px }
-  .chapter small { line-height: 1.38 }
+  .framing .body-copy { margin-top: var(--block-gap); font-size: 16px }
+  .cost-example, .framing .muted { margin-top: var(--block-gap) }
   .offer .price, .guarantee a { font-size: 15px }
-  .offer .price, .offer .body-copy { margin-top: 6px }
-  .guarantee { margin-block: 8px; padding-block: 7px; line-height: 1.34 }
-  .guarantee li + li { margin-top: 3px }
-  .offer .muted { line-height: 1.35 }
-  .glass { padding-block: 13px }
-  .glass label { margin-block: 6px 3px }
-  .glass .fine { line-height: 1.35 }
-  .glass .button { margin-top: 10px }
   #request > p:not(.fine) { line-height: 1.4 }
+  /* Six controls in three rows leave room for the selected description. */
+  .workspace .tour {
+    max-width: 1200px; column-gap: clamp(24px, 3vw, 46px);
+    grid-template-columns: minmax(420px, min(50%, 500px)) minmax(0, var(--preview));
+    grid-template-rows: auto auto; row-gap: var(--block-gap);
+  }
+  .prototype { grid-area: 1 / 2 / 3 / 3 }
+  #chapters { align-self: end; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px }
+  .chapter { padding: 15px; column-gap: 10px; background: #17151f; border-radius: 13px }
+  .chapter b { font-size: 16px; line-height: 1.25 }
+  .mobile-note { display: block; grid-column: 1; align-self: start; color: #d3d0df; font-size: 15px; line-height: 1.5; min-height: 4.5em }
+  .chapter span { display: none }
 }
-/* Keep labels beside their fields on short laptop screens. Errors span both columns. */
-@media (min-width: 961px) and (max-height: 730px) {
-  #request { display: grid; grid-template-columns: max-content minmax(0,1fr); column-gap: 12px; row-gap: 6px; align-items: center }
-  #request > * { grid-column: 1 / -1 }
-  #request > label { grid-column: 1; margin: 0 }
-  #request > input:not([hidden]) { grid-column: 2; min-width: 0; padding-inline: 10px; font-size: 14px }
-  #request > p:not(.fine) { margin: 0 0 4px }
-  #request .button { margin-top: 4px }
-  #request .fine, #request .error { margin-top: 0 }
-}
-@media (min-width: 961px) and (max-height: 650px) {
-  .offer .body-copy { margin-top: 5px; font-size: 14px; line-height: 1.36 }
-  .guarantee { margin-block: 6px; padding-block: 5px }
-  .guarantee ol { margin-top: 3px }
-  .offer .price { font-size: 14px }
-  .offer .faq-link { padding-block: 2px }
-  .glass { padding-block: 11px }
-  #request { row-gap: 4px }
-  #request > p:not(.fine) { line-height: 1.3; margin: 0 }
-}
-@media (min-width: 961px) and (max-width: 1100px) and (max-height: 650px) {
-  .offer { gap: 26px }
-  .offer .muted, .guarantee { line-height: 1.3 }
-  .legal { margin-top: 5px }
+@media (min-width: 961px) and (max-width: 1100px) and (max-height: 620px) {
+  .chapter { grid-template-columns: 1fr; text-align: center }
+  .chapter svg { display: none }
 }
 @media (max-width: 960px) {
   .hero .sub { max-width: 35em }
@@ -901,7 +848,7 @@ footer .doc-links a:hover { color: #fff }
 @media (scripting: none) { .roadmap, .faq-link { display: none } }
 
 /* Hosted checkout. The terms checkbox must not inherit text-field sizing. */
-#request .agreement { margin-top: 12px; display: flex; align-items: flex-start; gap: 9px; font-size: 14px; line-height: 1.5; color: #e4ddec }
+.glass .agreement { display: flex; margin-top: var(--block-gap); align-items: flex-start; gap: 9px; font-size: 14px; line-height: 1.5; color: #e4ddec }
 #request .agreement label { display: inline; margin: 0; font: inherit; cursor: pointer }
 .agreement a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
 #request .agreement #terms { flex: none; margin: 2px 0 0; padding: 0; width: 17px; height: 17px; accent-color: #bd9aff; cursor: pointer }
@@ -911,15 +858,6 @@ footer .doc-links a:hover { color: #fff }
 #request .button:disabled::after { display: none }
 #payment-link { margin-bottom: 14px }
 #request > .fine { font-size: 13px; line-height: 1.35 }
-@media (min-width: 961px) and (max-height: 900px) {
-  #request .agreement { margin-top: 8px }
-  #request .button { margin-top: 10px }
-  #request > .fine { margin-top: 6px }
-}
-@media (min-width: 961px) and (max-height: 730px) {
-  #request .agreement, #request .button { margin-top: 2px }
-  #request > .fine { margin-top: 0 }
-}
 @media (max-width: 460px) {
   #request .button { font-size: 15px; padding-inline: 9px }
   #request .button::after { display: none }
